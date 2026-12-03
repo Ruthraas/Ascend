@@ -1,9 +1,90 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
 
-[node name="Ascend" type="Control"]
-layout_mode = 3
+[ext_resource type="Theme" path="res://ui/ascend_theme.tres" id="1"]
+[ext_resource type="Script" path="res://app/main.gd" id="2"]
+
+[node name="Ascend" type="PanelContainer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Shell" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Brand" type="Label" parent="Shell"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Ascend"
+
+[node name="Workspace" type="HBoxContainer" parent="Shell"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NavigationScroll" type="ScrollContainer" parent="Shell/Workspace"]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Navigation" type="VBoxContainer" parent="Shell/Workspace/NavigationScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RouteScroll" type="ScrollContainer" parent="Shell/Workspace"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Page" type="VBoxContainer" parent="Shell/Workspace/RouteScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="Shell/Workspace/RouteScroll/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+autowrap_mode = 3
+
+[node name="Dashboard" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Recent" type="PanelContainer" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Details" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page/Dashboard/Recent"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard/Recent/Details"]
+layout_mode = 2
+text = "Treinos recentes"
+autowrap_mode = 3
+
+[node name="Empty" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard/Recent/Details"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Nenhuma sessão registrada."
+autowrap_mode = 3
+
+[node name="ClassicShortcut" type="Button" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text = "Abrir Classic Aim"
+
+[node name="Unavailable" type="Label" parent="Shell/Workspace/RouteScroll/Page"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Este módulo ainda não está disponível."
+autowrap_mode = 3
