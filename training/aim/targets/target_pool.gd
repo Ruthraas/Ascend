@@ -63,3 +63,9 @@ func release(target: Target) -> bool:
 		return false
 	target.deactivate()
 	return true
+
+
+func clear() -> void:
+	for target: Target in _targets:
+		if target.is_active():
+			target.deactivate()

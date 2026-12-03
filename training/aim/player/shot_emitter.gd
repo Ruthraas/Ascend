@@ -16,6 +16,8 @@ const TARGET_LAYER: int = 1 << 2
 
 @export_range(0.1, 100.0, 0.1, "or_greater") var shot_range: float = 30.0
 
+var accepting_input: bool = true
+
 @onready var camera: FPSCamera = $"../FPSCamera"
 @onready var lens: Camera3D = $"../FPSCamera/Pitch/Camera"
 
@@ -28,7 +30,7 @@ func _ready() -> void:
 	_query.collision_mask = ARENA_LAYER | TARGET_LAYER
 	_query.collide_with_areas = true
 	_query.hit_from_inside = true
-	camera.mouse_released.connect(_clear_trigger)
+	camera.mouse_released.connect(reset_trigger)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -37,6 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func process_trigger(event: InputEvent) -> bool:
+	if not accepting_input:
+		return false
 	if event.is_action_released(&"fire"):
 		_trigger_held = false
 		return false
@@ -48,7 +52,7 @@ func process_trigger(event: InputEvent) -> bool:
 
 
 func _physics_process(_delta: float) -> void:
-	if _queued.is_empty():
+	if not accepting_input or _queued.is_empty():
 		return
 	var queued := _queued
 	_queued = []
@@ -57,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 		shot_resolved.emit(_resolve(space, pose))
 
 
-func _clear_trigger() -> void:
+func reset_trigger() -> void:
 	_trigger_held = false
 	_queued.clear()
 

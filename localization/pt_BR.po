@@ -188,3 +188,24 @@ msgstr "Bloqueado"
 
 msgid "ARENA_SHOT_MISS"
 msgstr "Erro"
+
+msgid "SESSION_RUNNING"
+msgstr "Em treino"
+
+msgid "SESSION_PAUSED"
+msgstr "Pausada"
+
+msgid "SESSION_FINISHED"
+msgstr "Encerrada"
+
+msgid "SESSION_PAUSE"
+msgstr "Pausar"
+
+msgid "SESSION_RESUME"
+msgstr "Retomar"
+
+msgid "SESSION_FINISH"
+msgstr "Encerrar"
+
+msgid "SESSION_RESTART"
+msgstr "Reiniciar"

@@ -66,6 +66,7 @@ static func verify(tree: SceneTree, directory: String) -> bool:
 	await tree.physics_frame
 	await tree.physics_frame
 	passed = passed and results.size() == 4
+	preview.resume_session()
 	passed = emitter.process_trigger(pressed) and passed
 	await tree.physics_frame
 	await tree.physics_frame
