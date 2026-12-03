@@ -26,7 +26,7 @@ static func verify_config_and_score() -> bool:
 	)
 
 
-static func verify_menu_session(tree: SceneTree, directory: String) -> bool:
+static func verify_menu_session(tree: SceneTree, directory: String, mode: Config.Exercise = Config.Exercise.BASIC) -> bool:
 	var menu := APP.instantiate()
 	menu.get_node("%SettingsPanel").settings_directory = directory
 	if tree.change_scene_to_node(menu) != OK:
@@ -42,7 +42,7 @@ static func verify_menu_session(tree: SceneTree, directory: String) -> bool:
 		return false
 	setup.duration.get_line_edit().text = "42"
 	setup.difficulty.select(2)
-	setup.exercise.select(0)
+	setup.exercise.select(setup.exercise.get_item_index(mode))
 	(setup.get_node("Start") as Button).pressed.emit()
 	if tree.current_scene != null:
 		tree.unload_current_scene()
@@ -53,7 +53,7 @@ static func verify_menu_session(tree: SceneTree, directory: String) -> bool:
 	await tree.physics_frame
 
 	var target := arena.target_pool.get_child(0) as Area3D
-	var passed: bool = arena.duration_seconds == 42 and arena.classic_config.difficulty == Config.Difficulty.HARD
+	var passed: bool = arena.classic_config.exercise == mode and arena.duration_seconds == 42 and arena.classic_config.difficulty == Config.Difficulty.HARD
 	passed = passed and target.remaining_time > 1.3 and target.remaining_time <= 1.5
 	var press := InputEventAction.new()
 	press.action = &"fire"
@@ -77,3 +77,7 @@ static func verify_menu_session(tree: SceneTree, directory: String) -> bool:
 	tree.unload_current_scene()
 	await tree.process_frame
 	return passed
+
+
+static func verify_microshot_menu(tree: SceneTree, directory: String) -> bool:
+	return await verify_menu_session(tree, directory, Config.Exercise.MICROSHOT)

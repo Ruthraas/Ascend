@@ -61,3 +61,7 @@ A pontuação soma 100 pontos por acerto e desconta 25 por erro, incluindo dispa
 Selecione Gridshot no Classic Aim. A grade tem nove células e mantém até três alvos ativos, um por célula. Ao acertar ou expirar, o pool recebe o alvo e o próximo passo de física tenta ocupar uma célula livre. Células bloqueadas são ignoradas. Se a grade atingir o limite ou ficar sem posição válida, a reposição espera uma vaga.
 
 A sessão sorteia posições com uma seed. Reiniciar aplica a mesma seed na mesma versão do Godot. Uma nova sessão sorteia outra. O erro angular usa o alvo ativo mais alinhado à direção da mira. Ao encerrar, todos os alvos são desativados e a reposição para. [RandomNumberGenerator no Godot](https://docs.godotengine.org/en/4.7/classes/class_randomnumbergenerator.html)
+
+## Microshot
+
+Selecione Microshot no Classic Aim. O primeiro alvo aparece no centro, a 6 m do ponto de vista inicial. Cada reposição parte da posição anterior e desloca o alvo entre 1,5° e 3°, medidos a partir do ponto de vista inicial. O motor tenta outras direções quando uma posição sai da área do exercício ou está bloqueada. Reiniciar a sessão restaura a seed.

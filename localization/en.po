@@ -257,3 +257,6 @@ msgstr "Basic arena"
 
 msgid "CLASSIC_GRIDSHOT"
 msgstr "Gridshot"
+
+msgid "CLASSIC_MICROSHOT"
+msgstr "Microshot"
