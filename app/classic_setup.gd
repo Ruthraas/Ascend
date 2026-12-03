@@ -13,6 +13,7 @@ signal session_requested(config: Config)
 func _ready() -> void:
 	exercise.add_item("CLASSIC_BASIC", Config.Exercise.BASIC)
 	exercise.add_item("CLASSIC_GRIDSHOT", Config.Exercise.GRIDSHOT)
+	exercise.add_item("CLASSIC_MICROSHOT", Config.Exercise.MICROSHOT)
 	exercise.select(1)
 	duration.min_value = Config.MIN_DURATION_SECONDS
 	duration.max_value = Config.MAX_DURATION_SECONDS

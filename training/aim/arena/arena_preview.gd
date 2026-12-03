@@ -5,6 +5,7 @@ const ClassicConfig = preload("res://training/classic/classic_session_config.gd"
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
 const GridshotBoard = preload("res://training/classic/gridshot_board.gd")
+const MicroshotPattern = preload("res://training/classic/microshot_pattern.gd")
 const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
@@ -22,6 +23,7 @@ var session_time_source: Callable
 var session: SessionClock
 var aim_metrics := AimMetrics.new()
 var _gridshot: GridshotBoard
+var _microshot: MicroshotPattern
 var _target_appeared_usec: int = -1
 var _active_target: Target
 var _next_position: int = 0
@@ -56,6 +58,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.GRIDSHOT:
 		_gridshot = GridshotBoard.new(target_pool, classic_config.seed_value)
+	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.MICROSHOT:
+		_microshot = MicroshotPattern.new(target_pool, classic_config.seed_value)
 	camera.capture_on_click = true
 	camera.mouse_released.connect(pause_session)
 	get_window().focus_exited.connect(pause_session)
@@ -133,6 +137,8 @@ func _reset_run() -> void:
 	aim_metrics.reset()
 	_refresh_metrics()
 	_clear_targets()
+	if _microshot != null:
+		_microshot.reset()
 	shooter.reset_trigger()
 	_next_position = 0
 	_respawn_delay = 0.0
@@ -211,10 +217,13 @@ func _physics_process(delta: float) -> void:
 	if _respawn_delay > 0.0:
 		_respawn_delay -= delta
 		return
-	var marker := target_positions.get_child(_next_position) as Marker3D
-	_next_position = (_next_position + 1) % target_positions.get_child_count()
 	var lifetime := classic_config.target_lifetime_seconds() if classic_config != null else 3.0
-	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), lifetime)
+	if _microshot != null:
+		_active_target = _microshot.spawn(lifetime)
+	else:
+		var marker := target_positions.get_child(_next_position) as Marker3D
+		_next_position = (_next_position + 1) % target_positions.get_child_count()
+		_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), lifetime)
 	if _active_target == null:
 		_respawn_delay = 0.15
 	else:
