@@ -31,6 +31,8 @@ func _run() -> void:
 		"profiles/independent-preferences": _independent_preferences.bind(directory),
 		"arena/entries-and-boundaries": ArenaTests.verify.bind(self),
 		"camera/mouse-replay-at-30-60-144-fps": CameraTests.verify.bind(self),
+		"camera/profile-preferences-and-horizontal-fov": CameraTests.verify_profile_preview.bind(self, directory),
+		"camera/legacy-fov-preferences": CameraTests.verify_legacy_fov.bind(directory),
 	}
 	var failures := 0
 	for name: String in cases:
