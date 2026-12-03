@@ -15,3 +15,9 @@ Godot 4 estável com versão e templates fixados no bootstrap, GDScript tipado, 
 O aplicativo compõe serviços e injeta dependências nas cenas de módulo. Cenas usam sinais para resultados e navegação. Training consome perfil e configuração e emite resultado tipado. Analytics interpreta resultados e o adaptador de armazenamento persiste o histórico. Audio entrega eventos temporais ao Rhythm Aim sem controlar regras de alvos. Core desconhece UI e os módulos consumidores.
 
 JSON versionado armazena configurações, perfis, presets e conteúdo. Grave em user:// usando arquivo temporário e substituição com recuperação, com defaults para dados ausentes e migrações explícitas. Use SQLite quando histórico e consultas justificarem a dependência, com migrações transacionais e testes de importação. Limite GDExtension C++ a necessidades medidas.
+
+## Preferências locais
+
+`SettingsStore` carrega e salva `user://settings.json`. A versão 1 agrupa as preferências em `preferences`. Os valores iniciais seguem o idioma do sistema, abrem em janela, deixam o FPS sem limite, mantêm volume integral e movimento normal. A leitura preenche campos ausentes e converte o formato plano explicitamente marcado como versão 0. O próximo salvamento usa o formato atual.
+
+Cada atualização grava um temporário no mesmo diretório e só o publica após fechar o arquivo. A cópia `settings.json.bak` só é atualizada a partir de um arquivo principal válido. Se o principal estiver ausente ou inválido, a leitura tenta a cópia e, depois, os valores padrão. Arquivos de versão posterior são preservados e bloqueiam a gravação.
