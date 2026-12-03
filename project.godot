@@ -25,3 +25,9 @@ LocalLog="*res://core/local_log.gd"
 
 file_logging/enable_file_logging=false
 file_logging/enable_file_logging.pc=false
+
+[layer_names]
+
+3d_physics/layer_1="Arena"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Training target"

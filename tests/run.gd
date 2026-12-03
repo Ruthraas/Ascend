@@ -5,6 +5,7 @@ const Profile = preload("res://games/game_profile.gd")
 const ArenaTests = preload("res://tests/arena_tests.gd")
 const CameraTests = preload("res://tests/fps_camera_tests.gd")
 const MovementTests = preload("res://tests/fps_movement_tests.gd")
+const ShotTests = preload("res://tests/shot_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
 
@@ -36,6 +37,7 @@ func _run() -> void:
 		"camera/legacy-fov-preferences": CameraTests.verify_legacy_fov.bind(directory),
 		"movement/replay-at-30-60-144-fps": MovementTests.verify_replay.bind(self),
 		"movement/jump-and-landing": MovementTests.verify_jump.bind(self),
+		"shots/range-occlusion-and-deduplication": ShotTests.verify.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:
