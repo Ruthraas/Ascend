@@ -1,0 +1,160 @@
+extends SceneTree
+
+const Settings = preload("res://storage/settings_store.gd")
+const Profile = preload("res://games/game_profile.gd")
+const FIXTURES: String = "res://tests/fixtures"
+const PROFILES: String = FIXTURES + "/profiles"
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var scratch := DirAccess.create_temp("ascend-tests")
+	if scratch == null:
+		printerr("FAIL: could not create a temporary test directory.")
+		quit(1)
+		return
+
+	var directory := scratch.get_current_dir()
+	var cases: Dictionary[String, Callable] = {
+		"settings/defaults": _defaults.bind(directory),
+		"settings/round-trip": _round_trip.bind(directory),
+		"settings/recovery": _recovery.bind(directory),
+		"settings/migration": _migration.bind(directory),
+		"settings/newer-version": _newer_version.bind(directory),
+		"profiles/valid": _valid_profile,
+		"profiles/rejected": _rejected_profiles,
+		"profiles/independent-preferences": _independent_preferences.bind(directory),
+	}
+	var failures := 0
+	for name: String in cases:
+		var result: Variant = cases[name].call()
+		if result == true:
+			print("PASS ", name)
+		else:
+			printerr("FAIL ", name)
+			failures += 1
+
+	print("%d passed, %d failed." % [cases.size() - failures, failures])
+	scratch = null
+	quit(0 if failures == 0 else 1)
+
+
+func _defaults(directory: String) -> bool:
+	var store := Settings.new(directory.path_join("absent.json"))
+	var initial := store.load_settings()
+	if initial != Settings.DEFAULTS:
+		return false
+	initial["max_fps"] = 45
+	return store.load_settings() == Settings.DEFAULTS
+
+
+func _round_trip(directory: String) -> bool:
+	var path := directory.path_join("round-trip.json")
+	var store := Settings.new(path)
+	if store.save_settings({"locale": "pt_BR", "fullscreen": true, "max_fps": 144}) != OK:
+		return false
+	if store.save_settings({"max_fps": 1.5}) != ERR_INVALID_PARAMETER:
+		return false
+	var saved := Settings.new(path).load_settings()
+	return saved.locale == "pt_BR" and saved.fullscreen and saved.max_fps == 144
+
+
+func _recovery(directory: String) -> bool:
+	var path := directory.path_join("recovery.json")
+	var store := Settings.new(path)
+	if store.save_settings({"max_fps": 60}) != OK or store.save_settings({"max_fps": 144}) != OK:
+		return false
+	if not _write_fixture(path + ".interrupted.tmp", '{"version":1,"preferences":{"max_fps":999}}'):
+		return false
+	if store.load_settings().max_fps != 144:
+		return false
+	if not _write_fixture(path, '{"preferences":'):
+		return false
+	if store.load_settings().max_fps != 60:
+		return false
+	if not _write_fixture(path + ".bak", "[]"):
+		return false
+	return store.load_settings() == Settings.DEFAULTS
+
+
+func _migration(directory: String) -> bool:
+	var path := directory.path_join("migration.json")
+	if DirAccess.copy_absolute(FIXTURES.path_join("settings_v0.json"), path) != OK:
+		return false
+	var store := Settings.new(path)
+	var migrated := store.load_settings()
+	if migrated.locale != "pt_BR" or migrated.max_fps != 120 or migrated.master_volume != 1.0:
+		return false
+	if store.save_settings(migrated) != OK:
+		return false
+	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return (
+		document is Dictionary
+		and document.get("version") == Settings.SCHEMA_VERSION
+		and document.get("preferences") is Dictionary
+		and Settings.new(path).load_settings() == migrated
+	)
+
+
+func _newer_version(directory: String) -> bool:
+	var path := directory.path_join("newer.json")
+	var newer := JSON.stringify({"version": Settings.SCHEMA_VERSION + 1, "preferences": {}})
+	if not _write_fixture(path, newer):
+		return false
+	var store := Settings.new(path)
+	return (
+		store.save_settings({"max_fps": 144}) == ERR_UNAVAILABLE
+		and FileAccess.get_file_as_string(path) == newer
+	)
+
+
+func _valid_profile() -> bool:
+	var profile := Profile.load_profile()
+	return (
+		profile != null
+		and profile.id == "valorant"
+		and profile.display_name == "VALORANT"
+		and is_equal_approx(profile.yaw_degrees_per_count, 0.06996)
+		and profile.default_preferences.dpi == 800
+	)
+
+
+func _rejected_profiles() -> bool:
+	return (
+		FileAccess.file_exists(PROFILES.path_join("unsupported.json"))
+		and Profile.load_profile("unsupported", PROFILES) == null
+		and Profile.load_profile("missing", PROFILES) == null
+		and Profile.load_profile("../fixtures", PROFILES) == null
+	)
+
+
+func _independent_preferences(directory: String) -> bool:
+	var first := Profile.load_profile()
+	var second := Profile.load_profile("fixture", PROFILES)
+	if first == null or second == null:
+		return false
+	var first_store := first.settings_store(directory)
+	var second_store := second.settings_store(directory)
+	if first_store.save_settings({"dpi": 400, "sensitivity": 0.25}) != OK:
+		return false
+	if second_store.save_settings({"dpi": 1600, "sensitivity": 0.75}) != OK:
+		return false
+	var first_saved := first.settings_store(directory).load_settings()
+	var second_saved := second.settings_store(directory).load_settings()
+	return (
+		first_saved.dpi == 400 and first_saved.sensitivity == 0.25
+		and second_saved.dpi == 1600 and second_saved.sensitivity == 0.75
+		and second_saved.horizontal_fov_degrees == second.default_preferences.horizontal_fov_degrees
+	)
+
+
+func _write_fixture(path: String, contents: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	var written := file.store_string(contents)
+	file.close()
+	return written
