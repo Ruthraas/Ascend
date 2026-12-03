@@ -4,12 +4,16 @@ const Config = preload("res://training/classic/classic_session_config.gd")
 
 signal session_requested(config: Config)
 
+@onready var exercise: OptionButton = $Exercise
 @onready var duration: SpinBox = $Duration
 @onready var difficulty: OptionButton = $Difficulty
 @onready var status: Label = $Status
 
 
 func _ready() -> void:
+	exercise.add_item("CLASSIC_BASIC", Config.Exercise.BASIC)
+	exercise.add_item("CLASSIC_GRIDSHOT", Config.Exercise.GRIDSHOT)
+	exercise.select(1)
 	duration.min_value = Config.MIN_DURATION_SECONDS
 	duration.max_value = Config.MAX_DURATION_SECONDS
 	duration.value = 30
@@ -22,7 +26,7 @@ func _ready() -> void:
 
 func _start() -> void:
 	duration.apply()
-	var config := Config.create(int(duration.value), difficulty.get_selected_id())
+	var config := Config.create(int(duration.value), difficulty.get_selected_id(), exercise.get_selected_id(), randi())
 	if config == null:
 		status.text = "CLASSIC_INVALID_CONFIG"
 		return

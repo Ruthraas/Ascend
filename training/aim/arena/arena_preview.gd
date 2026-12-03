@@ -4,6 +4,7 @@ const AimMetrics = preload("res://analytics/aim_session_metrics.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
+const GridshotBoard = preload("res://training/classic/gridshot_board.gd")
 const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
@@ -20,6 +21,7 @@ var settings_directory: String = "user://"
 var session_time_source: Callable
 var session: SessionClock
 var aim_metrics := AimMetrics.new()
+var _gridshot: GridshotBoard
 var _target_appeared_usec: int = -1
 var _active_target: Target
 var _next_position: int = 0
@@ -46,7 +48,14 @@ var _shown_seconds: int = -1
 @onready var finish_button: Button = %SessionFinish
 
 
+func _enter_tree() -> void:
+	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.GRIDSHOT:
+		$TargetPool.capacity = GridshotBoard.DEFAULT_ACTIVE_COUNT
+
+
 func _ready() -> void:
+	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.GRIDSHOT:
+		_gridshot = GridshotBoard.new(target_pool, classic_config.seed_value)
 	camera.capture_on_click = true
 	camera.mouse_released.connect(pause_session)
 	get_window().focus_exited.connect(pause_session)
@@ -143,7 +152,10 @@ func _on_session_finished() -> void:
 
 
 func _clear_targets() -> void:
-	target_pool.clear()
+	if _gridshot != null:
+		_gridshot.reset()
+	else:
+		target_pool.clear()
 	_active_target = null
 
 
@@ -188,6 +200,9 @@ func _physics_process(delta: float) -> void:
 	if session.state != SessionClock.State.RUNNING:
 		return
 	_update_clock_label()
+	if _gridshot != null:
+		_gridshot.fill(classic_config.target_lifetime_seconds(), session.elapsed_usec())
+		return
 	if _active_target != null:
 		if _active_target.is_active():
 			return
@@ -207,7 +222,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
-	aim_metrics.capture(request, session.elapsed_usec(), _active_target, _target_appeared_usec)
+	var elapsed := session.elapsed_usec()
+	if _gridshot == null:
+		aim_metrics.capture(request, elapsed, _active_target, _target_appeared_usec)
+		return
+	var cell := _gridshot.reference_for(request.pose)
+	if cell == null:
+		aim_metrics.capture(request, elapsed, null, -1)
+	else:
+		aim_metrics.capture(request, elapsed, cell.target, cell.appeared_usec)
 
 
 func _refresh_metrics() -> void:

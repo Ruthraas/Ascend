@@ -248,3 +248,12 @@ msgstr "Pontos: %d"
 
 msgid "CLASSIC_MENU"
 msgstr "Menu"
+
+msgid "CLASSIC_EXERCISE"
+msgstr "Exercício"
+
+msgid "CLASSIC_BASIC"
+msgstr "Arena básica"
+
+msgid "CLASSIC_GRIDSHOT"
+msgstr "Gridshot"

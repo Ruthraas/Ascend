@@ -42,6 +42,7 @@ static func verify_menu_session(tree: SceneTree, directory: String) -> bool:
 		return false
 	setup.duration.get_line_edit().text = "42"
 	setup.difficulty.select(2)
+	setup.exercise.select(0)
 	(setup.get_node("Start") as Button).pressed.emit()
 	if tree.current_scene != null:
 		tree.unload_current_scene()
