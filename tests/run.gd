@@ -2,6 +2,7 @@ extends SceneTree
 
 const Settings = preload("res://storage/settings_store.gd")
 const Profile = preload("res://games/game_profile.gd")
+const ArenaTests = preload("res://tests/arena_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
 
@@ -27,10 +28,11 @@ func _run() -> void:
 		"profiles/valid": _valid_profile,
 		"profiles/rejected": _rejected_profiles,
 		"profiles/independent-preferences": _independent_preferences.bind(directory),
+		"arena/entries-and-boundaries": ArenaTests.verify.bind(self),
 	}
 	var failures := 0
 	for name: String in cases:
-		var result: Variant = cases[name].call()
+		var result: Variant = await cases[name].call()
 		if result == true:
 			print("PASS ", name)
 		else:

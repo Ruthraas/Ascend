@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://training/aim/arena/training_arena.tscn" id="1"]
+
+[node name="ArenaPreview" instance=ExtResource("1")]
+
+[node name="PreviewCamera" type="Camera3D" parent="SpawnPoints/Start" index="0"]
+position = Vector3(0, 1.65, 0)
+rotation_degrees = Vector3(-5, 0, 0)
+current = true
