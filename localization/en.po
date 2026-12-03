@@ -173,3 +173,6 @@ msgstr "Revert"
 
 msgid "SET_VIDEO_RESTORED"
 msgstr "Video settings restored."
+
+msgid "ARENA_CAMERA_HELP"
+msgstr "Click to look around. Esc releases the cursor."

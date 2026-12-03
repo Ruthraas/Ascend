@@ -3,6 +3,7 @@ extends SceneTree
 const Settings = preload("res://storage/settings_store.gd")
 const Profile = preload("res://games/game_profile.gd")
 const ArenaTests = preload("res://tests/arena_tests.gd")
+const CameraTests = preload("res://tests/fps_camera_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
 
@@ -29,6 +30,7 @@ func _run() -> void:
 		"profiles/rejected": _rejected_profiles,
 		"profiles/independent-preferences": _independent_preferences.bind(directory),
 		"arena/entries-and-boundaries": ArenaTests.verify.bind(self),
+		"camera/mouse-replay-at-30-60-144-fps": CameraTests.verify.bind(self),
 	}
 	var failures := 0
 	for name: String in cases:

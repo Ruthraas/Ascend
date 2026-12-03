@@ -10,4 +10,10 @@ Classic, Rhythm e Combat fornecem regras de exercício. O motor é responsável 
 
 Instancie `training/aim/arena/training_arena.tscn` para obter o cenário básico. A área interna mede 20 × 28 m, com limite vertical de 4,5 m. O piso está em Y = 0. As seis superfícies de limite usam corpos estáticos na camada 1. As marcações servem de referência visual e deixam a área de treino livre.
 
-Os pontos `SpawnPoints/Start` e `SpawnPoints/AlternateStart` ficam ao nível do piso e apontam para −Z. Use a altura do corpo e da câmera do modo de treino ao instanciar o jogador. Para inspecionar a arena com uma câmera fixa, abra `training/aim/arena/arena_preview.tscn` como cena independente.
+Os pontos `SpawnPoints/Start` e `SpawnPoints/AlternateStart` ficam ao nível do piso e apontam para −Z. Use a altura do corpo e da câmera do modo de treino ao instanciar o jogador. Para inspecionar a arena, abra `training/aim/arena/arena_preview.tscn` como cena independente.
+
+## Câmera FPS
+
+Instancie `training/aim/camera/fps_camera.tscn` na altura dos olhos. A raiz gira no eixo horizontal, e o nó `Pitch` gira no eixo vertical, limitado a ±89°. Cada evento usa `screen_relative` e aplica a rotação em graus por contagem sem multiplicar pelo tempo de quadro. A prévia usa uma taxa provisória de 0,1° por contagem. [Entrada de mouse no Godot](https://docs.godotengine.org/en/4.7/classes/class_inputeventmousemotion.html)
+
+A prévia da arena captura o cursor com um clique. Esc, perda de foco, pausa ou remoção da câmera restauram o modo anterior do cursor e a acumulação de entrada. Cenas de treino podem controlar a captura por `capture_mouse()` e `release_mouse()`.
