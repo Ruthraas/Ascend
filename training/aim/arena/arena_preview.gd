@@ -6,6 +6,7 @@ const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
 const GridshotBoard = preload("res://training/classic/gridshot_board.gd")
 const MicroshotPattern = preload("res://training/classic/microshot_pattern.gd")
+const TrackingRun = preload("res://training/classic/tracking_run.gd")
 const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
@@ -24,6 +25,7 @@ var session: SessionClock
 var aim_metrics := AimMetrics.new()
 var _gridshot: GridshotBoard
 var _microshot: MicroshotPattern
+var _tracking: TrackingRun
 var _target_appeared_usec: int = -1
 var _active_target: Target
 var _next_position: int = 0
@@ -46,6 +48,7 @@ var _shown_seconds: int = -1
 @onready var reaction_readout: Label = %ReactionReadout
 @onready var angular_readout: Label = %AngularReadout
 @onready var score_label: Label = %ClassicScore
+@onready var tracking_readout: Label = %TrackingReadout
 @onready var menu_button: Button = %SessionMenu
 @onready var finish_button: Button = %SessionFinish
 
@@ -60,6 +63,14 @@ func _ready() -> void:
 		_gridshot = GridshotBoard.new(target_pool, classic_config.seed_value)
 	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.MICROSHOT:
 		_microshot = MicroshotPattern.new(target_pool, classic_config.seed_value)
+	if classic_config != null and classic_config.exercise == ClassicConfig.Exercise.TRACKING:
+		_tracking = TrackingRun.new(classic_config.difficulty)
+		player.set_physics_process(false)
+		mouse_help.text = "TRACKING_HELP"
+		shot_counts.hide()
+		reaction_readout.hide()
+		angular_readout.hide()
+		tracking_readout.show()
 	camera.capture_on_click = true
 	camera.mouse_released.connect(pause_session)
 	get_window().focus_exited.connect(pause_session)
@@ -74,14 +85,14 @@ func _ready() -> void:
 	_apply_preferences()
 	if classic_config != null:
 		duration_seconds = classic_config.duration_seconds
-		score_label.show()
+		score_label.visible = _tracking == null
 	start_session()
 
 
 func _apply_preferences() -> void:
 	var controls: Dictionary = Settings.new(settings_directory.path_join("settings.json")).load_settings().controls
 	SettingsRuntime.apply_controls(controls)
-	if controls != Settings.DEFAULT_CONTROLS:
+	if controls != Settings.DEFAULT_CONTROLS and _tracking == null:
 		mouse_help.text = "ARENA_CUSTOM_MOVEMENT_HELP"
 
 	var profile := Profile.load_profile()
@@ -110,6 +121,7 @@ func restart_session() -> void:
 
 func pause_session() -> void:
 	if session.pause():
+		_finish_tracking_segment()
 		_set_gameplay(false)
 		_refresh_controls()
 
@@ -135,6 +147,8 @@ func _toggle_pause() -> void:
 
 func _reset_run() -> void:
 	aim_metrics.reset()
+	if _tracking != null:
+		_tracking.reset()
 	_refresh_metrics()
 	_clear_targets()
 	if _microshot != null:
@@ -152,6 +166,7 @@ func _reset_run() -> void:
 
 
 func _on_session_finished() -> void:
+	_finish_tracking_segment()
 	_set_gameplay(false)
 	_clear_targets()
 	_refresh_controls()
@@ -166,13 +181,13 @@ func _clear_targets() -> void:
 
 
 func _set_gameplay(active: bool) -> void:
-	shooter.accepting_input = active
+	shooter.accepting_input = active and _tracking == null
 	if not active:
 		aim_metrics.clear_pending()
 		camera.release_mouse()
 		shooter.reset_trigger()
 	player.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
-	target_pool.set_physics_process(active)
+	target_pool.set_physics_process(active and _tracking == null)
 	mouse_help.visible = active
 
 
@@ -206,6 +221,9 @@ func _physics_process(delta: float) -> void:
 	if session.state != SessionClock.State.RUNNING:
 		return
 	_update_clock_label()
+	if _tracking != null:
+		_step_tracking()
+		return
 	if _gridshot != null:
 		_gridshot.fill(classic_config.target_lifetime_seconds(), session.elapsed_usec())
 		return
@@ -230,6 +248,25 @@ func _physics_process(delta: float) -> void:
 		_target_appeared_usec = session.elapsed_usec()
 
 
+func _step_tracking() -> void:
+	var elapsed := session.elapsed_usec()
+	var position := _tracking.position_at(elapsed)
+	if _active_target == null:
+		_active_target = target_pool.spawn(position, float(duration_seconds))
+	if _active_target == null:
+		return
+	_active_target.position = position
+	var on_target := camera.is_mouse_captured() and TrackingRun.aims_at(
+		shooter.lens.global_transform, _active_target.global_position, _active_target.sphere.radius)
+	_tracking.sample(elapsed, on_target)
+
+
+func _finish_tracking_segment() -> void:
+	if _tracking != null:
+		_tracking.sample(session.elapsed_usec(), false)
+		_refresh_metrics()
+
+
 func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 	var elapsed := session.elapsed_usec()
 	if _gridshot == null:
@@ -243,6 +280,12 @@ func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 
 
 func _refresh_metrics() -> void:
+	if _tracking != null:
+		var elapsed := session.elapsed_usec()
+		var seconds := float(_tracking.on_target_usec) / USEC_PER_SECOND
+		var percent := 100.0 * _tracking.on_target_usec / elapsed if elapsed > 0 else 0.0
+		tracking_readout.text = tr(&"TRACKING_RESULT") % [seconds, percent]
+		return
 	var summary := aim_metrics.summary()
 	shot_counts.text = tr(&"AIM_SHOT_COUNTS") % [summary.hits, summary.misses]
 	if classic_config != null:

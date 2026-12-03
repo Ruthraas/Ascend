@@ -260,3 +260,12 @@ msgstr "Gridshot"
 
 msgid "CLASSIC_MICROSHOT"
 msgstr "Microshot"
+
+msgid "CLASSIC_TRACKING"
+msgstr "Tracking"
+
+msgid "TRACKING_HELP"
+msgstr "Click to capture the mouse. Keep your crosshair on the target."
+
+msgid "TRACKING_RESULT"
+msgstr "On target: %.2f s (%.1f%%)"
