@@ -37,3 +37,9 @@ O raio percorre até 30 m por padrão. A camada 1 contém oclusores da arena, a 
 `TargetPool` pré-carrega as instâncias ao entrar na cena. Chame `spawn(posição_local, duração)` no passo de física. A esfera deve caber nos limites da área e ficar livre de paredes, jogadores e outros alvos. A rotina retorna `null` em caso de posição inválida ou capacidade esgotada.
 
 Ao expirar ou ser devolvido com `release(alvo)`, o alvo some e sai da camada de colisão. A prévia devolve o alvo após um acerto e reutiliza a mesma instância em três posições. O disparo ignora um alvo devolvido mesmo quando a consulta seguinte acontece no mesmo passo de física.
+
+## Tempo de sessão
+
+`SessionClock` mede tempo ativo em microssegundos com um relógio monotônico. Pausar congela a contagem e o tempo de vida dos alvos. Retomar usa a duração restante. Encerrar emite uma única notificação, tanto pelo botão quanto ao atingir o limite. [Relógio monotônico do Godot](https://docs.godotengine.org/en/4.7/classes/class_time.html)
+
+A prévia inicia uma sessão de 30 segundos. Os botões permitem pausar, retomar, encerrar e reiniciar. Esc ou perda de foco pausam a sessão e liberam a captura do mouse. Reiniciar volta ao primeiro ponto, esvazia a fila de disparos, limpa o feedback e devolve os alvos ao pool. A câmera mantém a sensibilidade e o FOV do perfil.

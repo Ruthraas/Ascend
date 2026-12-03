@@ -2,28 +2,53 @@ extends Node3D
 
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
+const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 const TargetPool = preload("res://training/aim/targets/target_pool.gd")
+const SessionClock = preload("res://training/aim/session/session_clock.gd")
 const Settings = preload("res://storage/settings_store.gd")
 const SettingsRuntime = preload("res://app/settings_runtime.gd")
+const USEC_PER_SECOND: int = 1_000_000
+
+@export_range(1, 3600, 1) var duration_seconds: int = 30
 
 var settings_directory: String = "user://"
+var session_time_source: Callable
+var session: SessionClock
 var _active_target: Target
 var _next_position: int = 0
 var _respawn_delay: float = 0.0
+var _shown_seconds: int = -1
 
+@onready var player: FPSPlayer = $SpawnPoints/Start/Player
 @onready var camera: FPSCamera = $SpawnPoints/Start/Player/FPSCamera
 @onready var shooter: ShotEmitter = $SpawnPoints/Start/Player/ShotEmitter
 @onready var shot_feedback: Label = $Controls/ShotFeedback
 @onready var target_pool: TargetPool = $TargetPool
 @onready var target_positions: Node3D = $TargetPositions
 @onready var mouse_help: Label = $Controls/MouseHelp
+@onready var clock_label: Label = %SessionTime
+@onready var state_label: Label = %SessionState
+@onready var pause_button: Button = %SessionPause
+@onready var finish_button: Button = %SessionFinish
 
 
 func _ready() -> void:
 	camera.capture_on_click = true
+	camera.mouse_released.connect(pause_session)
+	get_window().focus_exited.connect(pause_session)
 	shooter.shot_resolved.connect(_show_shot_feedback)
+	session = SessionClock.new(session_time_source)
+	session.finished.connect(_on_session_finished)
+	pause_button.pressed.connect(_toggle_pause)
+	finish_button.pressed.connect(session.finish)
+	%SessionRestart.pressed.connect(restart_session)
+	_apply_preferences()
+	start_session()
+
+
+func _apply_preferences() -> void:
 	var controls: Dictionary = Settings.new(settings_directory.path_join("settings.json")).load_settings().controls
 	SettingsRuntime.apply_controls(controls)
 	if controls != Settings.DEFAULT_CONTROLS:
@@ -39,7 +64,107 @@ func _ready() -> void:
 		camera.apply_profile(profile, profile.default_preferences)
 
 
+func start_session() -> void:
+	if duration_seconds <= 0:
+		return
+	camera.release_mouse()
+	session.start(duration_seconds * USEC_PER_SECOND)
+	_reset_run()
+
+
+func restart_session() -> void:
+	camera.release_mouse()
+	if session.restart():
+		_reset_run()
+
+
+func pause_session() -> void:
+	if session.pause():
+		_set_gameplay(false)
+		_refresh_controls()
+
+
+func resume_session() -> void:
+	if session.resume():
+		_set_gameplay(true)
+		_refresh_controls()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel") and session.state == SessionClock.State.RUNNING:
+		pause_session()
+		get_viewport().set_input_as_handled()
+
+
+func _toggle_pause() -> void:
+	if session.state == SessionClock.State.PAUSED:
+		resume_session()
+	else:
+		pause_session()
+
+
+func _reset_run() -> void:
+	_clear_targets()
+	shooter.reset_trigger()
+	_next_position = 0
+	_respawn_delay = 0.0
+	player.position = Vector3.ZERO
+	player.velocity = Vector3.ZERO
+	camera.rotation = Vector3.ZERO
+	camera.pitch.rotation = Vector3.ZERO
+	shot_feedback.text = ""
+	_set_gameplay(true)
+	_refresh_controls()
+
+
+func _on_session_finished() -> void:
+	_set_gameplay(false)
+	_clear_targets()
+	_refresh_controls()
+
+
+func _clear_targets() -> void:
+	target_pool.clear()
+	_active_target = null
+
+
+func _set_gameplay(active: bool) -> void:
+	shooter.accepting_input = active
+	if not active:
+		camera.release_mouse()
+		shooter.reset_trigger()
+	player.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	target_pool.set_physics_process(active)
+	mouse_help.visible = active
+
+
+func _refresh_controls() -> void:
+	var paused := session.state == SessionClock.State.PAUSED
+	var finished := session.state == SessionClock.State.FINISHED
+	pause_button.disabled = finished
+	finish_button.disabled = finished
+	pause_button.text = "SESSION_RESUME" if paused else "SESSION_PAUSE"
+	if finished:
+		state_label.text = "SESSION_FINISHED"
+	elif paused:
+		state_label.text = "SESSION_PAUSED"
+	else:
+		state_label.text = "SESSION_RUNNING"
+	_update_clock_label()
+
+
+func _update_clock_label() -> void:
+	var seconds := ceili(float(session.remaining_usec()) / USEC_PER_SECOND)
+	if seconds != _shown_seconds:
+		_shown_seconds = seconds
+		clock_label.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]
+
+
 func _physics_process(delta: float) -> void:
+	session.update()
+	if session.state != SessionClock.State.RUNNING:
+		return
+	_update_clock_label()
 	if _active_target != null:
 		if _active_target.is_active():
 			return

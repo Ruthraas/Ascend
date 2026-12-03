@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://training/aim/arena/training_arena.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://training/aim/player/fps_player.tscn" id="2"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://training/aim/arena/arena_preview.gd" id="3"]
 
 [ext_resource type="Script" path="res://training/aim/targets/target_pool.gd" id="4"]
+
+[ext_resource type="Theme" path="res://ui/ascend_theme.tres" id="5"]
 
 [node name="ArenaPreview" instance=ExtResource("1")]
 script = ExtResource("3")
@@ -63,6 +65,45 @@ theme_override_colors/font_shadow_color = Color(0.04, 0.06, 0.08, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 horizontal_alignment = 1
+
+[node name="SessionPanel" type="PanelContainer" parent="Controls"]
+offset_left = 12.0
+offset_top = 12.0
+theme = ExtResource("5")
+
+[node name="SessionLayout" type="VBoxContainer" parent="Controls/SessionPanel"]
+layout_mode = 2
+
+[node name="Readout" type="HBoxContainer" parent="Controls/SessionPanel/SessionLayout"]
+layout_mode = 2
+
+[node name="SessionState" type="Label" parent="Controls/SessionPanel/SessionLayout/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SESSION_RUNNING"
+
+[node name="SessionTime" type="Label" parent="Controls/SessionPanel/SessionLayout/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Controls/SessionPanel/SessionLayout"]
+layout_mode = 2
+
+[node name="SessionPause" type="Button" parent="Controls/SessionPanel/SessionLayout/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SESSION_PAUSE"
+
+[node name="SessionFinish" type="Button" parent="Controls/SessionPanel/SessionLayout/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SESSION_FINISH"
+
+[node name="SessionRestart" type="Button" parent="Controls/SessionPanel/SessionLayout/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SESSION_RESTART"
 
 [node name="TargetPool" type="Node3D" parent="." index="7"]
 script = ExtResource("4")
