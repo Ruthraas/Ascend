@@ -2,6 +2,7 @@ class_name ClassicSessionConfig
 extends RefCounted
 
 enum Difficulty { EASY, NORMAL, HARD }
+enum Exercise { BASIC, GRIDSHOT }
 
 const MIN_DURATION_SECONDS: int = 1
 const MAX_DURATION_SECONDS: int = 3600
@@ -15,16 +16,22 @@ const TARGET_LIFETIMES: Dictionary[int, float] = {
 
 var duration_seconds: int
 var difficulty: Difficulty
+var exercise: Exercise
+var seed_value: int
 
 
-static func create(duration: Variant, level: Variant) -> ClassicSessionConfig:
+static func create(duration: Variant, level: Variant, mode: Variant = Exercise.BASIC, seed: int = 0) -> ClassicSessionConfig:
 	if not duration is int or duration < MIN_DURATION_SECONDS or duration > MAX_DURATION_SECONDS:
 		return null
 	if not level is int or not TARGET_LIFETIMES.has(level):
 		return null
+	if not mode is int or mode not in [Exercise.BASIC, Exercise.GRIDSHOT]:
+		return null
 	var config := ClassicSessionConfig.new()
 	config.duration_seconds = duration
 	config.difficulty = level as Difficulty
+	config.exercise = mode as Exercise
+	config.seed_value = seed
 	return config
 
 

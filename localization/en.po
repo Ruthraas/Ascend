@@ -248,3 +248,12 @@ msgstr "Score: %d"
 
 msgid "CLASSIC_MENU"
 msgstr "Menu"
+
+msgid "CLASSIC_EXERCISE"
+msgstr "Exercise"
+
+msgid "CLASSIC_BASIC"
+msgstr "Basic arena"
+
+msgid "CLASSIC_GRIDSHOT"
+msgstr "Gridshot"

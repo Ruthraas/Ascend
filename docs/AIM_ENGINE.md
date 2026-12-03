@@ -55,3 +55,9 @@ A reação mede o intervalo da aparição até o disparo que acerta a mesma ativ
 No menu Classic Aim, escolha a duração em segundos e a dificuldade, depois inicie a sessão na arena. A duração aceita inteiros de 1 a 3.600 segundos. As dificuldades Fácil, Normal e Difícil dão aos alvos respectivamente 4,5 s, 3 s e 1,5 s antes de expirar. A prévia Classic usa os mesmos controles, perfil e cronômetro do Aim Engine.
 
 A pontuação soma 100 pontos por acerto e desconta 25 por erro, incluindo disparos bloqueados. O resultado mínimo é zero. A pontuação aparece ao pausar ou encerrar e volta a zero ao reiniciar.
+
+## Gridshot
+
+Selecione Gridshot no Classic Aim. A grade tem nove células e mantém até três alvos ativos, um por célula. Ao acertar ou expirar, o pool recebe o alvo e o próximo passo de física tenta ocupar uma célula livre. Células bloqueadas são ignoradas. Se a grade atingir o limite ou ficar sem posição válida, a reposição espera uma vaga.
+
+A sessão sorteia posições com uma seed. Reiniciar aplica a mesma seed na mesma versão do Godot. Uma nova sessão sorteia outra. O erro angular usa o alvo ativo mais alinhado à direção da mira. Ao encerrar, todos os alvos são desativados e a reposição para. [RandomNumberGenerator no Godot](https://docs.godotengine.org/en/4.7/classes/class_randomnumbergenerator.html)
