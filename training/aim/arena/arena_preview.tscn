@@ -87,6 +87,12 @@ text = "SESSION_RUNNING"
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="SessionMenu" type="Button" parent="Controls/SessionPanel/SessionLayout/Readout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "CLASSIC_MENU"
+
 [node name="Actions" type="HBoxContainer" parent="Controls/SessionPanel/SessionLayout"]
 layout_mode = 2
 
@@ -110,8 +116,16 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="ShotCounts" type="Label" parent="Controls/SessionPanel/SessionLayout/MetricsReadout"]
+[node name="Totals" type="HBoxContainer" parent="Controls/SessionPanel/SessionLayout/MetricsReadout"]
+layout_mode = 2
+
+[node name="ShotCounts" type="Label" parent="Controls/SessionPanel/SessionLayout/MetricsReadout/Totals"]
 unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ClassicScore" type="Label" parent="Controls/SessionPanel/SessionLayout/MetricsReadout/Totals"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="ReactionReadout" type="Label" parent="Controls/SessionPanel/SessionLayout/MetricsReadout"]

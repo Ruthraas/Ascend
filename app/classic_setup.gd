@@ -1,0 +1,34 @@
+extends VBoxContainer
+
+const Config = preload("res://training/classic/classic_session_config.gd")
+
+signal session_requested(config: Config)
+
+@onready var duration: SpinBox = $Duration
+@onready var difficulty: OptionButton = $Difficulty
+@onready var status: Label = $Status
+
+
+func _ready() -> void:
+	duration.min_value = Config.MIN_DURATION_SECONDS
+	duration.max_value = Config.MAX_DURATION_SECONDS
+	duration.value = 30
+	difficulty.add_item("CLASSIC_EASY", Config.Difficulty.EASY)
+	difficulty.add_item("CLASSIC_NORMAL", Config.Difficulty.NORMAL)
+	difficulty.add_item("CLASSIC_HARD", Config.Difficulty.HARD)
+	difficulty.select(1)
+	$Start.pressed.connect(_start)
+
+
+func _start() -> void:
+	duration.apply()
+	var config := Config.create(int(duration.value), difficulty.get_selected_id())
+	if config == null:
+		status.text = "CLASSIC_INVALID_CONFIG"
+		return
+	status.text = ""
+	session_requested.emit(config)
+
+
+func show_launch_error() -> void:
+	status.text = "CLASSIC_LAUNCH_ERROR"

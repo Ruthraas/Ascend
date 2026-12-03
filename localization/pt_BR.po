@@ -218,3 +218,33 @@ msgstr "Reação média: %s"
 
 msgid "AIM_MEAN_ANGLE"
 msgstr "Erro angular médio: %s"
+
+msgid "CLASSIC_DURATION"
+msgstr "Duração (segundos)"
+
+msgid "CLASSIC_DIFFICULTY"
+msgstr "Dificuldade"
+
+msgid "CLASSIC_EASY"
+msgstr "Fácil"
+
+msgid "CLASSIC_NORMAL"
+msgstr "Normal"
+
+msgid "CLASSIC_HARD"
+msgstr "Difícil"
+
+msgid "CLASSIC_START"
+msgstr "Iniciar treino"
+
+msgid "CLASSIC_INVALID_CONFIG"
+msgstr "Verifique a duração e a dificuldade."
+
+msgid "CLASSIC_LAUNCH_ERROR"
+msgstr "Não foi possível abrir a arena."
+
+msgid "CLASSIC_SCORE"
+msgstr "Pontos: %d"
+
+msgid "CLASSIC_MENU"
+msgstr "Menu"
