@@ -2,7 +2,23 @@
 
 Treinador desktop offline de FPS para Windows 10 e 11 x64. O primeiro perfil é para VALORANT, com exercícios de mira e aprendizado em português brasileiro e inglês.
 
-O projeto está na fundação documental. A configuração do editor, a execução e a exportação serão adicionadas nas respectivas Issues.
+## Ambiente de desenvolvimento
+
+Use o Godot 4.7.2 estável (edição padrão) e os templates de exportação da mesma versão. Abra o arquivo `project.godot` no editor para executar a cena inicial. [Distribuição oficial do Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/)
+
+A importação headless pode ser verificada na raiz do checkout.
+
+```powershell
+godot --version
+godot --headless --editor --path . --import
+```
+
+O preset Windows Desktop gera um executável x64 com os recursos incorporados. Após instalar os templates pelo editor, indique o destino no comando de exportação.
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+godot --headless --path . --export-release "Windows Desktop" build/Ascend.exe
+```
 
 - [Visão](docs/VISION.md)
 - [Arquitetura](docs/ARCHITECTURE.md)
