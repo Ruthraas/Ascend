@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "valorant",
+  "display_name": "VALORANT",
+  "yaw_degrees_per_count": 0.06996,
+  "yaw_source": "https://kovaaks.com/kovaaks/sens-converter",
+  "default_preferences": {
+    "sensitivity": 0.4,
+    "dpi": 800,
+    "horizontal_fov_degrees": 103.0
+  }
+}
