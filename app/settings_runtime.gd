@@ -16,11 +16,15 @@ static func apply(preferences: Dictionary, viewport: Viewport) -> void:
 	AudioServer.set_bus_volume_db(master, linear_to_db(maxf(volume, 0.0001)))
 	AudioServer.set_bus_mute(master, volume == 0.0)
 
+	apply_controls(preferences.controls)
+
+
+static func apply_controls(controls: Dictionary) -> void:
 	for action: String in Store.DEFAULT_CONTROLS:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 		InputMap.action_erase_events(action)
-		var binding: int = preferences.controls[action]
+		var binding: int = controls[action]
 		if binding < 0:
 			var mouse := InputEventMouseButton.new()
 			mouse.button_index = -binding as MouseButton

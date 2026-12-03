@@ -19,3 +19,9 @@ Instancie `training/aim/camera/fps_camera.tscn` na altura dos olhos. A raiz gira
 A prévia carrega as preferências do perfil VALORANT. A rotação em graus por contagem é o coeficiente do perfil multiplicado pela sensibilidade salva. O DPI descreve o mouse do jogador. A câmera usa o FOV horizontal em graus e conserva esse ângulo quando a proporção da janela muda. O Godot aceita valores de 1° a 179°. Valores previamente salvos fora desse intervalo são ajustados ao limite mais próximo, preservando as demais preferências. [Projeção Camera3D](https://docs.godotengine.org/en/4.7/classes/class_camera3d.html)
 
 A prévia da arena captura o cursor com um clique. Esc, perda de foco, pausa ou remoção da câmera restauram o modo anterior do cursor e a acumulação de entrada. Cenas de treino podem controlar a captura por `capture_mouse()` e `release_mouse()`.
+
+## Movimentação FPS
+
+`training/aim/player/fps_player.tscn` reúne a cápsula de colisão e a câmera FPS. Instancie o corpo ao nível do piso em um dos pontos de entrada. A velocidade é aplicada no passo de física. A direção segue o yaw da câmera e as diagonais mantêm a velocidade máxima do movimento em linha reta. O motor do Godot resolve contato com o piso, paredes, obstáculos e deslizamento. [CharacterBody3D no Godot](https://docs.godotengine.org/en/4.7/classes/class_characterbody3d.html)
+
+Na prévia da arena, clique para capturar e use WASD e Espaço, ou os controles salvos, para andar e pular. Esc libera o cursor e suspende os comandos de movimento.

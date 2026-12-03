@@ -2,13 +2,22 @@ extends Node3D
 
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
+const Settings = preload("res://storage/settings_store.gd")
+const SettingsRuntime = preload("res://app/settings_runtime.gd")
 
 var settings_directory: String = "user://"
 
-@onready var camera: FPSCamera = $SpawnPoints/Start/FPSCamera
+@onready var camera: FPSCamera = $SpawnPoints/Start/Player/FPSCamera
+@onready var mouse_help: Label = $Controls/MouseHelp
 
 
 func _ready() -> void:
+	camera.capture_on_click = true
+	var controls: Dictionary = Settings.new(settings_directory.path_join("settings.json")).load_settings().controls
+	SettingsRuntime.apply_controls(controls)
+	if controls != Settings.DEFAULT_CONTROLS:
+		mouse_help.text = "ARENA_CUSTOM_MOVEMENT_HELP"
+
 	var profile := Profile.load_profile()
 	if profile == null:
 		push_warning("VALORANT profile unavailable. The preview uses the camera defaults.")

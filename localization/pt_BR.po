@@ -174,5 +174,8 @@ msgstr "Restaurar"
 msgid "SET_VIDEO_RESTORED"
 msgstr "Configuração de vídeo restaurada."
 
-msgid "ARENA_CAMERA_HELP"
-msgstr "Clique para olhar. Esc libera o cursor."
+msgid "ARENA_MOVEMENT_HELP"
+msgstr "Clique para capturar. WASD move, Espaço pula e Esc libera o cursor."
+
+msgid "ARENA_CUSTOM_MOVEMENT_HELP"
+msgstr "Clique para capturar. Use os controles configurados para mover e pular. Esc libera o cursor."
