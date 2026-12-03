@@ -1,0 +1,124 @@
+name: Windows build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  GODOT_EDITOR_SHA256: 731980F9608D61333E5BAF54A2EF17210ACC7A538446C0CB9969F002ACA1E953
+  GODOT_TEMPLATES_SHA256: F298490B8D44D934BE425A5A65A51BF15F422428B229A06A6E11D9FFEA248011
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Validate and export
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'ascend-godot'
+          New-Item -ItemType Directory -Path $folder | Out-Null
+
+          function Get-GodotAsset([string] $asset, [string] $sha256) {
+            $path = Join-Path $folder $asset
+            $url = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_VERSION/$asset"
+            curl.exe --fail --location --silent --show-error --retry 3 $url --output $path
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -Algorithm SHA256 $path).Hash -ne $sha256) {
+              throw "Download or SHA-256 check failed for $asset"
+            }
+            return $path
+          }
+
+          $editor = Get-GodotAsset "Godot_v${env:GODOT_VERSION}_win64.exe.zip" $env:GODOT_EDITOR_SHA256
+          Expand-Archive -LiteralPath $editor -DestinationPath $folder
+          New-Item -ItemType File -Path (Join-Path $folder '_sc_') | Out-Null
+          $godot = Join-Path $folder "Godot_v${env:GODOT_VERSION}_win64_console.exe"
+          & $godot --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $import = & $godot --headless --editor --path . --import 2>&1
+          $importCode = $LASTEXITCODE
+          $import | ForEach-Object { Write-Host $_ }
+          if ($importCode -ne 0 -or ($import | Select-String 'SCRIPT ERROR|ERROR:')) { throw 'Godot import failed.' }
+          & $godot --headless --path . --script res://tests/run.gd
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $archive = Get-GodotAsset "Godot_v${env:GODOT_VERSION}_export_templates.tpz" $env:GODOT_TEMPLATES_SHA256
+          $version = $env:GODOT_VERSION.Replace('-', '.')
+          $templates = Join-Path $folder "editor_data/export_templates/$version"
+          New-Item -ItemType Directory -Path $templates -Force | Out-Null
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+          try {
+            $entry = $zip.GetEntry('templates/windows_release_x86_64.exe')
+            if (-not $entry) { throw 'Windows x64 release template is missing.' }
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $templates $entry.Name))
+          } finally {
+            $zip.Dispose()
+          }
+
+          New-Item -ItemType Directory -Path build -Force | Out-Null
+          & $godot --headless --path . --export-release 'Windows Desktop' build/Ascend.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ascend-windows-x64-candidate
+          path: build/Ascend.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  smoke:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ascend-windows-x64-candidate
+          path: smoke
+
+      - name: Start standalone executable with network blocked
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path -LiteralPath smoke/Ascend.exe).Path
+          $log = Join-Path $env:RUNNER_TEMP 'ascend-smoke.log'
+          $arguments = @('--headless', '--quit-after', '3', '--log-file', ('"{0}"' -f $log))
+          $rule = New-NetFirewallRule -DisplayName 'Ascend CI offline smoke' -Direction Outbound -Program $exe -Action Block -Profile Any
+          try {
+            if (Get-NetFirewallProfile -PolicyStore ActiveStore | Where-Object Enabled -ne 'True') {
+              throw 'Windows Firewall must be active for the offline smoke test.'
+            }
+            $process = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru -WindowStyle Hidden
+            if (-not $process.WaitForExit(15000)) {
+              Stop-Process -Id $process.Id
+              throw 'Ascend did not exit before the timeout.'
+            }
+            if (-not (Test-Path -LiteralPath $log -PathType Leaf)) { throw 'Startup log is missing.' }
+            Get-Content -LiteralPath $log
+            if ($process.ExitCode -ne 0 -or (Select-String -Path $log -Pattern 'SCRIPT ERROR|ERROR:')) {
+              throw "Ascend startup failed (exit code $($process.ExitCode))."
+            }
+            if (-not (Select-String -Path $log -SimpleMatch 'Godot Engine v')) { throw 'Expected Godot startup message not found.' }
+          } finally {
+            $rule | Remove-NetFirewallRule
+          }
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Ascend-windows-x64
+          path: smoke/Ascend.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
