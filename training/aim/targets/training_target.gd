@@ -4,6 +4,7 @@ const COLLISION_LAYER: int = 1 << 2
 
 @onready var sphere: SphereShape3D = $Shape.shape
 
+var activation_id: int = 0
 var remaining_time: float = 0.0
 
 
@@ -13,6 +14,7 @@ func is_active() -> bool:
 
 func activate(local_position: Vector3, lifetime: float) -> void:
 	position = local_position
+	activation_id += 1
 	remaining_time = lifetime
 	collision_layer = COLLISION_LAYER
 	show()

@@ -209,3 +209,12 @@ msgstr "Encerrar"
 
 msgid "SESSION_RESTART"
 msgstr "Reiniciar"
+
+msgid "AIM_SHOT_COUNTS"
+msgstr "Acertos: %d  Erros: %d"
+
+msgid "AIM_MEAN_REACTION"
+msgstr "Reação média: %s"
+
+msgid "AIM_MEAN_ANGLE"
+msgstr "Erro angular médio: %s"

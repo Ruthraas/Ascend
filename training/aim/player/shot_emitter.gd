@@ -2,12 +2,17 @@ extends Node
 
 enum Outcome { MISS, BLOCKED, HIT }
 
+class ShotRequest:
+	var pose: Transform3D
+
 class ShotResult:
+	var request: ShotRequest
 	var outcome: Outcome
 	var origin: Vector3
 	var end_position: Vector3
 	var collider: CollisionObject3D
 
+signal shot_requested(request: ShotRequest)
 signal shot_resolved(result: ShotResult)
 
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
@@ -22,7 +27,7 @@ var accepting_input: bool = true
 @onready var lens: Camera3D = $"../FPSCamera/Pitch/Camera"
 
 var _query := PhysicsRayQueryParameters3D.new()
-var _queued: Array[Transform3D] = []
+var _queued: Array[ShotRequest] = []
 var _trigger_held: bool = false
 
 
@@ -47,7 +52,10 @@ func process_trigger(event: InputEvent) -> bool:
 	if _trigger_held or not event.is_action_pressed(&"fire"):
 		return false
 	_trigger_held = true
-	_queued.append(lens.global_transform)
+	var request := ShotRequest.new()
+	request.pose = lens.global_transform
+	_queued.append(request)
+	shot_requested.emit(request)
 	return true
 
 
@@ -57,8 +65,8 @@ func _physics_process(_delta: float) -> void:
 	var queued := _queued
 	_queued = []
 	var space := lens.get_world_3d().direct_space_state
-	for pose: Transform3D in queued:
-		shot_resolved.emit(_resolve(space, pose))
+	for request: ShotRequest in queued:
+		shot_resolved.emit(_resolve(space, request))
 
 
 func reset_trigger() -> void:
@@ -66,7 +74,8 @@ func reset_trigger() -> void:
 	_queued.clear()
 
 
-func _resolve(space: PhysicsDirectSpaceState3D, pose: Transform3D) -> ShotResult:
+func _resolve(space: PhysicsDirectSpaceState3D, request: ShotRequest) -> ShotResult:
+	var pose := request.pose
 	_query.from = pose.origin
 	_query.to = pose.origin - pose.basis.z.normalized() * shot_range
 	_query.exclude = []
@@ -82,6 +91,7 @@ func _resolve(space: PhysicsDirectSpaceState3D, pose: Transform3D) -> ShotResult
 		intersection = space.intersect_ray(_query)
 
 	var result := ShotResult.new()
+	result.request = request
 	result.origin = _query.from
 	result.end_position = _query.to
 	result.outcome = Outcome.MISS

@@ -43,3 +43,9 @@ Ao expirar ou ser devolvido com `release(alvo)`, o alvo some e sai da camada de 
 `SessionClock` mede tempo ativo em microssegundos com um relógio monotônico. Pausar congela a contagem e o tempo de vida dos alvos. Retomar usa a duração restante. Encerrar emite uma única notificação, tanto pelo botão quanto ao atingir o limite. [Relógio monotônico do Godot](https://docs.godotengine.org/en/4.7/classes/class_time.html)
 
 A prévia inicia uma sessão de 30 segundos. Os botões permitem pausar, retomar, encerrar e reiniciar. Esc ou perda de foco pausam a sessão e liberam a captura do mouse. Reiniciar volta ao primeiro ponto, esvazia a fila de disparos, limpa o feedback e devolve os alvos ao pool. A câmera mantém a sensibilidade e o FOV do perfil.
+
+## Métricas de mira
+
+A arena registra um evento por disparo resolvido e mantém o resumo da sessão em memória. O painel exibe as métricas ao pausar ou encerrar. O timestamp é o tempo ativo da sessão em microssegundos no instante da pressão. Acertos contam para a precisão. Bloqueios e disparos sem contato contam como erros, com resultados distintos nos eventos.
+
+A reação mede o intervalo da aparição até o disparo que acerta a mesma ativação do alvo. O erro angular em graus compara a direção do disparo com a direção do centro do alvo ativo no instante da pressão. Eventos sem alvo ou sem uma direção válida não entram na média angular. Uma média sem amostras aparece como traço. A precisão começa em 0% e reiniciar limpa os eventos.

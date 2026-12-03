@@ -8,6 +8,7 @@ const MovementTests = preload("res://tests/fps_movement_tests.gd")
 const ShotTests = preload("res://tests/shot_tests.gd")
 const TargetPoolTests = preload("res://tests/target_pool_tests.gd")
 const SessionTests = preload("res://tests/session_tests.gd")
+const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
 
@@ -44,6 +45,8 @@ func _run() -> void:
 		"targets/preview-hit-and-respawn": TargetPoolTests.verify_preview.bind(self, directory),
 		"session/monotonic-clock-and-single-finish": SessionTests.verify_clock,
 		"session/pause-and-repeated-restart": SessionTests.verify_preview.bind(self, directory),
+		"metrics/empty-session-and-known-replay": AimMetricsTests.verify_replay.bind(self),
+		"metrics/press-timestamps-and-restart": AimMetricsTests.verify_preview.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:
