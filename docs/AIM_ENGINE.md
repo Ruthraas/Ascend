@@ -25,3 +25,9 @@ A prévia da arena captura o cursor com um clique. Esc, perda de foco, pausa ou 
 `training/aim/player/fps_player.tscn` reúne a cápsula de colisão e a câmera FPS. Instancie o corpo ao nível do piso em um dos pontos de entrada. A velocidade é aplicada no passo de física. A direção segue o yaw da câmera e as diagonais mantêm a velocidade máxima do movimento em linha reta. O motor do Godot resolve contato com o piso, paredes, obstáculos e deslizamento. [CharacterBody3D no Godot](https://docs.godotengine.org/en/4.7/classes/class_characterbody3d.html)
 
 Na prévia da arena, clique para capturar e use WASD e Espaço, ou os controles salvos, para andar e pular. Esc libera o cursor e suspende os comandos de movimento.
+
+## Disparo simulado
+
+O jogador lê a ação `fire` enquanto a câmera está capturando o mouse. O emissor guarda a posição e a direção da câmera no instante da pressão e consulta o espaço físico no passo seguinte. Pressões repetidas sem soltar o controle geram um único disparo. Ao liberar a captura, as entradas pendentes são descartadas.
+
+O raio percorre até 30 m por padrão. A camada 1 contém oclusores da arena, a camada 2 contém o jogador e a camada 3 contém os alvos. O primeiro contato resolve o disparo como acerto ou bloqueio. A ausência de contato resolve como erro. Cada consulta emite um `shot_resolved` com origem, ponto final, resultado e colisor, quando houver. A prévia oferece um alvo fixo para inspeção. [Consultas de raio no Godot](https://docs.godotengine.org/en/4.7/classes/class_physicsrayqueryparameters3d.html)

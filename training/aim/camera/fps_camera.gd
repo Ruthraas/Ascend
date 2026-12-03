@@ -1,5 +1,7 @@
 extends Node3D
 
+signal mouse_released
+
 const Profile = preload("res://games/game_profile.gd")
 const GameSettings = preload("res://storage/game_settings_store.gd")
 const PITCH_LIMIT: float = deg_to_rad(89.0)
@@ -73,6 +75,7 @@ func release_mouse() -> void:
 	_owns_mouse = false
 	Input.use_accumulated_input = _previous_accumulation
 	Input.mouse_mode = _previous_mouse_mode
+	mouse_released.emit()
 
 
 func apply_profile(profile: Profile, preferences: Dictionary) -> Error:
