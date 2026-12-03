@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "NAV_HOME"
+msgstr "Home"
+
+msgid "NAV_CLASSIC_AIM"
+msgstr "Classic Aim"
+
+msgid "NAV_RHYTHM_AIM"
+msgstr "Rhythm Aim"
+
+msgid "NAV_COMBAT_AIM"
+msgstr "Combat Aim"
+
+msgid "NAV_CUSTOM_AIM"
+msgstr "Custom Aim"
+
+msgid "NAV_SENSITIVITY_LAB"
+msgstr "Sensitivity Lab"
+
+msgid "NAV_CROSSHAIR_LAB"
+msgstr "Crosshair Lab"
+
+msgid "NAV_MAP_ACADEMY"
+msgstr "Map Academy"
+
+msgid "NAV_COMPETITIVE_ACADEMY"
+msgstr "Competitive Academy"
+
+msgid "NAV_PERFORMANCE"
+msgstr "Performance"
+
+msgid "NAV_SETTINGS"
+msgstr "Settings"
+
+msgid "LANGUAGE_LABEL"
+msgstr "Language"
+
+msgid "HOME_RECENT"
+msgstr "Recent training"
+
+msgid "HOME_EMPTY"
+msgstr "No sessions recorded."
+
+msgid "HOME_CLASSIC_SHORTCUT"
+msgstr "Open Classic Aim"
+
+msgid "MODULE_UNAVAILABLE"
+msgstr "This module is not available yet."

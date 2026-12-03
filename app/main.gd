@@ -1,20 +1,26 @@
 extends PanelContainer
 
 const HOME: StringName = &"dashboard"
-const MODULES: Dictionary[StringName, String] = {
-	HOME: "Início",
-	&"classic_aim": "Classic Aim",
-	&"rhythm_aim": "Rhythm Aim",
-	&"combat_aim": "Combat Aim",
-	&"custom_aim": "Custom Aim",
-	&"sensitivity_lab": "Sensitivity Lab",
-	&"crosshair_lab": "Crosshair Lab",
-	&"map_academy": "Map Academy",
-	&"competitive_academy": "Competitive Academy",
-	&"performance": "Desempenho",
-	&"settings": "Configurações",
+const MODULES: Dictionary[StringName, StringName] = {
+	HOME: &"NAV_HOME",
+	&"classic_aim": &"NAV_CLASSIC_AIM",
+	&"rhythm_aim": &"NAV_RHYTHM_AIM",
+	&"combat_aim": &"NAV_COMBAT_AIM",
+	&"custom_aim": &"NAV_CUSTOM_AIM",
+	&"sensitivity_lab": &"NAV_SENSITIVITY_LAB",
+	&"crosshair_lab": &"NAV_CROSSHAIR_LAB",
+	&"map_academy": &"NAV_MAP_ACADEMY",
+	&"competitive_academy": &"NAV_COMPETITIVE_ACADEMY",
+	&"performance": &"NAV_PERFORMANCE",
+	&"settings": &"NAV_SETTINGS",
 }
 
+const LANGUAGES: Dictionary[String, String] = {
+	"pt_BR": "Português (Brasil)",
+	"en": "English",
+}
+
+@onready var language_picker: OptionButton = %LanguagePicker
 @onready var navigation: VBoxContainer = %Navigation
 @onready var heading: Label = %Heading
 @onready var dashboard: VBoxContainer = %Dashboard
@@ -26,6 +32,17 @@ var _active_route: StringName = HOME
 
 
 func _ready() -> void:
+	var locale := TranslationServer.get_locale()
+	var initial_locale := "pt_BR" if locale.get_slice("_", 0) == "pt" else "en"
+	for code: String in LANGUAGES:
+		language_picker.add_item(LANGUAGES[code])
+		var index := language_picker.item_count - 1
+		language_picker.set_item_metadata(index, code)
+		if code == initial_locale:
+			language_picker.select(index)
+	language_picker.item_selected.connect(_select_language)
+	_select_language(language_picker.selected)
+
 	var route_group := ButtonGroup.new()
 	for route: StringName in MODULES:
 		var button := Button.new()
@@ -58,3 +75,9 @@ func _open_route(route: StringName) -> void:
 	var button: Button = _buttons[route]
 	button.set_pressed_no_signal(true)
 	button.grab_focus()
+
+func _select_language(index: int) -> void:
+	var locale: String = language_picker.get_item_metadata(index)
+	TranslationServer.set_locale(locale)
+	language_picker.accessibility_name = tr(&"LANGUAGE_LABEL")
+	language_picker.tooltip_text = language_picker.accessibility_name
