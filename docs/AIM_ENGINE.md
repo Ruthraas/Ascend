@@ -14,6 +14,8 @@ Os pontos `SpawnPoints/Start` e `SpawnPoints/AlternateStart` ficam ao nível do 
 
 ## Câmera FPS
 
-Instancie `training/aim/camera/fps_camera.tscn` na altura dos olhos. A raiz gira no eixo horizontal, e o nó `Pitch` gira no eixo vertical, limitado a ±89°. Cada evento usa `screen_relative` e aplica a rotação em graus por contagem sem multiplicar pelo tempo de quadro. A prévia usa uma taxa provisória de 0,1° por contagem. [Entrada de mouse no Godot](https://docs.godotengine.org/en/4.7/classes/class_inputeventmousemotion.html)
+Instancie `training/aim/camera/fps_camera.tscn` na altura dos olhos. A raiz gira no eixo horizontal, e o nó `Pitch` gira no eixo vertical, limitado a ±89°. Cada evento usa `screen_relative` e aplica a rotação sem multiplicar pelo tempo de quadro. [Entrada de mouse no Godot](https://docs.godotengine.org/en/4.7/classes/class_inputeventmousemotion.html)
+
+A prévia carrega as preferências do perfil VALORANT. A rotação em graus por contagem é o coeficiente do perfil multiplicado pela sensibilidade salva. O DPI descreve o mouse do jogador. A câmera usa o FOV horizontal em graus e conserva esse ângulo quando a proporção da janela muda. O Godot aceita valores de 1° a 179°. Valores previamente salvos fora desse intervalo são ajustados ao limite mais próximo, preservando as demais preferências. [Projeção Camera3D](https://docs.godotengine.org/en/4.7/classes/class_camera3d.html)
 
 A prévia da arena captura o cursor com um clique. Esc, perda de foco, pausa ou remoção da câmera restauram o modo anterior do cursor e a acumulação de entrada. Cenas de treino podem controlar a captura por `capture_mouse()` e `release_mouse()`.

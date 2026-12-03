@@ -97,7 +97,7 @@ func _build_aim(game_name: String) -> void:
 	_game_status.text = game_name
 	_sensitivity = _number_field(_aim, "Sensitivity", &"SET_SENSITIVITY", 0.0001, 10.0, 0.0001, preferences.sensitivity, true)
 	_dpi = _number_field(_aim, "DPI", &"SET_DPI", 1.0, 32_000.0, 1.0, preferences.dpi, true)
-	_fov = _number_field(_aim, "FieldOfView", &"SET_FOV", 0.1, 179.9, 0.1, preferences.horizontal_fov_degrees)
+	_fov = _number_field(_aim, "FieldOfView", &"SET_FOV", GameSettings.MIN_HORIZONTAL_FOV, GameSettings.MAX_HORIZONTAL_FOV, 0.1, preferences.horizontal_fov_degrees)
 	var game_status := _label(&"")
 	game_status.name = "AimStatus"
 	_add_action(_aim, "SaveAim", &"SET_SAVE_AIM", _save_aim.bind(game_status))

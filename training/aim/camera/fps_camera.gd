@@ -1,5 +1,7 @@
 extends Node3D
 
+const Profile = preload("res://games/game_profile.gd")
+const GameSettings = preload("res://storage/game_settings_store.gd")
 const PITCH_LIMIT: float = deg_to_rad(89.0)
 
 @export_range(0.001, 1.0, 0.001, "or_greater") var degrees_per_count: float = 0.1
@@ -69,7 +71,30 @@ func release_mouse() -> void:
 	Input.mouse_mode = _previous_mouse_mode
 
 
+func apply_profile(profile: Profile, preferences: Dictionary) -> Error:
+	if profile == null:
+		return ERR_INVALID_PARAMETER
+	var coefficient := profile.yaw_degrees_per_count
+	if not is_finite(coefficient) or coefficient <= 0.0:
+		return ERR_INVALID_PARAMETER
+	var validated := GameSettings.validate_preferences(preferences)
+	if validated.is_empty():
+		return ERR_INVALID_PARAMETER
+	var scale: float = coefficient * validated.sensitivity
+	if not is_finite(scale) or deg_to_rad(scale) <= 0.0:
+		return ERR_INVALID_PARAMETER
+	var lens := $Pitch/Camera as Camera3D
+	lens.keep_aspect = Camera3D.KEEP_WIDTH
+	lens.fov = validated.horizontal_fov_degrees
+	degrees_per_count = scale
+	return OK
+
+
 func apply_mouse_motion(event: InputEventMouseMotion) -> void:
-	var angular_delta := event.screen_relative * deg_to_rad(degrees_per_count)
-	rotation.y = wrapf(rotation.y - angular_delta.x, -PI, PI)
-	pitch.rotation.x = clampf(pitch.rotation.x - angular_delta.y, -PITCH_LIMIT, PITCH_LIMIT)
+	var radians_per_count := deg_to_rad(degrees_per_count)
+	var yaw_delta := event.screen_relative.x * radians_per_count
+	var pitch_delta := event.screen_relative.y * radians_per_count
+	if is_finite(yaw_delta):
+		rotation.y = wrapf(rotation.y - yaw_delta, -PI, PI)
+	if not is_nan(pitch_delta):
+		pitch.rotation.x = clampf(pitch.rotation.x - pitch_delta, -PITCH_LIMIT, PITCH_LIMIT)
