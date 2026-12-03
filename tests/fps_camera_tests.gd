@@ -86,7 +86,7 @@ static func verify_profile_preview(tree: SceneTree, directory: String) -> bool:
 	preview.settings_directory = directory
 	view.add_child(preview)
 	await tree.process_frame
-	var rig := preview.get_node("SpawnPoints/Start/FPSCamera")
+	var rig := preview.get_node("SpawnPoints/Start/Player/FPSCamera")
 	var lens := rig.get_node("Pitch/Camera") as Camera3D
 	var passed := absf(rig.degrees_per_count - 0.038478) <= 0.000000001
 	passed = passed and lens.keep_aspect == Camera3D.KEEP_WIDTH and lens.fov == 95.0

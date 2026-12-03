@@ -174,5 +174,8 @@ msgstr "Revert"
 msgid "SET_VIDEO_RESTORED"
 msgstr "Video settings restored."
 
-msgid "ARENA_CAMERA_HELP"
-msgstr "Click to look around. Esc releases the cursor."
+msgid "ARENA_MOVEMENT_HELP"
+msgstr "Click to capture. WASD moves, Space jumps and Esc releases the cursor."
+
+msgid "ARENA_CUSTOM_MOVEMENT_HELP"
+msgstr "Click to capture. Use your configured keys to move and jump. Esc releases the cursor."
