@@ -3,3 +3,9 @@
 Centralize Theme e tokens em ui. Comece com superfícies escuras, texto de alto contraste, um acento para ações e estados com rótulo ou ícone além da cor. Defina variações de botão, campo, controle deslizante, cartão e texto com foco visível, estados desabilitado e pressionado.
 
 Use containers, expansão e rolagem para resize e escalonamento. Valide teclado, retorno de foco, texto longo em en/pt-BR e opção de reduzir movimento. Padronize estados vazio, carregando, erro e sucesso. A tela de treino prioriza alvos, mira e sinais essenciais.
+
+## Recursos
+
+O tema compartilhado está em [ui/ascend_theme.tres](../ui/ascend_theme.tres). Use as variações `CardPanel`, `TitleLabel` e `MutedLabel` nos controles correspondentes. As cores de texto, superfície, ação e foco são definidas no próprio Theme.
+
+Abra [ui/theme_preview.tscn](../ui/theme_preview.tscn) como cena independente. Use Tab e Shift+Tab para percorrer controles, Espaço para alternar a seleção e as setas para ajustar o controle deslizante. A amostra também mostra os estados desabilitado e somente leitura.

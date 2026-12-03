@@ -3,9 +3,20 @@ extends RefCounted
 
 const SCHEMA_VERSION: int = 1
 const MAX_EXACT_JSON_INTEGER: int = 9_007_199_254_740_991
+const DEFAULT_CONTROLS: Dictionary = {
+	"move_forward": KEY_W,
+	"move_backward": KEY_S,
+	"move_left": KEY_A,
+	"move_right": KEY_D,
+	"jump": KEY_SPACE,
+	"fire": -MOUSE_BUTTON_LEFT,
+}
 const DEFAULTS: Dictionary = {
 	"locale": "",
 	"fullscreen": false,
+	"resolution": [1152, 648],
+	"graphics_quality": 0,
+	"controls": DEFAULT_CONTROLS,
 	"max_fps": 0,
 	"master_volume": 1.0,
 	"reduced_motion": false,
@@ -124,7 +135,7 @@ func _replace(path: String, preferences: Dictionary) -> Error:
 
 
 func _default_preferences() -> Dictionary:
-	return DEFAULTS.duplicate()
+	return DEFAULTS.duplicate(true)
 
 
 func _normalize(preferences: Dictionary) -> Dictionary:
@@ -137,6 +148,24 @@ func _normalize(preferences: Dictionary) -> Dictionary:
 					return {}
 			"fullscreen", "reduced_motion":
 				if not value is bool:
+					return {}
+			"resolution":
+				if not value is Array or value.size() != 2:
+					return {}
+				if not _is_nonnegative_integer(value[0]) or not _is_nonnegative_integer(value[1]):
+					return {}
+				if value[0] == 0 or value[1] == 0 or value[0] > 16_384 or value[1] > 16_384:
+					return {}
+				value = [int(value[0]), int(value[1])]
+			"graphics_quality":
+				if not _is_nonnegative_integer(value) or value > 2:
+					return {}
+				value = int(value)
+			"controls":
+				if not value is Dictionary:
+					return {}
+				value = normalize_controls(value)
+				if value.is_empty():
 					return {}
 			"max_fps":
 				if not _is_nonnegative_integer(value):
@@ -159,3 +188,32 @@ static func _is_nonnegative_integer(value: Variant) -> bool:
 		and value <= MAX_EXACT_JSON_INTEGER
 		and floorf(value) == value
 	)
+
+static func normalize_controls(controls: Dictionary) -> Dictionary:
+	var normalized := DEFAULT_CONTROLS.duplicate()
+	var valid_codes := binding_codes()
+	for action: Variant in controls:
+		var binding: Variant = controls[action]
+		if not normalized.has(action) or not (binding is int or binding is float):
+			return {}
+		if not is_finite(binding) or not (absf(binding) <= KEY_UNKNOWN and floorf(binding) == binding):
+			return {}
+		if not valid_codes.has(int(binding)):
+			return {}
+		normalized[action] = int(binding)
+	var claimed: Dictionary = {}
+	for binding: int in normalized.values():
+		if claimed.has(binding):
+			return {}
+		claimed[binding] = true
+	return normalized
+
+
+static func binding_codes() -> Array[int]:
+	var codes: Array[int] = [
+		KEY_UP, KEY_LEFT, KEY_DOWN, KEY_RIGHT, KEY_SPACE, KEY_SHIFT, KEY_CTRL,
+		-MOUSE_BUTTON_LEFT, -MOUSE_BUTTON_RIGHT, -MOUSE_BUTTON_MIDDLE,
+	]
+	for letter: int in range(KEY_A, KEY_Z + 1):
+		codes.append(letter)
+	return codes
