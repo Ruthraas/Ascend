@@ -50,3 +50,126 @@ msgstr "Abrir Classic Aim"
 
 msgid "MODULE_UNAVAILABLE"
 msgstr "Este módulo ainda não está disponível."
+
+msgid "SET_AIM"
+msgstr "Mira"
+
+msgid "SET_PROFILE_MISSING"
+msgstr "Perfil de jogo indisponível."
+
+msgid "SET_SENSITIVITY"
+msgstr "Sensibilidade"
+
+msgid "SET_DPI"
+msgstr "DPI do mouse"
+
+msgid "SET_FOV"
+msgstr "FOV horizontal (graus)"
+
+msgid "SET_SAVE_AIM"
+msgstr "Salvar mira"
+
+msgid "SET_VIDEO_AUDIO"
+msgstr "Vídeo e áudio"
+
+msgid "SET_RESOLUTION"
+msgstr "Resolução"
+
+msgid "SET_FULLSCREEN"
+msgstr "Tela cheia"
+
+msgid "SET_FPS"
+msgstr "Limite de FPS (0 = sem limite)"
+
+msgid "SET_GRAPHICS"
+msgstr "Qualidade gráfica (MSAA 3D)"
+
+msgid "SET_GRAPHICS_LOW"
+msgstr "Baixa · Desativado"
+
+msgid "SET_GRAPHICS_MEDIUM"
+msgstr "Média · 2×"
+
+msgid "SET_GRAPHICS_HIGH"
+msgstr "Alta · 4×"
+
+msgid "SET_VOLUME"
+msgstr "Volume geral (%)"
+
+msgid "SET_INPUT_LANGUAGE"
+msgstr "Controles e idioma"
+
+msgid "SET_FORWARD"
+msgstr "Avançar"
+
+msgid "SET_BACKWARD"
+msgstr "Recuar"
+
+msgid "SET_LEFT"
+msgstr "Mover à esquerda"
+
+msgid "SET_RIGHT"
+msgstr "Mover à direita"
+
+msgid "SET_JUMP"
+msgstr "Pular"
+
+msgid "SET_FIRE"
+msgstr "Disparar"
+
+msgid "SET_ARROW_UP"
+msgstr "Seta para cima"
+
+msgid "SET_ARROW_DOWN"
+msgstr "Seta para baixo"
+
+msgid "SET_ARROW_LEFT"
+msgstr "Seta para esquerda"
+
+msgid "SET_ARROW_RIGHT"
+msgstr "Seta para direita"
+
+msgid "SET_SPACE"
+msgstr "Espaço"
+
+msgid "SET_MOUSE_LEFT"
+msgstr "Mouse esquerdo"
+
+msgid "SET_MOUSE_RIGHT"
+msgstr "Mouse direito"
+
+msgid "SET_MOUSE_MIDDLE"
+msgstr "Mouse central"
+
+msgid "SET_SYSTEM_LANGUAGE"
+msgstr "Idioma do sistema"
+
+msgid "SET_REDUCED_MOTION"
+msgstr "Reduzir movimento da interface"
+
+msgid "SET_APPLY"
+msgstr "Aplicar configurações"
+
+msgid "SET_SAVED"
+msgstr "Configurações salvas."
+
+msgid "SET_SAVE_ERROR"
+msgstr "Não foi possível salvar as configurações."
+
+msgid "SET_BINDING_CONFLICT"
+msgstr "Escolha um controle diferente para cada ação."
+
+msgid "SET_VIDEO_TITLE"
+msgstr "Confirmar vídeo"
+
+msgid "SET_VIDEO_CONFIRM"
+msgstr "Manter as mudanças? A configuração anterior volta em 12 segundos."
+
+msgid "SET_VIDEO_KEEP"
+msgstr "Manter"
+
+msgid "SET_VIDEO_REVERT"
+msgstr "Restaurar"
+
+msgid "SET_VIDEO_RESTORED"
+msgstr "Configuração de vídeo restaurada."

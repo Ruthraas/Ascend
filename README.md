@@ -20,6 +20,10 @@ New-Item -ItemType Directory -Force build | Out-Null
 godot --headless --path . --export-release "Windows Desktop" build/Ascend.exe
 ```
 
+## Configurações
+
+Use o menu **Configurações** para ajustar a mira do perfil ativo, vídeo, áudio, controles, idioma e a preferência de movimento reduzido. Salve os ajustes de mira na seção do jogo e use **Aplicar configurações** para as demais preferências. Alterações de vídeo voltam ao estado anterior se forem canceladas ou se o tempo de confirmação acabar.
+
 - [Visão](docs/VISION.md)
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
