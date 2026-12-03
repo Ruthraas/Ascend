@@ -29,7 +29,7 @@ func load_settings() -> Dictionary:
 	if snapshot.error != OK:
 		snapshot = _read(_path + ".bak")
 	_io_lock.unlock()
-	return snapshot.preferences if snapshot.error == OK else DEFAULTS.duplicate()
+	return snapshot.preferences if snapshot.error == OK else _default_preferences()
 
 
 func save_settings(preferences: Dictionary) -> Error:
@@ -123,8 +123,12 @@ func _replace(path: String, preferences: Dictionary) -> Error:
 	return result
 
 
-static func _normalize(preferences: Dictionary) -> Dictionary:
-	var normalized := DEFAULTS.duplicate()
+func _default_preferences() -> Dictionary:
+	return DEFAULTS.duplicate()
+
+
+func _normalize(preferences: Dictionary) -> Dictionary:
+	var normalized := _default_preferences()
 	for key: Variant in preferences:
 		var value: Variant = preferences[key]
 		match key:

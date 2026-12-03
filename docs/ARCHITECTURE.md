@@ -21,3 +21,9 @@ JSON versionado armazena configurações, perfis, presets e conteúdo. Grave em 
 `SettingsStore` carrega e salva `user://settings.json`. A versão 1 agrupa as preferências em `preferences`. Os valores iniciais seguem o idioma do sistema, abrem em janela, deixam o FPS sem limite, mantêm volume integral e movimento normal. A leitura preenche campos ausentes e converte o formato plano explicitamente marcado como versão 0. O próximo salvamento usa o formato atual.
 
 Cada atualização grava um temporário no mesmo diretório e só o publica após fechar o arquivo. A cópia `settings.json.bak` só é atualizada a partir de um arquivo principal válido. Se o principal estiver ausente ou inválido, a leitura tenta a cópia e, depois, os valores padrão. Arquivos de versão posterior são preservados e bloqueiam a gravação.
+
+### Perfis por jogo
+
+`GameProfile.load_profile()` abre o perfil VALORANT em `games/profiles/valorant.json`. O contrato v1 identifica o jogo e registra o coeficiente horizontal em graus por contagem do mouse à sensibilidade 1, sua fonte e os valores iniciais de sensibilidade, DPI e FOV horizontal. O coeficiente de VALORANT é a estimativa publicada pelo KovaaK’s. Os valores iniciais são presets do Ascend. [Conversor do KovaaK’s](https://kovaaks.com/kovaaks/sens-converter)
+
+`profile.settings_store()` reutiliza a recuperação do armazenamento global com esquema próprio. Cada ID usa `user://settings-<id>.json`, mantendo preferências independentes ao trocar de jogo. Os perfis distribuídos ficam no executável. Recursos ausentes, inválidos ou de outra versão retornam `null`.
