@@ -50,3 +50,126 @@ msgstr "Open Classic Aim"
 
 msgid "MODULE_UNAVAILABLE"
 msgstr "This module is not available yet."
+
+msgid "SET_AIM"
+msgstr "Aim"
+
+msgid "SET_PROFILE_MISSING"
+msgstr "Game profile unavailable."
+
+msgid "SET_SENSITIVITY"
+msgstr "Sensitivity"
+
+msgid "SET_DPI"
+msgstr "Mouse DPI"
+
+msgid "SET_FOV"
+msgstr "Horizontal FOV (degrees)"
+
+msgid "SET_SAVE_AIM"
+msgstr "Save aim settings"
+
+msgid "SET_VIDEO_AUDIO"
+msgstr "Video and audio"
+
+msgid "SET_RESOLUTION"
+msgstr "Resolution"
+
+msgid "SET_FULLSCREEN"
+msgstr "Fullscreen"
+
+msgid "SET_FPS"
+msgstr "FPS limit (0 = unlimited)"
+
+msgid "SET_GRAPHICS"
+msgstr "Graphics quality (3D MSAA)"
+
+msgid "SET_GRAPHICS_LOW"
+msgstr "Low · Off"
+
+msgid "SET_GRAPHICS_MEDIUM"
+msgstr "Medium · 2×"
+
+msgid "SET_GRAPHICS_HIGH"
+msgstr "High · 4×"
+
+msgid "SET_VOLUME"
+msgstr "Master volume (%)"
+
+msgid "SET_INPUT_LANGUAGE"
+msgstr "Controls and language"
+
+msgid "SET_FORWARD"
+msgstr "Move forward"
+
+msgid "SET_BACKWARD"
+msgstr "Move backward"
+
+msgid "SET_LEFT"
+msgstr "Move left"
+
+msgid "SET_RIGHT"
+msgstr "Move right"
+
+msgid "SET_JUMP"
+msgstr "Jump"
+
+msgid "SET_FIRE"
+msgstr "Fire"
+
+msgid "SET_ARROW_UP"
+msgstr "Up arrow"
+
+msgid "SET_ARROW_DOWN"
+msgstr "Down arrow"
+
+msgid "SET_ARROW_LEFT"
+msgstr "Left arrow"
+
+msgid "SET_ARROW_RIGHT"
+msgstr "Right arrow"
+
+msgid "SET_SPACE"
+msgstr "Space"
+
+msgid "SET_MOUSE_LEFT"
+msgstr "Left mouse button"
+
+msgid "SET_MOUSE_RIGHT"
+msgstr "Right mouse button"
+
+msgid "SET_MOUSE_MIDDLE"
+msgstr "Middle mouse button"
+
+msgid "SET_SYSTEM_LANGUAGE"
+msgstr "System language"
+
+msgid "SET_REDUCED_MOTION"
+msgstr "Reduce interface motion"
+
+msgid "SET_APPLY"
+msgstr "Apply settings"
+
+msgid "SET_SAVED"
+msgstr "Settings saved."
+
+msgid "SET_SAVE_ERROR"
+msgstr "Settings could not be saved."
+
+msgid "SET_BINDING_CONFLICT"
+msgstr "Choose a different binding for each action."
+
+msgid "SET_VIDEO_TITLE"
+msgstr "Confirm video settings"
+
+msgid "SET_VIDEO_CONFIRM"
+msgstr "Keep these changes? The previous settings return in 12 seconds."
+
+msgid "SET_VIDEO_KEEP"
+msgstr "Keep"
+
+msgid "SET_VIDEO_REVERT"
+msgstr "Revert"
+
+msgid "SET_VIDEO_RESTORED"
+msgstr "Video settings restored."

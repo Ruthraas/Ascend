@@ -15,11 +15,9 @@ const MODULES: Dictionary[StringName, StringName] = {
 	&"settings": &"NAV_SETTINGS",
 }
 
-const LANGUAGES: Dictionary[String, String] = {
-	"pt_BR": "Português (Brasil)",
-	"en": "English",
-}
+const SettingsPanel = preload("res://app/settings_panel.gd")
 
+@onready var settings_panel: SettingsPanel = %SettingsPanel
 @onready var language_picker: OptionButton = %LanguagePicker
 @onready var navigation: VBoxContainer = %Navigation
 @onready var heading: Label = %Heading
@@ -32,16 +30,12 @@ var _active_route: StringName = HOME
 
 
 func _ready() -> void:
-	var locale := TranslationServer.get_locale()
-	var initial_locale := "pt_BR" if locale.get_slice("_", 0) == "pt" else "en"
-	for code: String in LANGUAGES:
-		language_picker.add_item(LANGUAGES[code])
-		var index := language_picker.item_count - 1
-		language_picker.set_item_metadata(index, code)
-		if code == initial_locale:
-			language_picker.select(index)
+	for code: String in SettingsPanel.LANGUAGES:
+		language_picker.add_item(SettingsPanel.LANGUAGES[code])
+		language_picker.set_item_metadata(language_picker.item_count - 1, code)
 	language_picker.item_selected.connect(_select_language)
-	_select_language(language_picker.selected)
+	settings_panel.locale_changed.connect(_update_language_picker)
+	_update_language_picker(TranslationServer.get_locale())
 
 	var route_group := ButtonGroup.new()
 	for route: StringName in MODULES:
@@ -69,7 +63,8 @@ func _open_route(route: StringName) -> void:
 	_active_route = route
 	heading.text = MODULES[route]
 	dashboard.visible = route == HOME
-	unavailable.visible = route != HOME
+	settings_panel.visible = route == &"settings"
+	unavailable.visible = route != HOME and not settings_panel.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]
@@ -78,6 +73,15 @@ func _open_route(route: StringName) -> void:
 
 func _select_language(index: int) -> void:
 	var locale: String = language_picker.get_item_metadata(index)
-	TranslationServer.set_locale(locale)
+	if not settings_panel.set_locale_preference(locale):
+		_update_language_picker(TranslationServer.get_locale())
+		language_picker.tooltip_text = tr(&"SET_SAVE_ERROR")
+
+
+func _update_language_picker(locale: String) -> void:
+	for index: int in language_picker.item_count:
+		if language_picker.get_item_metadata(index) == locale:
+			language_picker.select(index)
+			break
 	language_picker.accessibility_name = tr(&"LANGUAGE_LABEL")
 	language_picker.tooltip_text = language_picker.accessibility_name
