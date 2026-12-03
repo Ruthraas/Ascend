@@ -1,5 +1,6 @@
 extends Node3D
 
+const AimMetrics = preload("res://analytics/aim_session_metrics.gd")
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
 const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
@@ -16,6 +17,8 @@ const USEC_PER_SECOND: int = 1_000_000
 var settings_directory: String = "user://"
 var session_time_source: Callable
 var session: SessionClock
+var aim_metrics := AimMetrics.new()
+var _target_appeared_usec: int = -1
 var _active_target: Target
 var _next_position: int = 0
 var _respawn_delay: float = 0.0
@@ -31,6 +34,11 @@ var _shown_seconds: int = -1
 @onready var clock_label: Label = %SessionTime
 @onready var state_label: Label = %SessionState
 @onready var pause_button: Button = %SessionPause
+@onready var session_panel: PanelContainer = $Controls/SessionPanel
+@onready var metrics_readout: VBoxContainer = %MetricsReadout
+@onready var shot_counts: Label = %ShotCounts
+@onready var reaction_readout: Label = %ReactionReadout
+@onready var angular_readout: Label = %AngularReadout
 @onready var finish_button: Button = %SessionFinish
 
 
@@ -38,6 +46,7 @@ func _ready() -> void:
 	camera.capture_on_click = true
 	camera.mouse_released.connect(pause_session)
 	get_window().focus_exited.connect(pause_session)
+	shooter.shot_requested.connect(_capture_shot_metrics)
 	shooter.shot_resolved.connect(_show_shot_feedback)
 	session = SessionClock.new(session_time_source)
 	session.finished.connect(_on_session_finished)
@@ -104,6 +113,8 @@ func _toggle_pause() -> void:
 
 
 func _reset_run() -> void:
+	aim_metrics.reset()
+	_refresh_metrics()
 	_clear_targets()
 	shooter.reset_trigger()
 	_next_position = 0
@@ -131,6 +142,7 @@ func _clear_targets() -> void:
 func _set_gameplay(active: bool) -> void:
 	shooter.accepting_input = active
 	if not active:
+		aim_metrics.clear_pending()
 		camera.release_mouse()
 		shooter.reset_trigger()
 	player.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
@@ -141,6 +153,8 @@ func _set_gameplay(active: bool) -> void:
 func _refresh_controls() -> void:
 	var paused := session.state == SessionClock.State.PAUSED
 	var finished := session.state == SessionClock.State.FINISHED
+	metrics_readout.visible = paused or finished
+	session_panel.reset_size.call_deferred()
 	pause_button.disabled = finished
 	finish_button.disabled = finished
 	pause_button.text = "SESSION_RESUME" if paused else "SESSION_PAUSE"
@@ -178,9 +192,30 @@ func _physics_process(delta: float) -> void:
 	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), 3.0)
 	if _active_target == null:
 		_respawn_delay = 0.15
+	else:
+		_target_appeared_usec = session.elapsed_usec()
+
+
+func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
+	aim_metrics.capture(request, session.elapsed_usec(), _active_target, _target_appeared_usec)
+
+
+func _refresh_metrics() -> void:
+	var summary := aim_metrics.summary()
+	shot_counts.text = tr(&"AIM_SHOT_COUNTS") % [summary.hits, summary.misses]
+	var reaction := "—"
+	if summary.average_reaction_usec != null:
+		reaction = "%.1f ms" % (summary.average_reaction_usec / 1000.0)
+	reaction_readout.text = tr(&"AIM_MEAN_REACTION") % reaction
+	var error := "—"
+	if summary.average_angular_error_degrees != null:
+		error = "%.2f°" % summary.average_angular_error_degrees
+	angular_readout.text = tr(&"AIM_MEAN_ANGLE") % error
 
 
 func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
+	if aim_metrics.record(result):
+		_refresh_metrics()
 	match result.outcome:
 		ShotEmitter.Outcome.HIT:
 			shot_feedback.text = "ARENA_SHOT_HIT"

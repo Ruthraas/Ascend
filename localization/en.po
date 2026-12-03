@@ -209,3 +209,12 @@ msgstr "End"
 
 msgid "SESSION_RESTART"
 msgstr "Restart"
+
+msgid "AIM_SHOT_COUNTS"
+msgstr "Hits: %d  Misses: %d"
+
+msgid "AIM_MEAN_REACTION"
+msgstr "Mean reaction: %s"
+
+msgid "AIM_MEAN_ANGLE"
+msgstr "Mean angular error: %s"
