@@ -1,0 +1,17 @@
+# Arquitetura
+
+Godot 4 estável com versão e templates fixados no bootstrap, GDScript tipado, Control e Compatibility Renderer. GitHub Actions valida e exporta Windows x86_64. Blender atende aos recursos 3D próprios, e Inno Setup entra na primeira release. [Exportação Windows](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html)
+
+| Diretórios | Responsabilidade |
+| --- | --- |
+| app, ui, localization | Composição, navegação, componentes e traduções |
+| core, games | Contratos compartilhados e perfis versionados por jogo |
+| training, labs | Motor de mira, modalidades, edição e calibração |
+| academy, maps, assets | Conteúdo educacional, visualização e recursos |
+| audio | Reprodução, relógio, análise e cache |
+| analytics, storage | Agregação de métricas, histórico e persistência |
+| tests, docs | Validação e orientação técnica |
+
+O aplicativo compõe serviços e injeta dependências nas cenas de módulo. Cenas usam sinais para resultados e navegação. Training consome perfil e configuração e emite resultado tipado. Analytics interpreta resultados e o adaptador de armazenamento persiste o histórico. Audio entrega eventos temporais ao Rhythm Aim sem controlar regras de alvos. Core desconhece UI e os módulos consumidores.
+
+JSON versionado armazena configurações, perfis, presets e conteúdo. Grave em user:// usando arquivo temporário e substituição com recuperação, com defaults para dados ausentes e migrações explícitas. Use SQLite quando histórico e consultas justificarem a dependência, com migrações transacionais e testes de importação. Limite GDExtension C++ a necessidades medidas.
