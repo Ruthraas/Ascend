@@ -1,6 +1,7 @@
 extends Node3D
 
 const AimMetrics = preload("res://analytics/aim_session_metrics.gd")
+const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
 const Profile = preload("res://games/game_profile.gd")
 const FPSCamera = preload("res://training/aim/camera/fps_camera.gd")
 const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
@@ -14,6 +15,7 @@ const USEC_PER_SECOND: int = 1_000_000
 
 @export_range(1, 3600, 1) var duration_seconds: int = 30
 
+var classic_config: ClassicConfig
 var settings_directory: String = "user://"
 var session_time_source: Callable
 var session: SessionClock
@@ -39,6 +41,8 @@ var _shown_seconds: int = -1
 @onready var shot_counts: Label = %ShotCounts
 @onready var reaction_readout: Label = %ReactionReadout
 @onready var angular_readout: Label = %AngularReadout
+@onready var score_label: Label = %ClassicScore
+@onready var menu_button: Button = %SessionMenu
 @onready var finish_button: Button = %SessionFinish
 
 
@@ -53,7 +57,11 @@ func _ready() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	finish_button.pressed.connect(session.finish)
 	%SessionRestart.pressed.connect(restart_session)
+	menu_button.pressed.connect(_return_to_menu)
 	_apply_preferences()
+	if classic_config != null:
+		duration_seconds = classic_config.duration_seconds
+		score_label.show()
 	start_session()
 
 
@@ -154,6 +162,7 @@ func _refresh_controls() -> void:
 	var paused := session.state == SessionClock.State.PAUSED
 	var finished := session.state == SessionClock.State.FINISHED
 	metrics_readout.visible = paused or finished
+	menu_button.visible = classic_config != null and (paused or finished)
 	session_panel.reset_size.call_deferred()
 	pause_button.disabled = finished
 	finish_button.disabled = finished
@@ -189,7 +198,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var marker := target_positions.get_child(_next_position) as Marker3D
 	_next_position = (_next_position + 1) % target_positions.get_child_count()
-	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), 3.0)
+	var lifetime := classic_config.target_lifetime_seconds() if classic_config != null else 3.0
+	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), lifetime)
 	if _active_target == null:
 		_respawn_delay = 0.15
 	else:
@@ -203,6 +213,8 @@ func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 func _refresh_metrics() -> void:
 	var summary := aim_metrics.summary()
 	shot_counts.text = tr(&"AIM_SHOT_COUNTS") % [summary.hits, summary.misses]
+	if classic_config != null:
+		score_label.text = tr(&"CLASSIC_SCORE") % ClassicConfig.score(summary.hits, summary.misses)
 	var reaction := "—"
 	if summary.average_reaction_usec != null:
 		reaction = "%.1f ms" % (summary.average_reaction_usec / 1000.0)
@@ -225,3 +237,9 @@ func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
 			shot_feedback.text = "ARENA_SHOT_BLOCKED"
 		ShotEmitter.Outcome.MISS:
 			shot_feedback.text = "ARENA_SHOT_MISS"
+
+
+func _return_to_menu() -> void:
+	var result := get_tree().change_scene_to_file("res://app/main.tscn")
+	if result != OK:
+		push_error("Could not return to the Ascend menu.")

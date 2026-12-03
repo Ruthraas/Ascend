@@ -9,6 +9,7 @@ const ShotTests = preload("res://tests/shot_tests.gd")
 const TargetPoolTests = preload("res://tests/target_pool_tests.gd")
 const SessionTests = preload("res://tests/session_tests.gd")
 const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
+const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
 
@@ -47,6 +48,8 @@ func _run() -> void:
 		"session/pause-and-repeated-restart": SessionTests.verify_preview.bind(self, directory),
 		"metrics/empty-session-and-known-replay": AimMetricsTests.verify_replay.bind(self),
 		"metrics/press-timestamps-and-restart": AimMetricsTests.verify_preview.bind(self, directory),
+		"classic/config-validation-and-score": ClassicTests.verify_config_and_score,
+		"classic/menu-to-scored-session": ClassicTests.verify_menu_session.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:

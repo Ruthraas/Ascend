@@ -49,3 +49,9 @@ A prévia inicia uma sessão de 30 segundos. Os botões permitem pausar, retomar
 A arena registra um evento por disparo resolvido e mantém o resumo da sessão em memória. O painel exibe as métricas ao pausar ou encerrar. O timestamp é o tempo ativo da sessão em microssegundos no instante da pressão. Acertos contam para a precisão. Bloqueios e disparos sem contato contam como erros, com resultados distintos nos eventos.
 
 A reação mede o intervalo da aparição até o disparo que acerta a mesma ativação do alvo. O erro angular em graus compara a direção do disparo com a direção do centro do alvo ativo no instante da pressão. Eventos sem alvo ou sem uma direção válida não entram na média angular. Uma média sem amostras aparece como traço. A precisão começa em 0% e reiniciar limpa os eventos.
+
+## Sessões Classic Aim
+
+No menu Classic Aim, escolha a duração em segundos e a dificuldade, depois inicie a sessão na arena. A duração aceita inteiros de 1 a 3.600 segundos. As dificuldades Fácil, Normal e Difícil dão aos alvos respectivamente 4,5 s, 3 s e 1,5 s antes de expirar. A prévia Classic usa os mesmos controles, perfil e cronômetro do Aim Engine.
+
+A pontuação soma 100 pontos por acerto e desconta 25 por erro, incluindo disparos bloqueados. O resultado mínimo é zero. A pontuação aparece ao pausar ou encerrar e volta a zero ao reiniciar.

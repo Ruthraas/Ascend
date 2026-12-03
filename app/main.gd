@@ -15,8 +15,13 @@ const MODULES: Dictionary[StringName, StringName] = {
 	&"settings": &"NAV_SETTINGS",
 }
 
+const CLASSIC: StringName = &"classic_aim"
+const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
+const ClassicSetup = preload("res://app/classic_setup.gd")
+const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
+@onready var classic_setup: ClassicSetup = %ClassicSetup
 @onready var settings_panel: SettingsPanel = %SettingsPanel
 @onready var language_picker: OptionButton = %LanguagePicker
 @onready var navigation: VBoxContainer = %Navigation
@@ -49,7 +54,8 @@ func _ready() -> void:
 		button.pressed.connect(_open_route.bind(route))
 		navigation.add_child(button)
 		_buttons[route] = button
-	%ClassicShortcut.pressed.connect(_open_route.bind(&"classic_aim"))
+	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
+	classic_setup.session_requested.connect(_open_classic_session)
 	_open_route(HOME)
 
 
@@ -64,12 +70,23 @@ func _open_route(route: StringName) -> void:
 	heading.text = MODULES[route]
 	dashboard.visible = route == HOME
 	settings_panel.visible = route == &"settings"
-	unavailable.visible = route != HOME and not settings_panel.visible
+	classic_setup.visible = route == CLASSIC
+	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]
 	button.set_pressed_no_signal(true)
 	button.grab_focus()
+
+
+func _open_classic_session(config: ClassicConfig) -> void:
+	var arena := ARENA.instantiate()
+	arena.classic_config = config
+	arena.settings_directory = settings_panel.settings_directory
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		classic_setup.show_launch_error()
+
 
 func _select_language(index: int) -> void:
 	var locale: String = language_picker.get_item_metadata(index)
