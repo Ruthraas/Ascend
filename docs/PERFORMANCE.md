@@ -3,3 +3,27 @@
 Metas iniciais a medir em builds release: distribuição <150 MB, RAM no menu <150 MB, RAM em treino <400 MB e 144 FPS em hardware compatível. Registre tamanho do .exe e do instalador, working set, picos, FPS, frame time p95, tempo até menu interativo e variação de memória após reinícios repetidos.
 
 Documente hardware, driver, Windows, versão do build, renderizador, resolução, limites de FPS e cenário. Compare menu frio, menu ocioso, sessão com alvos e análise musical simultânea. Carregue módulos sob demanda, reutilize alvos e mova análise de áudio para fora da thread principal.
+
+## Primeira medição do Aim Engine
+
+Amostra de 3 de dezembro de 2026 no commit `369aa1b`, com Godot 4.7.2 release, Compatibility e OpenGL 3.3. Ryzen 5 5600G, GeForce RTX 3060 com driver 621.40, 15,87 GiB de RAM visível e Windows 11 Pro build 26300. Foram três processos por cenário, a 1920 × 1080, sem VSync ou limite de FPS, com janela fora da área visível, 1 segundo de aquecimento e 4 segundos de coleta.
+
+| Cenário | FPS médio, faixa | Quadro p95, faixa | Working set médio, faixa | Pico de working set |
+| --- | ---: | ---: | ---: | ---: |
+| Menu ocioso | 699,60–1456,86 | 1,79–4,06 ms | 156,11–158,58 MiB | 158,81 MiB |
+| Arena com movimento e disparos | 214,99–244,24 | 11,42–12,19 ms | 176,10–245,55 MiB | 248,58 MiB |
+| Arena com 30 reinícios por execução | 223,70–296,40 | 7,00–10,96 ms | 175,83–180,31 MiB | 182,20 MiB |
+
+O executável sem instrumentação tinha 109.228.296 bytes. O primeiro quadro do menu apareceu entre 912 e 1.144 ms após o início do processo. Nos 60 disparos simulados, o p95 da pressão aceita até a resolução variou entre 15,54 e 17,76 ms por execução. Após 30 reinícios, o working set médio variou de −0,11 a +0,68 MiB em relação à amostra inicial.
+
+Nesse equipamento, o tamanho ficou abaixo de 150 MB e a RAM em treino abaixo de 400 MB. O menu excedeu 150 MB de RAM. A média em arena ultrapassou 144 FPS, com quadros p95 acima do orçamento de 6,94 ms para sustentar essa cadência. A latência cobre a fila interna e o passo de física. A medição fora da área visível exclui latência do mouse, apresentação no monitor e condições reais de uso. Os 30 reinícios por execução cobrem uma amostra curta de estabilidade de memória. A análise musical e o instalador serão medidos quando estiverem disponíveis.
+
+### Reproduzir
+
+Use o binário de console do Godot e os templates de exportação da mesma versão. Na raiz do checkout, execute o script, que cria uma compilação instrumentada em um checkout isolado e grava os resultados individuais em `build/aim-benchmark-*/report.json`.
+
+```powershell
+./tests/benchmarks/run_aim_benchmark.ps1 -Godot C:/caminho/para/godot_console.exe -Runs 3
+```
+
+A arena percorre strafes a 60 passos de física por segundo e solicita um disparo a cada 200 ms. O cenário de reinício faz 30 reinícios e compara amostras do working set antes e depois. A suíte headless verifica a invariância da sensibilidade com o mesmo replay a 30, 60 e 144 FPS.
