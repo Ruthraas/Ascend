@@ -173,3 +173,6 @@ msgstr "Restaurar"
 
 msgid "SET_VIDEO_RESTORED"
 msgstr "Configuração de vídeo restaurada."
+
+msgid "ARENA_CAMERA_HELP"
+msgstr "Clique para olhar. Esc libera o cursor."
