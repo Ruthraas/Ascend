@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+
+msgid "NAV_HOME"
+msgstr "Início"
+
+msgid "NAV_CLASSIC_AIM"
+msgstr "Classic Aim"
+
+msgid "NAV_RHYTHM_AIM"
+msgstr "Rhythm Aim"
+
+msgid "NAV_COMBAT_AIM"
+msgstr "Combat Aim"
+
+msgid "NAV_CUSTOM_AIM"
+msgstr "Custom Aim"
+
+msgid "NAV_SENSITIVITY_LAB"
+msgstr "Sensitivity Lab"
+
+msgid "NAV_CROSSHAIR_LAB"
+msgstr "Crosshair Lab"
+
+msgid "NAV_MAP_ACADEMY"
+msgstr "Map Academy"
+
+msgid "NAV_COMPETITIVE_ACADEMY"
+msgstr "Competitive Academy"
+
+msgid "NAV_PERFORMANCE"
+msgstr "Desempenho"
+
+msgid "NAV_SETTINGS"
+msgstr "Configurações"
+
+msgid "LANGUAGE_LABEL"
+msgstr "Idioma"
+
+msgid "HOME_RECENT"
+msgstr "Treinos recentes"
+
+msgid "HOME_EMPTY"
+msgstr "Nenhuma sessão registrada."
+
+msgid "HOME_CLASSIC_SHORTCUT"
+msgstr "Abrir Classic Aim"
+
+msgid "MODULE_UNAVAILABLE"
+msgstr "Este módulo ainda não está disponível."
