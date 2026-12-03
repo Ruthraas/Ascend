@@ -2,7 +2,7 @@ class_name ClassicSessionConfig
 extends RefCounted
 
 enum Difficulty { EASY, NORMAL, HARD }
-enum Exercise { BASIC, GRIDSHOT, MICROSHOT }
+enum Exercise { BASIC, GRIDSHOT, MICROSHOT, TRACKING }
 
 const MIN_DURATION_SECONDS: int = 1
 const MAX_DURATION_SECONDS: int = 3600
@@ -25,7 +25,7 @@ static func create(duration: Variant, level: Variant, mode: Variant = Exercise.B
 		return null
 	if not level is int or not TARGET_LIFETIMES.has(level):
 		return null
-	if not mode is int or mode not in [Exercise.BASIC, Exercise.GRIDSHOT, Exercise.MICROSHOT]:
+	if not mode is int or mode not in [Exercise.BASIC, Exercise.GRIDSHOT, Exercise.MICROSHOT, Exercise.TRACKING]:
 		return null
 	var config := ClassicSessionConfig.new()
 	config.duration_seconds = duration

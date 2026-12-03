@@ -138,6 +138,11 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 
+[node name="TrackingReadout" type="Label" parent="Controls/SessionPanel/SessionLayout/MetricsReadout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
 [node name="TargetPool" type="Node3D" parent="." index="7"]
 script = ExtResource("4")
 capacity = 1

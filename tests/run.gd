@@ -11,6 +11,7 @@ const SessionTests = preload("res://tests/session_tests.gd")
 const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
 const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const MicroshotTests = preload("res://tests/microshot_tests.gd")
+const TrackingTests = preload("res://tests/tracking_tests.gd")
 const GridshotTests = preload("res://tests/gridshot_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
@@ -56,6 +57,8 @@ func _run() -> void:
 		"gridshot/scored-hit-replenish-and-finish": GridshotTests.verify_session.bind(self, directory),
 		"microshot/seed-angle-and-bounds": MicroshotTests.verify_pattern.bind(self, directory),
 		"microshot/menu-to-scored-session": ClassicTests.verify_microshot_menu.bind(self, directory),
+		"tracking/replay-at-30-60-144-fps": TrackingTests.verify_replay.bind(self),
+		"tracking/menu-pause-and-results": TrackingTests.verify_menu.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:

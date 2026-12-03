@@ -65,3 +65,7 @@ A sessão sorteia posições com uma seed. Reiniciar aplica a mesma seed na mesm
 ## Microshot
 
 Selecione Microshot no Classic Aim. O primeiro alvo aparece no centro, a 6 m do ponto de vista inicial. Cada reposição parte da posição anterior e desloca o alvo entre 1,5° e 3°, medidos a partir do ponto de vista inicial. O motor tenta outras direções quando uma posição sai da área do exercício ou está bloqueada. Reiniciar a sessão restaura a seed.
+
+## Tracking
+
+Selecione Tracking no Classic Aim. Siga o alvo com a mira a partir da posição inicial. A dificuldade ajusta a velocidade da trajetória. O motor amostra a mira a cada passo de física e contabiliza o intervalo até a próxima amostra quando a mira estava no alvo. O resultado mostra o tempo acumulado e a porcentagem da sessão ativa. Pausar congela a trajetória e a contagem. Reiniciar volta ao início e zera o resultado.
