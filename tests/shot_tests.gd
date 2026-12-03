@@ -29,7 +29,7 @@ static func verify(tree: SceneTree, directory: String) -> bool:
 		preview.queue_free()
 		return false
 	var hit := results[0]
-	var passed := hit.outcome == ShotEmitter.Outcome.HIT and hit.collider == preview.get_node("PreviewTarget")
+	var passed := hit.outcome == ShotEmitter.Outcome.HIT and hit.collider == preview.get_node("TargetPool/TrainingTarget1")
 	passed = passed and feedback.text == "ARENA_SHOT_HIT"
 	passed = passed and absf(hit.origin.distance_to(hit.end_position) - 14.4) < 0.002
 	camera.rotation_degrees.y = 0.0

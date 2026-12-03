@@ -65,7 +65,17 @@ func _clear_trigger() -> void:
 func _resolve(space: PhysicsDirectSpaceState3D, pose: Transform3D) -> ShotResult:
 	_query.from = pose.origin
 	_query.to = pose.origin - pose.basis.z.normalized() * shot_range
+	_query.exclude = []
 	var intersection := space.intersect_ray(_query)
+	var skipped: Array[RID] = []
+	while not intersection.is_empty():
+		var collider := intersection.collider as CollisionObject3D
+		if collider == null or (collider.collision_layer & _query.collision_mask) != 0:
+			break
+		# A target retired by the previous shot may still be in the physics snapshot.
+		skipped.append(intersection.rid)
+		_query.exclude = skipped
+		intersection = space.intersect_ray(_query)
 
 	var result := ShotResult.new()
 	result.origin = _query.from

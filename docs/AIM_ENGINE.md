@@ -30,4 +30,10 @@ Na prévia da arena, clique para capturar e use WASD e Espaço, ou os controles 
 
 O jogador lê a ação `fire` enquanto a câmera está capturando o mouse. O emissor guarda a posição e a direção da câmera no instante da pressão e consulta o espaço físico no passo seguinte. Pressões repetidas sem soltar o controle geram um único disparo. Ao liberar a captura, as entradas pendentes são descartadas.
 
-O raio percorre até 30 m por padrão. A camada 1 contém oclusores da arena, a camada 2 contém o jogador e a camada 3 contém os alvos. O primeiro contato resolve o disparo como acerto ou bloqueio. A ausência de contato resolve como erro. Cada consulta emite um `shot_resolved` com origem, ponto final, resultado e colisor, quando houver. A prévia oferece um alvo fixo para inspeção. [Consultas de raio no Godot](https://docs.godotengine.org/en/4.7/classes/class_physicsrayqueryparameters3d.html)
+O raio percorre até 30 m por padrão. A camada 1 contém oclusores da arena, a camada 2 contém o jogador e a camada 3 contém os alvos. O primeiro contato resolve o disparo como acerto ou bloqueio. A ausência de contato resolve como erro. Cada consulta emite um `shot_resolved` com origem, ponto final, resultado e colisor, quando houver. [Consultas de raio no Godot](https://docs.godotengine.org/en/4.7/classes/class_physicsrayqueryparameters3d.html)
+
+## Reutilização de alvos
+
+`TargetPool` pré-carrega as instâncias ao entrar na cena. Chame `spawn(posição_local, duração)` no passo de física. A esfera deve caber nos limites da área e ficar livre de paredes, jogadores e outros alvos. A rotina retorna `null` em caso de posição inválida ou capacidade esgotada.
+
+Ao expirar ou ser devolvido com `release(alvo)`, o alvo some e sai da camada de colisão. A prévia devolve o alvo após um acerto e reutiliza a mesma instância em três posições. O disparo ignora um alvo devolvido mesmo quando a consulta seguinte acontece no mesmo passo de física.
