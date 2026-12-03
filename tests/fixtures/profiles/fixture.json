@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "fixture",
+  "display_name": "Fixture",
+  "yaw_degrees_per_count": 0.022,
+  "yaw_source": "Synthetic test fixture",
+  "default_preferences": {
+    "sensitivity": 1,
+    "dpi": 1200,
+    "horizontal_fov_degrees": 90
+  }
+}
