@@ -73,3 +73,7 @@ Selecione Tracking no Classic Aim. Siga o alvo com a mira a partir da posição 
 ## Resultados do Classic Aim
 
 Ao encerrar ou atingir o limite da sessão, o painel mostra pontuação, acertos, erros e precisão dos exercícios de disparo. Uma sessão sem disparos tem pontuação zero e precisão indisponível. Tracking mostra o tempo e a porcentagem no alvo. Use Reiniciar para repetir a configuração ou Menu para voltar ao menu principal.
+
+## Calculadoras e conversão
+
+O Sensitivity Lab lê a sensibilidade e o DPI salvos ao abrir pela primeira vez. A calculadora não altera essas configurações. eDPI é sensibilidade × DPI. A distância em cm/360° é 360 × 2,54 / (eDPI × coeficiente horizontal do perfil). Para converter, o painel calcula a sensibilidade que produz a mesma distância no jogo e DPI de destino. VALORANT é o perfil distribuído inicialmente. A fórmula também aceita outros pares de perfis válidos quando disponíveis.

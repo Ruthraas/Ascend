@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Theme" path="res://ui/ascend_theme.tres" id="1"]
 [ext_resource type="Script" path="res://app/main.gd" id="2"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://app/history_panel.tscn" id="5"]
 
 [ext_resource type="Script" path="res://app/dashboard.gd" id="6"]
+
+[ext_resource type="PackedScene" path="res://app/sensitivity_panel.tscn" id="7"]
 
 [node name="Ascend" type="PanelContainer"]
 anchors_preset = 15
@@ -136,5 +138,9 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="HistoryPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("5")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SensitivityPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("7")]
 unique_name_in_owner = true
 layout_mode = 2
