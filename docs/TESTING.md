@@ -19,6 +19,12 @@ Use execução headless no CI para importação e testes determinísticos. Cubra
 
 Inclua integração de sessão completa, perda de foco, restart, escrita interrompida, histórico e navegação. Em Windows 10 e 11 x64, valide o executável offline em máquina sem editor Godot. Registre validações manuais de teclado, idiomas, resolução, latência de áudio e desempenho com o cenário e build usados.
 
+## Revisão de acessibilidade da v0.1.0
+
+Em PT-BR e inglês, percorra a navegação com Tab e Shift+Tab. Use Enter para abrir Classic Aim, Rhythm Aim e Configurações. Verifique se é possível focar Iniciar treino, Importar música e Reduzir movimento, respectivamente. Alterne a caixa com Espaço e use Esc para retornar ao início.
+
+Repita em 1024 × 600, 1280 × 720, 1366 × 768, 1600 × 900 e 1920 × 1080. Confira o contorno de foco, os nomes localizados dos campos de Classic Aim e o acesso a campos abaixo da primeira tela. Após aplicar a preferência de movimento reduzido, reabra o menu e confirme a persistência.
+
 ## Diagnóstico local
 
 O Ascend usa `LocalLog.record()` na inicialização. O log registra data e hora UTC, nível, evento e código de erro do Godot. Os níveis são `DEBUG`, `INFO`, `WARNING` e `ERROR`. Eventos são enumerados em `core/local_log_sink.gd`. A interface recebe códigos em vez de texto livre, de modo que caminhos, conteúdo de arquivos pessoais e outros dados arbitrários ficam fora dos arquivos de diagnóstico.
