@@ -20,6 +20,7 @@ const DashboardTests = preload("res://tests/dashboard_tests.gd")
 const HistoryPanelTests = preload("res://tests/history_panel_tests.gd")
 const SessionHistoryTests = preload("res://tests/session_history_tests.gd")
 const MetronomeTests = preload("res://tests/metronome_tests.gd")
+const RhythmPlaybackTests = preload("res://tests/rhythm_playback_tests.gd")
 const GridshotTests = preload("res://tests/gridshot_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
@@ -80,6 +81,8 @@ func _run() -> void:
 		"sensitivity/comparison-restart-and-cancel": ComparisonTests.verify_flow.bind(self, directory),
 		"rhythm/metronome-bpm-bounds-and-hour-long-grid": MetronomeTests.verify_grid,
 		"rhythm/metronome-controls-and-restart": MetronomeTests.verify_panel.bind(self, directory),
+		"rhythm/audible-clock-latency-and-offset": RhythmPlaybackTests.verify_clock,
+		"rhythm/playback-targets-pause-seek-restart": RhythmPlaybackTests.verify_practice.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:

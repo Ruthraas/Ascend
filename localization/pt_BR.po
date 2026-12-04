@@ -485,3 +485,21 @@ msgstr "Metrônomo parado"
 
 msgid "RHYTHM_METRONOME_BEAT"
 msgstr "Batida %d"
+
+msgid "RHYTHM_PRACTICE_START"
+msgstr "Treinar com alvos"
+
+msgid "RHYTHM_WAITING_BEAT"
+msgstr "Aguardando a batida"
+
+msgid "RHYTHM_OUTPUT_LATENCY"
+msgstr "Latência estimada da saída de áudio: %.1f ms"
+
+msgid "RHYTHM_OFFSET"
+msgstr "Atraso dos alvos"
+
+msgid "RHYTHM_SEEK"
+msgstr "Posição de reprodução"
+
+msgid "RHYTHM_SEEK_APPLY"
+msgstr "Aplicar posição"

@@ -9,3 +9,11 @@ Distribua apenas fixtures próprias ou autorizadas. Use casos sintéticos de BPM
 ## Metrônomo manual
 
 Abra **Rhythm Aim**, escolha um andamento inteiro de 30 a 300 BPM e inicie o metrônomo. A primeira batida ocorre no início, e cada batida seguinte usa o tempo absoluto da sua posição na grade. A conversão para microssegundos arredonda cada posição para cima, com erro inferior a um microssegundo para cada batida, sem acumular arredondamentos. Após um quadro atrasado, o painel pula as batidas atrasadas e toca apenas a atual. O som usa um pulso gerado pelo aplicativo, sem arquivos externos. A entrega do pulso ainda depende da atualização da interface e da saída de áudio.
+
+## Treino com alvos e calibração
+
+Selecione **Treinar com alvos** em Rhythm Aim. O treino começa em pausa e usa uma faixa de pulsos de 30 segundos. Em pausa, você pode informar uma posição e aplicá-la. Reiniciar volta ao início e mantém o ajuste durante o treino. O alvo atual segue a última batida da posição de reprodução, inclusive depois de avançar ou voltar.
+
+A leitura compensa a latência estimada da saída de áudio. Em pausa, use **Atraso dos alvos** para calibrar de −250 a +250 ms. Um valor positivo atrasa os alvos. O valor da saída é a estimativa do driver. A calibração manual também pode levar em conta a diferença percebida entre áudio e imagem. [Relógio de áudio no Godot](https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html)
+
+Na execução local de referência, o WASAPI reportou 10,0 ms de latência de saída. Durante nove batidas a 120 BPM a 60 passos de física por segundo, a atualização do alvo chegou entre 0,45 e 20,04 ms depois da batida estimada. A comparação usou o relógio registrado pelo aplicativo. Atraso acústico e latência do monitor exigem medição externa.

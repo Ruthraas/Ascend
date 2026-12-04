@@ -1,13 +1,12 @@
 extends VBoxContainer
 
 const Grid = preload("res://audio/metronome_grid.gd")
+const Wave = preload("res://audio/metronome_wave.gd")
 const Clock = preload("res://training/aim/session/session_clock.gd")
 const DURATION_USEC: int = 3_600_000_000
-const SAMPLE_RATE: int = 24_000
-const PULSE_SAMPLES: int = 1_080
-const USEC_PER_SECOND: float = 1_000_000.0
 
 signal beat_pulsed(index: int, scheduled_usec: int)
+signal practice_requested(bpm_value: int)
 
 var _clock := Clock.new()
 var _grid: Grid
@@ -23,10 +22,19 @@ func _ready() -> void:
 	bpm.min_value = Grid.MIN_BPM
 	bpm.max_value = Grid.MAX_BPM
 	bpm.value = 120
-	player.stream = _create_click()
+	player.stream = Wave.click()
 	toggle.pressed.connect(_toggle)
+	$Practice.pressed.connect(_start_practice)
 	visibility_changed.connect(_stop_when_hidden)
 	stop()
+
+
+func _start_practice() -> void:
+	bpm.apply()
+	var value := int(bpm.value)
+	if Grid.supports(value):
+		stop()
+		practice_requested.emit(value)
 
 
 func stop() -> void:
@@ -82,19 +90,3 @@ func refresh_language() -> void:
 func _stop_when_hidden() -> void:
 	if not is_visible_in_tree():
 		stop()
-
-
-static func _create_click() -> AudioStreamWAV:
-	var data := PackedByteArray()
-	data.resize(PULSE_SAMPLES * 2)
-	for index: int in PULSE_SAMPLES:
-		var phase := float(index) / PULSE_SAMPLES
-		var seconds := float(index) / SAMPLE_RATE
-		var envelope := sin(PI * phase) * exp(-8.0 * phase)
-		var sample := 0.45 * envelope * sin(TAU * 1050.0 * seconds)
-		data.encode_s16(index * 2, roundi(sample * 32767.0))
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = SAMPLE_RATE
-	stream.data = data
-	return stream
