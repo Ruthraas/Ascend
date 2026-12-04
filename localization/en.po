@@ -692,3 +692,24 @@ msgstr "Canceled."
 
 msgid "RHYTHM_LIBRARY_CACHED"
 msgstr "%s · analysis reused"
+
+msgid "COMBAT_STRAFE"
+msgstr "Strafe"
+
+msgid "COMBAT_STOP"
+msgstr "Stop and Shoot"
+
+msgid "COMBAT_DEADZONE"
+msgstr "Deadzoning"
+
+msgid "COMBAT_STRAFE_HELP"
+msgstr "Move sideways and hit targets while strafing."
+
+msgid "COMBAT_STOP_HELP"
+msgstr "Strafe, release movement and fire as you stop."
+
+msgid "COMBAT_DEADZONE_HELP"
+msgstr "Reverse your strafe and fire as your speed crosses zero."
+
+msgid "COMBAT_OFF_WINDOW"
+msgstr "Shot outside the movement window"

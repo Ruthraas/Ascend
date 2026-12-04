@@ -89,3 +89,7 @@ Os resultados completos são gravados em `user://sensitivity_history/` com ID da
 A análise usa o primeiro disparo por ativação. O erro assinado é a projeção angular no sentido da mira inicial para o centro do alvo. Um erro acima de +0,1° indica que a mira passou do alvo e abaixo de −0,1° indica que ficou antes. Movimentos com direção inicial a menos de 0,1° do centro ou disparos fora do hemisfério do alvo não fornecem uma medida assinada. A estabilidade usa o desvio padrão desses erros por amostra.
 
 São exigidas 12 amostras com pelo menos três erros assinados cada. A regra compara seis pares da mesma tarefa e repetição. Uma configuração se destaca em um par se melhorar a precisão em pelo menos 5 pontos percentuais ou reduzir a dispersão ou o viés absoluto em pelo menos 0,25°, sem piorar outra métrica além do respectivo limiar. Diferenças pequenas em todos os pares indicam empate. Resultados conflitantes ou inconsistentes indicam confiança baixa. Com cinco ou mais pares favoráveis e nenhum contrário, a faixa para reteste fica entre a configuração vencedora e o ponto médio das testadas. Essa regra exploratória não é um intervalo estatístico nem altera as configurações.
+
+## Combat Aim
+
+A arena usa aceleração horizontal própria. Strafe pontua com velocidade lateral de pelo menos 2,5 m/s. Parar e atirar exige velocidade de até 0,5 m/s dentro de 400 ms após um strafe. Deadzoning exige a mesma velocidade em até 180 ms após inverter a direção ainda em movimento. O disparo precisa acontecer com o jogador no chão. Essas janelas pertencem ao simulador Ascend.
