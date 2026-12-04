@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 const Config = preload("res://training/classic/classic_session_config.gd")
 
 signal session_requested(config: Config)
@@ -24,6 +26,11 @@ func _ready() -> void:
 	difficulty.add_item("CLASSIC_HARD", Config.Difficulty.HARD)
 	difficulty.select(1)
 	$Start.pressed.connect(_start)
+	Form.action($Start, true)
+	var row := Form.pair(self, 540.0)
+	move_child(row, 2)
+	Form.move(self, Form.card(row), ["DurationLabel", "Duration"])
+	Form.move(self, Form.card(row), ["DifficultyLabel", "Difficulty"])
 
 
 func select_preset(mode: String, level: String, seconds: int) -> void:

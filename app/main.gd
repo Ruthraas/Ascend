@@ -88,7 +88,7 @@ func _ready() -> void:
 	classic_setup.session_requested.connect(_open_classic_session)
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
 	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
-	rhythm_metronome.get_node("LocalAudio").chart_requested.connect(_open_rhythm_chart)
+	rhythm_metronome.get_node("%LocalAudio").chart_requested.connect(_open_rhythm_chart)
 	combat_panel.drill_requested.connect(_open_combat_session)
 	_resize_shell()
 	_open_route(initial_route)
@@ -116,7 +116,7 @@ func _open_route(route: StringName) -> void:
 		sensitivity_panel.open(settings_panel.settings_directory)
 	rhythm_metronome.visible = route == &"rhythm_aim"
 	if rhythm_metronome.visible:
-		rhythm_metronome.get_node("LocalAudio").open_library(settings_panel.settings_directory)
+		rhythm_metronome.get_node("%LocalAudio").open_library(settings_panel.settings_directory)
 	map_panel.visible = route == &"map_academy"
 	if map_panel.visible:
 		map_panel.open()
@@ -124,8 +124,9 @@ func _open_route(route: StringName) -> void:
 	unavailable.visible = route != HOME and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
+	for key: StringName in _buttons:
+		_buttons[key].set_pressed_no_signal(key == route)
 	var button: Button = _buttons[route]
-	button.set_pressed_no_signal(true)
 	button.grab_focus()
 
 

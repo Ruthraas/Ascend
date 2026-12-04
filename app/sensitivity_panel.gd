@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 const Analysis = preload("res://labs/sensitivity_analysis.gd")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const History = preload("res://storage/session_history.gd")
@@ -25,6 +27,12 @@ var _records: Array[Dictionary] = []
 
 func _ready() -> void:
 	$StartComparison.pressed.connect(_start_comparison)
+	Form.action($StartComparison, true, 274.0)
+	var row := Form.pair(self, 560.0)
+	move_child(row, 0)
+	Form.move(self, Form.card(row), ["SourceLabel", "Source", "SensitivityLabel", "Sensitivity", "DPILabel", "DPI", "Result"])
+	Form.move(self, Form.card(row), ["TargetLabel", "Target", "TargetDPILabel", "TargetDPI", "Converted"])
+	$Divider.hide()
 	for input: LineEdit in [sensitivity, dpi, target_dpi]:
 		input.text_changed.connect(func(_text: String) -> void: refresh_results())
 	for picker: OptionButton in [source, target]:

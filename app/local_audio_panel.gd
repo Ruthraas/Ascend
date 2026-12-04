@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 signal preview_started
 signal chart_requested(stream: AudioStream, beatmap: Beatmap, track_id: String)
 
@@ -35,6 +37,14 @@ func _ready() -> void:
 		_canceled = true
 		cancel.hide())
 	analyze_button.pressed.connect(_analyze_track)
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 8)
+	add_child(actions)
+	move_child(actions, pick.get_index())
+	Form.move(self, actions, ["Pick", "Preview", "Analyze"])
+	Form.action(pick, true, 168.0)
+	Form.action(toggle, false, 168.0)
+	Form.action(analyze_button, false, 168.0)
 	$BeatmapEditor/Train.pressed.connect(_launch_chart)
 	for level: String in Beatmap.DIFFICULTIES:
 		$BeatmapEditor/Difficulty.add_item("CLASSIC_" + level.to_upper())

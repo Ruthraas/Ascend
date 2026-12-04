@@ -36,7 +36,7 @@ static func verify_practice(tree: SceneTree, directory: String) -> bool:
 	var panel := main.get_node("%RhythmMetronome")
 	await tree.process_frame
 	# The real entry signal delegates scene changes to the main controller.
-	(panel.get_node("Practice") as Button).pressed.emit()
+	(panel.get_node("%Practice") as Button).pressed.emit()
 	await tree.scene_changed
 	var arena := tree.current_scene as Arena
 	var seconds := [0.0]

@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 signal locale_changed(locale: String)
 
 const Settings = preload("res://storage/settings_store.gd")
@@ -76,12 +78,29 @@ func _ready() -> void:
 
 	_build_global_fields()
 	_sync_video_fields()
+	_layout_settings()
 	_select_option(_language, _global.locale)
 	_confirmation.confirmed.connect(_finish_video.bind(true))
 	_confirmation.canceled.connect(_finish_video.bind(false))
 	_video_timer.timeout.connect(_finish_video.bind(false))
 	Runtime.apply_video(get_window(), _global)
 	_apply_global()
+
+
+func _layout_settings() -> void:
+	var row := Form.pair(self, 690.0)
+	move_child(row, 0)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 16)
+	row.add_child(left)
+	for section: VBoxContainer in [_aim, _video, _input]:
+		var parent := row if section == _input else left
+		section.reparent(Form.card(parent))
+		section.get_node("Title").add_theme_font_size_override("font_size", 18)
+	if _aim.has_node("SaveAim"):
+		Form.action(_aim.get_node("SaveAim"))
+	Form.action($SaveSettings, true)
 
 
 func set_locale_preference(locale: String) -> bool:

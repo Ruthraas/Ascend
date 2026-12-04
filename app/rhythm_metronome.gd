@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 const Grid = preload("res://audio/metronome_grid.gd")
 const Wave = preload("res://audio/metronome_wave.gd")
 const Clock = preload("res://training/aim/session/session_clock.gd")
@@ -19,13 +21,20 @@ var _last_beat: int = -1
 
 
 func _ready() -> void:
-	$LocalAudio.preview_started.connect(stop)
+	%LocalAudio.preview_started.connect(stop)
 	bpm.min_value = Grid.MIN_BPM
 	bpm.max_value = Grid.MAX_BPM
 	bpm.value = 120
 	player.stream = Wave.click()
 	toggle.pressed.connect(_toggle)
-	$Practice.pressed.connect(_start_practice)
+	%Practice.pressed.connect(_start_practice)
+	Form.action(toggle)
+	Form.action(%Practice, true)
+	var row := Form.pair(self, 620.0)
+	var metronome := Form.card(row, "RHYTHM_METRONOME_BPM")
+	get_node("BPMLabel").hide()
+	Form.move(self, metronome, ["BPM", "Toggle", "Position", "Practice"])
+	Form.move(self, Form.card(row, "RHYTHM_LIBRARY_TITLE"), ["LocalAudio"])
 	visibility_changed.connect(_stop_when_hidden)
 	stop()
 
@@ -48,7 +57,7 @@ func stop() -> void:
 
 
 func _toggle() -> void:
-	$LocalAudio.stop_preview()
+	%LocalAudio.stop_preview()
 	if is_processing():
 		stop()
 		return
@@ -85,7 +94,7 @@ func _emit_current_beat(elapsed_usec: int) -> void:
 
 
 func refresh_language() -> void:
-	$LocalAudio.refresh_analysis_language()
+	%LocalAudio.refresh_analysis_language()
 	if is_processing():
 		position_label.text = tr(&"RHYTHM_METRONOME_BEAT") % (_last_beat + 1)
 
