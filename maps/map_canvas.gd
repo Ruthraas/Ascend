@@ -1,6 +1,7 @@
 extends Control
 
 const Layout = preload("res://maps/map_layout.gd")
+const Annotations = preload("res://maps/map_annotations.gd")
 const View = preload("res://maps/map_view_transform.gd")
 const BACKGROUND := Color("#101921")
 const ROOM := Color("#334e60")
@@ -10,6 +11,7 @@ const ZOOM_STEP: float = 1.25
 
 var layout_data: Layout
 var view := View.new()
+var displayed: Array[Dictionary] = []
 var _dragging := false
 
 
@@ -24,6 +26,11 @@ func _ready() -> void:
 func load_map(map: Layout) -> void:
 	layout_data = map
 	reset_view()
+
+
+func show_annotations(entries: Array[Dictionary]) -> void:
+	displayed = entries
+	queue_redraw()
 
 
 func reset_view() -> void:
@@ -95,7 +102,12 @@ func _draw() -> void:
 		var projected := Rect2(view.screen_at(room.position), room.size * view.scale())
 		draw_rect(projected, ROOM)
 		draw_rect(projected, ROOM_EDGE, false, 1.0)
-	for marker: Vector2 in layout_data.markers:
-		draw_circle(view.screen_at(marker), 4.0, MARKER, true, -1.0, true)
+	if layout_data.annotations.is_empty():
+		for marker: Vector2 in layout_data.markers:
+			draw_circle(view.screen_at(marker), 4.0, MARKER, true, -1.0, true)
+	for annotation: Dictionary in displayed:
+		var point := view.screen_at(annotation.position)
+		draw_circle(point, 7.0, BACKGROUND, true, -1.0, true)
+		draw_circle(point, 5.0, Annotations.COLORS[annotation.category], true, -1.0, true)
 	if has_focus():
 		draw_rect(Rect2(Vector2.ONE, size - Vector2.ONE * 2.0), MARKER, false, 2.0)

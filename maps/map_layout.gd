@@ -1,6 +1,7 @@
 class_name AcademyMapLayout
 extends RefCounted
 
+const Annotations = preload("res://maps/map_annotations.gd")
 const CONTENT := "res://maps/content/"
 
 var id: String
@@ -8,6 +9,7 @@ var name_key: String
 var extent: Vector2
 var rooms: Array[Rect2] = []
 var markers: Array[Vector2] = []
+var annotations: Array[Dictionary] = []
 
 
 static func available() -> Array[AcademyMapLayout]:
@@ -55,6 +57,16 @@ static func parse(document: Variant) -> AcademyMapLayout:
 		if not bounds.has_point(marker):
 			return null
 		map.markers.append(marker)
+	var raw: Variant = document.get("annotations", [])
+	if not raw is Array or raw.size() > 500:
+		return null
+	var ids := {}
+	for value: Variant in raw:
+		var annotation := Annotations.parse(value, bounds)
+		if annotation.is_empty() or ids.has(annotation.id):
+			return null
+		ids[annotation.id] = true
+		map.annotations.append(annotation)
 	return map
 
 

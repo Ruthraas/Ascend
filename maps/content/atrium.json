@@ -5,5 +5,15 @@
   "width": 640,
   "height": 440,
   "rooms": [[40, 52, 170, 112], [210, 90, 206, 38], [416, 58, 180, 132], [272, 128, 94, 170], [54, 230, 218, 52], [366, 242, 166, 48], [478, 290, 54, 66], [424, 356, 160, 46], [90, 282, 48, 94], [42, 376, 172, 36]],
-  "markers": [[115, 117], [327, 210], [515, 122], [517, 375], [123, 392]]
+  "markers": [[115, 117], [327, 210], [515, 122], [517, 375], [123, 392]],
+  "annotations": [
+    {"id":"gallery","category":"callout","label_key":"MAP_POINT_GALLERY","point":[115,117]},
+    {"id":"site_e","category":"site","label_key":"MAP_POINT_ATRIUM_SITE","point":[547,115]},
+    {"id":"ledge","category":"spot","label_key":"MAP_POINT_LEDGE","point":[310,187],"agent":"bastion","situation":"defense"},
+    {"id":"opening","category":"pixel","label_key":"MAP_POINT_NARROW","point":[485,149],"agent":"flint","situation":"attack"},
+    {"id":"entry","category":"smoke","label_key":"MAP_POINT_ENTRY","point":[409,110],"agent":"cobalt","situation":"attack"},
+    {"id":"arch","category":"one_way","label_key":"MAP_POINT_ARCH","point":[253,113],"agent":"cobalt","situation":"defense"},
+    {"id":"column","category":"lineup","label_key":"MAP_POINT_COLUMN","point":[518,376],"agent":"radar","situation":"post_plant"},
+    {"id":"divider","category":"wallbang","label_key":"MAP_POINT_DIVIDER","point":[98,387],"agent":"bastion","situation":"defense"}
+  ]
 }

@@ -51,6 +51,99 @@ msgstr "Arraste ou use as setas para mover. Segure Ctrl e role para ajustar o zo
 msgid "MAP_UNAVAILABLE"
 msgstr "Nenhum mapa de treino está disponível."
 
+msgid "MAP_ALL_CATEGORIES"
+msgstr "Todos os tipos de marcador"
+
+msgid "MAP_ALL_AGENTS"
+msgstr "Todos os agentes de treino"
+
+msgid "MAP_ALL_SITUATIONS"
+msgstr "Todas as situações"
+
+msgid "MAP_NO_MATCHES"
+msgstr "Nenhum marcador corresponde aos filtros."
+
+msgid "MAP_LAYER_CALLOUT"
+msgstr "Callout"
+
+msgid "MAP_LAYER_SITE"
+msgstr "Bombsite"
+
+msgid "MAP_LAYER_SPOT"
+msgstr "Posição"
+
+msgid "MAP_LAYER_PIXEL"
+msgstr "Pixel"
+
+msgid "MAP_LAYER_SMOKE"
+msgstr "Smoke"
+
+msgid "MAP_LAYER_ONE_WAY"
+msgstr "One-way"
+
+msgid "MAP_LAYER_LINEUP"
+msgstr "Lineup"
+
+msgid "MAP_LAYER_WALLBANG"
+msgstr "Wallbang"
+
+msgid "MAP_AGENT_CONTROLLER"
+msgstr "Cobalto · Controlador"
+
+msgid "MAP_AGENT_DUELIST"
+msgstr "Sílex · Duelista"
+
+msgid "MAP_AGENT_INITIATOR"
+msgstr "Radar · Iniciador"
+
+msgid "MAP_AGENT_SENTINEL"
+msgstr "Bastião · Sentinela"
+
+msgid "MAP_SITUATION_ATTACK"
+msgstr "Ataque"
+
+msgid "MAP_SITUATION_DEFENSE"
+msgstr "Defesa"
+
+msgid "MAP_SITUATION_POST_PLANT"
+msgstr "Pós-plant"
+
+msgid "MAP_POINT_GALLERY"
+msgstr "Galeria superior"
+
+msgid "MAP_POINT_ATRIUM_SITE"
+msgstr "Bombsite leste"
+
+msgid "MAP_POINT_LEDGE"
+msgstr "Borda baixa"
+
+msgid "MAP_POINT_NARROW"
+msgstr "Abertura estreita"
+
+msgid "MAP_POINT_ENTRY"
+msgstr "Entrada da galeria"
+
+msgid "MAP_POINT_ARCH"
+msgstr "Arco alto"
+
+msgid "MAP_POINT_COLUMN"
+msgstr "Coluna de fundo"
+
+msgid "MAP_POINT_DIVIDER"
+msgstr "Divisória fina"
+
+msgid "MAP_POINT_PASSAGE"
+msgstr "Passagem central"
+
+msgid "MAP_POINT_OUTPOST"
+msgstr "Bombsite inferior"
+
+msgid "MAP_POINT_RAMP"
+msgstr "Canto da rampa"
+
+msgid "MAP_POINT_CROSSING"
+msgstr "Gargalo da travessia"
+
 msgid "NAV_COMPETITIVE_ACADEMY"
 msgstr "Competitive Academy"
 

@@ -1,4 +1,4 @@
-﻿extends RefCounted
+extends RefCounted
 
 const Layout = preload("res://maps/map_layout.gd")
 const View = preload("res://maps/map_view_transform.gd")
@@ -44,9 +44,24 @@ static func verify_panel(tree: SceneTree, directory: String) -> bool:
 	menu._open_route(&"map_academy")
 	var panel := menu.get_node("%MapPanel")
 	var passed: bool = panel.visible and not menu.unavailable.visible and panel.selector.item_count == 2
+	passed = passed and panel.canvas.displayed.size() == 8
+	panel.category.select(5)
+	panel.category.item_selected.emit(5)
+	passed = passed and panel.canvas.displayed.size() == 1 and panel.canvas.displayed[0].id == "entry"
+	panel.agent.select(2)
+	panel.agent.item_selected.emit(2)
+	passed = passed and panel.canvas.displayed.is_empty()
+	panel.agent.select(1)
+	panel.situation.select(1)
+	panel.situation.item_selected.emit(1)
+	passed = passed and panel.canvas.displayed.size() == 1 and panel.canvas.displayed[0].id == "entry"
+	panel.situation.select(2)
+	panel.situation.item_selected.emit(2)
+	passed = passed and panel.canvas.displayed.is_empty()
+	panel.situation.select(1)
 	panel.selector.select(1)
 	panel.selector.item_selected.emit(1)
-	passed = passed and panel.canvas.layout_data.id == "crossing"
+	passed = passed and panel.canvas.layout_data.id == "crossing" and panel.canvas.displayed.size() == 1 and panel.canvas.displayed[0].id == "choke"
 	var gesture := InputEventMagnifyGesture.new()
 	gesture.factor = 2.0
 	gesture.position = panel.canvas.size * 0.5
