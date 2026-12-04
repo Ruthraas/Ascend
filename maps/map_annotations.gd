@@ -21,13 +21,14 @@ static func parse(value: Variant, bounds: Rect2) -> Dictionary:
 	var situation: Variant = value.get("situation", "")
 	var label: Variant = value.get("label_key")
 	var point: Variant = value.get("point")
+	var guide: Variant = value.get("guide_key", "")
 	if not id is String or not id.is_valid_ascii_identifier() or not CATEGORIES.has(category):
 		return {}
 	if not agent is String or (not agent.is_empty() and not AGENTS.has(agent)):
 		return {}
 	if not situation is String or (not situation.is_empty() and not SITUATIONS.has(situation)):
 		return {}
-	if not label is String or label.is_empty() or not point is Array or point.size() != 2:
+	if not label is String or label.is_empty() or not point is Array or point.size() != 2 or not guide is String:
 		return {}
 	for axis: Variant in point:
 		if not (axis is int or axis is float) or not is_finite(axis):
@@ -35,7 +36,7 @@ static func parse(value: Variant, bounds: Rect2) -> Dictionary:
 	var position := Vector2(point[0], point[1])
 	if not bounds.has_point(position):
 		return {}
-	return {"id": id, "category": category, "agent": agent, "situation": situation, "label_key": label, "position": position}
+	return {"id": id, "category": category, "agent": agent, "situation": situation, "label_key": label, "guide_key": guide, "position": position}
 
 
 static func filter(markers: Array[Dictionary], category: String, agent: String, situation: String) -> Array[Dictionary]:

@@ -71,6 +71,21 @@ layout_mode = 2
 visible = false
 text = "MAP_UNAVAILABLE"
 autowrap_mode = 3
-[node name="MarkerList" type="Label" parent="."]
+[node name="GuideTitle" type="Label" parent="."]
+visible = false
 layout_mode = 2
 autowrap_mode = 3
+
+[node name="GuideBody" type="Label" parent="."]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="MarkerEmpty" type="Label" parent="."]
+visible = false
+layout_mode = 2
+text = "MAP_NO_MATCHES"
+autowrap_mode = 3
+
+[node name="MarkerList" type="VBoxContainer" parent="."]
+layout_mode = 2
