@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Theme" path="res://ui/ascend_theme.tres" id="1"]
 [ext_resource type="Script" path="res://app/main.gd" id="2"]
@@ -13,6 +13,8 @@
 
 [ext_resource type="PackedScene" path="res://app/rhythm_metronome.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://app/map_panel.tscn" id="9"]
+
+[ext_resource type="Script" path="res://app/combat_panel.gd" id="combat"]
 
 [node name="Ascend" type="PanelContainer"]
 anchors_preset = 15
@@ -155,3 +157,9 @@ layout_mode = 2
 [node name="MapPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("9")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="CombatPanel" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("combat")

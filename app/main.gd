@@ -16,6 +16,7 @@ const MODULES: Dictionary[StringName, StringName] = {
 }
 
 const CLASSIC: StringName = &"classic_aim"
+const COMBAT_ARENA: PackedScene = preload("res://training/combat/combat_arena.tscn")
 const RHYTHM_ARENA: PackedScene = preload("res://training/aim/arena/rhythm_arena.tscn")
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
@@ -28,6 +29,7 @@ const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
 @onready var map_panel = %MapPanel
+@onready var combat_panel = %CombatPanel
 @onready var sensitivity_panel: SensitivityPanel = %SensitivityPanel
 @onready var rhythm_metronome: RhythmMetronome = %RhythmMetronome
 @onready var history_panel: HistoryPanel = %HistoryPanel
@@ -77,6 +79,7 @@ func _ready() -> void:
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
 	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
 	rhythm_metronome.get_node("LocalAudio").chart_requested.connect(_open_rhythm_chart)
+	combat_panel.drill_requested.connect(_open_combat_session)
 	_open_route(initial_route)
 
 
@@ -106,7 +109,8 @@ func _open_route(route: StringName) -> void:
 	map_panel.visible = route == &"map_academy"
 	if map_panel.visible:
 		map_panel.open()
-	unavailable.visible = route != HOME and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
+	combat_panel.visible = route == &"combat_aim"
+	unavailable.visible = route != HOME and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]
@@ -143,6 +147,16 @@ func _open_comparison(plan: Comparison) -> void:
 	if get_tree().change_scene_to_node(arena) != OK:
 		arena.free()
 		sensitivity_panel.show_comparison_error()
+
+
+func _open_combat_session(mode: int) -> void:
+	var arena := COMBAT_ARENA.instantiate()
+	arena.combat_mode = mode
+	arena.classic_config = ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL)
+	arena.settings_directory = settings_panel.settings_directory
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		push_error("Could not open Combat Aim.")
 
 
 func _open_classic_session(config: ClassicConfig) -> void:

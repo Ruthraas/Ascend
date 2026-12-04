@@ -4,6 +4,7 @@ const Settings = preload("res://storage/settings_store.gd")
 const Profile = preload("res://games/game_profile.gd")
 const ArenaTests = preload("res://tests/arena_tests.gd")
 const CameraTests = preload("res://tests/fps_camera_tests.gd")
+const CombatMovementTests = preload("res://tests/combat_movement_tests.gd")
 const MovementTests = preload("res://tests/fps_movement_tests.gd")
 const ShotTests = preload("res://tests/shot_tests.gd")
 const TargetPoolTests = preload("res://tests/target_pool_tests.gd")
@@ -58,6 +59,8 @@ func _run() -> void:
 		"camera/legacy-fov-preferences": CameraTests.verify_legacy_fov.bind(directory),
 		"movement/replay-at-30-60-144-fps": MovementTests.verify_replay.bind(self),
 		"movement/jump-and-landing": MovementTests.verify_jump.bind(self),
+		"combat/movement-windows": CombatMovementTests.verify_windows,
+		"combat/menu-and-invalid-shot": CombatMovementTests.verify_route.bind(self, directory),
 		"shots/range-occlusion-and-deduplication": ShotTests.verify.bind(self, directory),
 		"targets/spawn-expiration-and-reuse": TargetPoolTests.verify_pool.bind(self),
 		"targets/preview-hit-and-respawn": TargetPoolTests.verify_preview.bind(self, directory),

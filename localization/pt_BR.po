@@ -692,3 +692,24 @@ msgstr "Operação cancelada."
 
 msgid "RHYTHM_LIBRARY_CACHED"
 msgstr "%s · análise reutilizada"
+
+msgid "COMBAT_STRAFE"
+msgstr "Strafe"
+
+msgid "COMBAT_STOP"
+msgstr "Parar e atirar"
+
+msgid "COMBAT_DEADZONE"
+msgstr "Deadzoning"
+
+msgid "COMBAT_STRAFE_HELP"
+msgstr "Mova-se para os lados e acerte os alvos durante o strafe."
+
+msgid "COMBAT_STOP_HELP"
+msgstr "Faça strafe, solte o movimento e atire assim que parar."
+
+msgid "COMBAT_DEADZONE_HELP"
+msgstr "Inverta o strafe e atire quando sua velocidade passar por zero."
+
+msgid "COMBAT_OFF_WINDOW"
+msgstr "Disparo fora da janela de movimento"
