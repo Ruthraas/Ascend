@@ -44,7 +44,8 @@ static func verify_menu_session(tree: SceneTree, directory: String, mode: Config
 	setup.duration.get_line_edit().text = "42"
 	setup.difficulty.select(2)
 	setup.exercise.select(setup.exercise.get_item_index(mode))
-	(setup.get_node("Start") as Button).pressed.emit()
+	var launch := setup.find_child("CLASSIC_%s_LAUNCH" % Config.Exercise.find_key(mode), true, false) as Button
+	launch.pressed.emit()
 	if tree.current_scene != null:
 		tree.unload_current_scene()
 		return false
