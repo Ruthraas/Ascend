@@ -734,3 +734,111 @@ msgstr "Saia pelo menos 2 m da cobertura e atire em movimento lateral."
 
 msgid "COMBAT_EXPOSURE"
 msgstr "Tempo exposto: %.1f s"
+
+msgid "UI_WELCOME"
+msgstr "Bem-vindo ao %s"
+
+msgid "UI_WELCOME_SUB"
+msgstr "Treine, evolua e alcance o seu máximo no VALORANT."
+
+msgid "UI_DAILY"
+msgstr "Rotina diária"
+
+msgid "UI_ROUTINE_NAME"
+msgstr "Aquecimento competitivo"
+
+msgid "UI_ROUTINE_TIME"
+msgstr "3 treinos · 1 min 30 s de prática"
+
+msgid "UI_START_ROUTINE"
+msgstr "Iniciar rotina"
+
+msgid "UI_7DAY_PERFORMANCE"
+msgstr "Seu desempenho · 7 dias"
+
+msgid "UI_HISTORY"
+msgstr "Histórico"
+
+msgid "UI_WEEK"
+msgstr "Progresso semanal · minutos"
+
+msgid "UI_EVOLUTION"
+msgstr "Sua evolução"
+
+msgid "UI_NO_RANK"
+msgstr "Evolução educacional · nenhuma etapa atribuída"
+
+msgid "UI_QUICK"
+msgstr "Treinos rápidos"
+
+msgid "UI_RANDOM"
+msgstr "Treino aleatório"
+
+msgid "UI_QUICK_GRIDSHOT"
+msgstr "Velocidade e coordenação"
+
+msgid "UI_QUICK_MICROSHOT"
+msgstr "Microajustes e precisão"
+
+msgid "UI_QUICK_TRACKING"
+msgstr "Acompanhamento de alvos"
+
+msgid "UI_QUICK_RANDOM"
+msgstr "Sorteie um dos três treinos"
+
+msgid "UI_START"
+msgstr "Iniciar"
+
+msgid "UI_NO_DATA"
+msgstr "Sem amostras"
+
+msgid "UI_PREVIOUS_PERIOD"
+msgstr "Comparação com os sete dias anteriores"
+
+msgid "UI_SUN"
+msgstr "Dom"
+
+msgid "UI_MON"
+msgstr "Seg"
+
+msgid "UI_TUE"
+msgstr "Ter"
+
+msgid "UI_WED"
+msgstr "Qua"
+
+msgid "UI_THU"
+msgstr "Qui"
+
+msgid "UI_FRI"
+msgstr "Sex"
+
+msgid "UI_SAT"
+msgstr "Sáb"
+
+msgid "UI_RANK_IRON"
+msgstr "Ferro"
+
+msgid "UI_RANK_BRONZE"
+msgstr "Bronze"
+
+msgid "UI_RANK_SILVER"
+msgstr "Prata"
+
+msgid "UI_RANK_GOLD"
+msgstr "Ouro"
+
+msgid "UI_RANK_PLATINUM"
+msgstr "Platina"
+
+msgid "UI_RANK_DIAMOND"
+msgstr "Diamante"
+
+msgid "UI_RANK_ASCENDANT"
+msgstr "Ascendente"
+
+msgid "UI_RANK_IMMORTAL"
+msgstr "Imortal"
+
+msgid "UI_RANK_RADIANT"
+msgstr "Radiante"

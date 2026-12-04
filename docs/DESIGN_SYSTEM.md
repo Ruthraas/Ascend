@@ -9,3 +9,9 @@ Use containers, expansão e rolagem para resize e escalonamento. Valide teclado,
 O tema compartilhado está em [ui/ascend_theme.tres](../ui/ascend_theme.tres). Use as variações `CardPanel`, `TitleLabel` e `MutedLabel` nos controles correspondentes. As cores de texto, superfície, ação e foco são definidas no próprio Theme.
 
 Abra [ui/theme_preview.tscn](../ui/theme_preview.tscn) como cena independente. Use Tab e Shift+Tab para percorrer controles, Espaço para alternar a seleção e as setas para ajustar o controle deslizante. A amostra também mostra os estados desabilitado e somente leitura.
+
+## Atualização visual do App Shell e dashboard
+
+A sidebar e o cabeçalho preservam as rotas existentes. Os recursos de tema em `ui/ascend_theme.tres` definem a paleta escura, os estados dos controles e o destaque rosa. Inter é distribuída sob OFL com a licença em `assets/ascend/Inter-OFL.txt`. Marca, ícones e banner geométrico são vetores originais do Ascend.
+
+O dashboard usa apenas sessões locais. A precisão pondera acertos por disparos. Reação e variabilidade são médias das amostras disponíveis por sessão. As barras mostram minutos registrados por dia. Os atalhos iniciam sessões existentes de 30 segundos na dificuldade normal. A sequência educacional aparece sem atribuição enquanto o progresso da academia não estiver disponível.

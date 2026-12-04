@@ -59,9 +59,17 @@ func _ready() -> void:
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
 	_update_language_picker(TranslationServer.get_locale())
 
+	resized.connect(_resize_shell)
+	_resize_shell()
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	%Version.text = "Alpha" if version.is_empty() else version + "  ·  Alpha"
 	var route_group := ButtonGroup.new()
 	for route: StringName in MODULES:
+		if route in [&"classic_aim", &"sensitivity_lab", &"map_academy", &"performance"]:
+			navigation.add_child(HSeparator.new())
 		var button := Button.new()
+		button.theme_type_variation = &"NavigationButton"
+		button.icon = load("res://assets/ascend/%s.svg" % route)
 		button.text = MODULES[route]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -72,6 +80,7 @@ func _ready() -> void:
 		navigation.add_child(button)
 		_buttons[route] = button
 	dashboard.exercise_requested.connect(_open_exercise_setup)
+	dashboard.quick_requested.connect(_start_dashboard_training)
 	dashboard.history_requested.connect(_open_route.bind(&"performance"))
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: dashboard.refresh_language())
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
@@ -116,6 +125,15 @@ func _open_route(route: StringName) -> void:
 	var button: Button = _buttons[route]
 	button.set_pressed_no_signal(true)
 	button.grab_focus()
+
+
+func _resize_shell() -> void:
+	%Sidebar.custom_minimum_size.x = 244 if size.x >= 1280 else (194 if size.x >= 900 else 154)
+
+
+func _start_dashboard_training(exercise: String) -> void:
+	var mode: int = ClassicConfig.Exercise.get(exercise.to_upper(), ClassicConfig.Exercise.GRIDSHOT)
+	_open_classic_session(ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL, mode, randi()))
 
 
 func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:
