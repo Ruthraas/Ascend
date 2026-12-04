@@ -33,3 +33,7 @@ O documento v1 guarda os pulsos originais em microssegundos, duração, BPM manu
 ### Pontuação
 
 Um acerto vale 200 pontos até 50 ms, 150 até 150 ms e 100 até 250 ms da batida. Erros, janelas excedidas e pulsos sem acerto quebram o combo. A precisão mostra a fração de disparos que acertaram. Os recordes aceitam empates e são comparados por beatmap e dificuldade, ou por BPM no metrônomo. A sessão inteira precisa ser concluída sem seek nem alteração da calibração durante a execução.
+
+### Biblioteca e cache
+
+A biblioteca referencia o arquivo original e usa SHA-256 do conteúdo para reutilizar a análise da versão atual. Reabra a mesma faixa em outro caminho para atualizar a referência. Alterar o conteúdo cria outra entrada de cache e substitui a referência anterior naquele caminho. Remover uma faixa apaga sua referência e seu cache, preservando o áudio e os recordes. Cancelar descarta o resultado da operação em andamento.

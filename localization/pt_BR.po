@@ -668,3 +668,27 @@ msgstr "Nenhum alvo ficou disponível com esses ajustes."
 
 msgid "RHYTHM_SCORE"
 msgstr "Pontos %d · combo %d · melhor %d · precisão %.1f%%"
+
+msgid "RHYTHM_LIBRARY_TITLE"
+msgstr "Biblioteca musical local"
+
+msgid "RHYTHM_LIBRARY_OPEN"
+msgstr "Abrir faixa salva"
+
+msgid "RHYTHM_LIBRARY_REMOVE"
+msgstr "Remover da biblioteca"
+
+msgid "RHYTHM_LIBRARY_CANCEL"
+msgstr "Cancelar"
+
+msgid "RHYTHM_LIBRARY_MOVED"
+msgstr "A faixa foi movida ou não está disponível. Use Abrir áudio local para localizá-la novamente."
+
+msgid "RHYTHM_LIBRARY_ERROR"
+msgstr "Não foi possível atualizar a biblioteca local."
+
+msgid "RHYTHM_LIBRARY_CANCELED"
+msgstr "Operação cancelada."
+
+msgid "RHYTHM_LIBRARY_CACHED"
+msgstr "%s · análise reutilizada"

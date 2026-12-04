@@ -668,3 +668,27 @@ msgstr "No targets remain with these settings."
 
 msgid "RHYTHM_SCORE"
 msgstr "Score %d · combo %d · best %d · accuracy %.1f%%"
+
+msgid "RHYTHM_LIBRARY_TITLE"
+msgstr "Local music library"
+
+msgid "RHYTHM_LIBRARY_OPEN"
+msgstr "Open saved track"
+
+msgid "RHYTHM_LIBRARY_REMOVE"
+msgstr "Remove from library"
+
+msgid "RHYTHM_LIBRARY_CANCEL"
+msgstr "Cancel"
+
+msgid "RHYTHM_LIBRARY_MOVED"
+msgstr "Track moved or missing. Use Open local audio to locate it again."
+
+msgid "RHYTHM_LIBRARY_ERROR"
+msgstr "Could not update the local library."
+
+msgid "RHYTHM_LIBRARY_CANCELED"
+msgstr "Canceled."
+
+msgid "RHYTHM_LIBRARY_CACHED"
+msgstr "%s · analysis reused"

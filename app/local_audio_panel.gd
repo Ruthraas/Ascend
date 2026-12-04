@@ -3,16 +3,21 @@ extends VBoxContainer
 signal preview_started
 signal chart_requested(stream: AudioStream, beatmap: Beatmap, track_id: String)
 
+const Library = preload("res://storage/rhythm_library.gd")
 const Beatmap = preload("res://audio/rhythm_beatmap.gd")
 const BeatAnalysis = preload("res://audio/local_beat_analysis.gd")
 const Loader = preload("res://audio/local_track_loader.gd")
 
 var _worker: Thread
+var _library: Library
+var _canceled := false
 var _analyzing := false
 var _analysis: Dictionary = {}
 var _pending_path: String
 var _track_id: String
 
+@onready var library_picker: OptionButton = $LibraryPicker
+@onready var cancel: Button = $Cancel
 @onready var analyze_button: Button = $Analyze
 @onready var analysis_result: Label = $AnalysisResult
 @onready var pick: Button = $Pick
@@ -24,6 +29,11 @@ var _track_id: String
 
 func _ready() -> void:
 	set_process(false)
+	$LibraryActions/OpenSaved.pressed.connect(_open_saved)
+	$LibraryActions/RemoveSaved.pressed.connect(_remove_saved)
+	cancel.pressed.connect(func() -> void:
+		_canceled = true
+		cancel.hide())
 	analyze_button.pressed.connect(_analyze_track)
 	$BeatmapEditor/Train.pressed.connect(_launch_chart)
 	for level: String in Beatmap.DIFFICULTIES:
@@ -36,6 +46,45 @@ func _ready() -> void:
 	visibility_changed.connect(func() -> void:
 		if not is_visible_in_tree():
 			stop_preview())
+
+
+func open_library(directory: String) -> void:
+	if _library == null:
+		_library = Library.new(directory)
+		_refresh_library()
+
+
+func _refresh_library() -> void:
+	var tracks := _library.tracks()
+	library_picker.clear()
+	for id: String in tracks:
+		library_picker.add_item(str(tracks[id].path).get_file())
+		var index := library_picker.item_count - 1
+		library_picker.set_item_metadata(index, id)
+		library_picker.set_item_tooltip(index, tracks[id].path)
+	$LibraryActions.visible = not tracks.is_empty()
+	library_picker.visible = not tracks.is_empty()
+
+
+func _open_saved() -> void:
+	if _worker != null or library_picker.selected < 0:
+		return
+	var id: String = library_picker.get_selected_metadata()
+	var path: String = _library.tracks()[id].path
+	if not FileAccess.file_exists(path):
+		status.text = "RHYTHM_LIBRARY_MOVED"
+		return
+	open_track(path)
+
+
+func _remove_saved() -> void:
+	if _worker != null or library_picker.selected < 0:
+		return
+	var id: String = library_picker.get_selected_metadata()
+	if _library.remove_track(id) == OK:
+		_refresh_library()
+	else:
+		status.text = "RHYTHM_LIBRARY_ERROR"
 
 
 func open_track(path: String) -> void:
@@ -56,6 +105,8 @@ func open_track(path: String) -> void:
 	pick.disabled = true
 	toggle.disabled = true
 	analyze_button.disabled = true
+	_canceled = false
+	cancel.show()
 	set_process(true)
 
 
@@ -66,12 +117,21 @@ func _process(_delta: float) -> void:
 	_worker = null
 	set_process(false)
 	pick.disabled = false
+	cancel.hide()
+	if _canceled:
+		_analyzing = false
+		status.text = "RHYTHM_LIBRARY_CANCELED"
+		toggle.disabled = player.stream == null
+		analyze_button.disabled = player.stream == null
+		return
 	if _analyzing:
 		_analyzing = false
 		_analysis = result
 		$BeatmapEditor.visible = not result.beats.is_empty()
 		refresh_analysis_language()
 		status.text = _pending_path.get_file()
+		if _library != null and _library.save_analysis(_track_id, result) != OK:
+			status.text = "RHYTHM_LIBRARY_ERROR"
 		toggle.disabled = false
 		analyze_button.disabled = false
 		return
@@ -81,6 +141,16 @@ func _process(_delta: float) -> void:
 		player.stream = result.stream
 		_track_id = result.track_id
 		status.text = _pending_path.get_file()
+		if _library != null:
+			if _library.index_track(_track_id, _pending_path) != OK:
+				status.text = "RHYTHM_LIBRARY_ERROR"
+			else:
+				_refresh_library()
+				_analysis = _library.cached(_track_id)
+				if not _analysis.is_empty():
+					$BeatmapEditor.visible = not _analysis.beats.is_empty()
+					refresh_analysis_language()
+					status.text = tr(&"RHYTHM_LIBRARY_CACHED") % _pending_path.get_file()
 	else:
 		status.text = result.status
 	toggle.disabled = player.stream == null
@@ -101,6 +171,8 @@ func _analyze_track() -> void:
 	pick.disabled = true
 	toggle.disabled = true
 	analyze_button.disabled = true
+	_canceled = false
+	cancel.show()
 	set_process(true)
 
 

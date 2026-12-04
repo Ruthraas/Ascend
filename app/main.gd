@@ -101,6 +101,8 @@ func _open_route(route: StringName) -> void:
 	if sensitivity_panel.visible:
 		sensitivity_panel.open(settings_panel.settings_directory)
 	rhythm_metronome.visible = route == &"rhythm_aim"
+	if rhythm_metronome.visible:
+		rhythm_metronome.get_node("LocalAudio").open_library(settings_panel.settings_directory)
 	map_panel.visible = route == &"map_academy"
 	if map_panel.visible:
 		map_panel.open()
