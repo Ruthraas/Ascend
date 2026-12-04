@@ -54,6 +54,14 @@ static func verify_history(tree: SceneTree, root: String) -> bool:
 	panel.exercise.select(3)
 	panel.exercise.item_selected.emit(3)
 	passed = passed and panel.empty.visible and panel.empty.text == "HISTORY_NO_MATCHES"
+	menu._open_route(&"classic_aim")
+	var catalog = menu.classic_setup
+	passed = passed and catalog._records[1].text == catalog.tr(&"CLASSIC_RECORD_SCORE") % 100
+	catalog.duration.value = 60
+	passed = passed and catalog._records[1].text == catalog.tr(&"CLASSIC_RECORD_SCORE") % 40
+	catalog._filter.select(2)
+	catalog._filter.item_selected.emit(2)
+	passed = passed and not catalog._cards[1].visible and catalog._cards[3].visible
 	menu.queue_free()
 	await tree.process_frame
 	return passed

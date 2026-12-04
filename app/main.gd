@@ -122,6 +122,8 @@ func _open_route(route: StringName) -> void:
 		dashboard.refresh(settings_panel.settings_directory)
 	settings_panel.visible = route == &"settings"
 	classic_setup.visible = route == CLASSIC
+	if classic_setup.visible:
+		classic_setup.open(settings_panel.settings_directory)
 	history_panel.visible = route == &"performance"
 	if history_panel.visible:
 		history_panel.show_history(settings_panel.settings_directory)

@@ -1052,3 +1052,36 @@ msgstr "Disparos controlados"
 
 msgid "COMBAT_DUEL_SECTION"
 msgstr "Duelos contra bots"
+
+msgid "CLASSIC_CATALOG"
+msgstr "Exercícios"
+
+msgid "CLASSIC_FILTER_ALL"
+msgstr "Todos os exercícios"
+
+msgid "CLASSIC_FILTER_STATIC"
+msgstr "Alvos estáticos"
+
+msgid "CLASSIC_FILTER_TRACKING"
+msgstr "Alvos em movimento"
+
+msgid "CLASSIC_BASIC_DESC"
+msgstr "Pratique a mira numa sequência simples de alvos."
+
+msgid "CLASSIC_GRIDSHOT_DESC"
+msgstr "Alterne entre alvos numa grade e trabalhe a velocidade."
+
+msgid "CLASSIC_MICROSHOT_DESC"
+msgstr "Acerte alvos pequenos com ajustes curtos e precisos."
+
+msgid "CLASSIC_TRACKING_DESC"
+msgstr "Acompanhe o alvo em movimento com a mira."
+
+msgid "CLASSIC_RECORD_EMPTY"
+msgstr "Sem recorde nesta configuração"
+
+msgid "CLASSIC_RECORD_TIME"
+msgstr "Recorde: %.2f s no alvo"
+
+msgid "CLASSIC_RECORD_SCORE"
+msgstr "Recorde: %d pontos"
