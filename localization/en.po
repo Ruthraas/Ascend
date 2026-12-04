@@ -1025,3 +1025,18 @@ msgstr "Check this field: %s."
 
 msgid "CUSTOM_FIELD_LIMITS"
 msgstr "Allowed range: %s to %s. Moving targets require a positive speed."
+
+msgid "SET_ACCESSIBILITY"
+msgstr "Accessibility"
+
+msgid "SET_AUDIO"
+msgstr "Audio"
+
+msgid "SET_CONTROLS"
+msgstr "Controls"
+
+msgid "SET_VIDEO"
+msgstr "Video"
+
+msgid "SET_GENERAL"
+msgstr "General"

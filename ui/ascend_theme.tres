@@ -1,6 +1,9 @@
-[gd_resource type="Theme" load_steps=12 format=3]
+[gd_resource type="Theme" load_steps=28 format=3]
 
 [ext_resource type="FontFile" path="res://assets/ascend/Inter.ttf" id="inter"]
+
+[ext_resource type="Texture2D" path="res://assets/ascend/checkbox-on.svg" id="checkbox_on"]
+[ext_resource type="Texture2D" path="res://assets/ascend/checkbox-off.svg" id="checkbox_off"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 18.0
@@ -351,6 +354,9 @@ Button/styles/focus = SubResource("focus")
 PanelContainer/styles/panel = SubResource("panel")
 CardPanel/base_type = &"PanelContainer"
 CardPanel/styles/panel = SubResource("card")
+CheckBox/icons/checked = ExtResource("checkbox_on")
+CheckBox/icons/unchecked = ExtResource("checkbox_off")
+
 Label/colors/font_color = Color(0.96078, 0.96078, 0.96863, 1)
 TitleLabel/base_type = &"Label"
 TitleLabel/font_sizes/font_size = 30

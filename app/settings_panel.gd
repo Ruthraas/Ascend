@@ -58,6 +58,9 @@ var _field_labels: Dictionary[Control, StringName] = {}
 @onready var _game_status: Label = $Aim/GameStatus
 @onready var _video: VBoxContainer = $Video
 @onready var _input: VBoxContainer = $Input
+@onready var _audio: VBoxContainer = $Audio
+@onready var _locale: VBoxContainer = $Locale
+@onready var _accessibility: VBoxContainer = $Accessibility
 @onready var _status: Label = $Status
 @onready var _confirmation: ConfirmationDialog = $VideoConfirmation
 @onready var _video_timer: Timer = $VideoTimer
@@ -94,10 +97,16 @@ func _layout_settings() -> void:
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_theme_constant_override("separation", 16)
 	row.add_child(left)
-	for section: VBoxContainer in [_aim, _video, _input]:
-		var parent := row if section == _input else left
-		section.reparent(Form.card(parent))
-		section.get_node("Title").add_theme_font_size_override("font_size", 18)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 16)
+	row.add_child(right)
+	_aim.reparent(Form.card(left, "SET_AIM"))
+	_video.reparent(Form.card(left, "SET_VIDEO"))
+	_audio.reparent(Form.card(left, "SET_AUDIO"))
+	_input.reparent(Form.card(right, "SET_CONTROLS"))
+	_locale.reparent(Form.card(right, "SET_GENERAL"))
+	_accessibility.reparent(Form.card(right, "SET_ACCESSIBILITY"))
 	if _aim.has_node("SaveAim"):
 		Form.action(_aim.get_node("SaveAim"))
 	Form.action($SaveSettings, true)
@@ -134,7 +143,7 @@ func _build_global_fields() -> void:
 	_add_option(_quality, "SET_GRAPHICS_MEDIUM", 1)
 	_add_option(_quality, "SET_GRAPHICS_HIGH", 2)
 	_select_option(_quality, _global.graphics_quality)
-	_volume = _number_field(_video, "Volume", &"SET_VOLUME", 0, 100, 1, _global.master_volume * 100.0)
+	_volume = _number_field(_audio, "Volume", &"SET_VOLUME", 0, 100, 1, _global.master_volume * 100.0)
 
 	var codes := Settings.binding_codes()
 	for action: String in Settings.DEFAULT_CONTROLS:
@@ -145,11 +154,11 @@ func _build_global_fields() -> void:
 		_select_option(picker, _global.controls[action])
 		_controls[action] = picker
 
-	_language = _picker(_input, "Language", &"LANGUAGE_LABEL")
+	_language = _picker(_locale, "Language", &"LANGUAGE_LABEL")
 	_add_option(_language, "SET_SYSTEM_LANGUAGE", "")
 	for code: String in LANGUAGES:
 		_add_option(_language, LANGUAGES[code], code)
-	_reduced_motion = _checkbox(_input, "ReducedMotion", &"SET_REDUCED_MOTION", _global.reduced_motion)
+	_reduced_motion = _checkbox(_accessibility, "ReducedMotion", &"SET_REDUCED_MOTION", _global.reduced_motion)
 	_add_action(self, "SaveSettings", &"SET_APPLY", _save_global)
 	move_child(_status, $SaveSettings.get_index())
 
