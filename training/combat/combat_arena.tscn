@@ -9,3 +9,8 @@ script = ExtResource("2")
 visible = false
 layout_mode = 2
 autowrap_mode = 3
+
+[node name="ReferenceError" type="Label" parent="Controls/SessionPanel/SessionLayout"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3

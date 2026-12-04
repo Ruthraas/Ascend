@@ -842,3 +842,21 @@ msgstr "Imortal"
 
 msgid "UI_RANK_RADIANT"
 msgstr "Radiante"
+
+msgid "COMBAT_PLACEMENT"
+msgstr "Crosshair Placement"
+
+msgid "COMBAT_HEAD_TRACKING"
+msgstr "Head Tracking"
+
+msgid "COMBAT_PLACEMENT_HELP"
+msgstr "Alterne entre os pontos de referência com a mira na altura da cabeça."
+
+msgid "COMBAT_HEAD_TRACKING_HELP"
+msgstr "Acompanhe com a mira a referência móvel na altura da cabeça."
+
+msgid "COMBAT_REFERENCE_ERROR"
+msgstr "Erro médio em relação à referência: %.2f°"
+
+msgid "COMBAT_REFERENCE_EMPTY"
+msgstr "Sem amostras da referência"

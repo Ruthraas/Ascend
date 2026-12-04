@@ -2,8 +2,14 @@ extends "res://training/aim/arena/arena_preview.gd"
 
 const MovementRule = preload("res://training/combat/movement_window.gd")
 const Exposure = preload("res://training/combat/peek_exposure.gd")
-const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP"]
+const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP", "COMBAT_PLACEMENT_HELP", "COMBAT_HEAD_TRACKING_HELP"]
 
+const PLACEMENT: int = 6
+const HEAD_TRACKING: int = 7
+const HEAD_HEIGHT: float = 1.65
+
+var _reference_error := 0.0
+var _reference_samples := 0
 var combat_mode: int
 var _exposure := Exposure.new()
 var _cover_ray := PhysicsRayQueryParameters3D.new()
@@ -13,10 +19,20 @@ var _movement := MovementRule.new()
 var _qualified: Dictionary[int, bool] = {}
 
 
+@onready var reference_label: Label = $Controls/SessionPanel/SessionLayout/ReferenceError
+
+
 func _ready() -> void:
 	super._ready()
 	player.horizontal_acceleration = 35.0
 	mouse_help.text = MODE_HELP[combat_mode]
+	if combat_mode == PLACEMENT:
+		for marker: Marker3D in target_positions.get_children():
+			marker.position.y = HEAD_HEIGHT
+	elif combat_mode == HEAD_TRACKING:
+		_tracking.vertical_amplitude = 0.0
+	if _uses_reference():
+		reference_label.show()
 	if _uses_cover():
 		_cover_ray.collision_mask = ShotEmitter.ARENA_LAYER
 		_create_cover()
@@ -25,6 +41,9 @@ func _ready() -> void:
 
 
 func _reset_run() -> void:
+	_reference_error = 0.0
+	_reference_samples = 0
+	_refresh_reference_label()
 	_movement = MovementRule.new()
 	_exposure = Exposure.new()
 	_update_exposure_label()
@@ -50,6 +69,23 @@ func _physics_process(delta: float) -> void:
 	if _uses_cover() and session.state == SessionClock.State.RUNNING:
 		_exposure.observe(session.elapsed_usec(), _has_line_of_sight())
 		_update_exposure_label()
+	if _uses_reference() and session.state == SessionClock.State.RUNNING and camera.is_mouse_captured() and _active_target != null:
+		_reference_error += reference_angle(shooter.lens.global_transform, _active_target.global_position)
+		_reference_samples += 1
+		_refresh_reference_label()
+
+
+func _uses_reference() -> bool:
+	return combat_mode in [PLACEMENT, HEAD_TRACKING]
+
+
+static func reference_angle(pose: Transform3D, position: Vector3) -> float:
+	return rad_to_deg((-pose.basis.z).angle_to(position - pose.origin))
+
+
+func _refresh_reference_label() -> void:
+	if _uses_reference():
+		reference_label.text = tr(&"COMBAT_REFERENCE_ERROR") % (_reference_error / _reference_samples) if _reference_samples > 0 else tr(&"COMBAT_REFERENCE_EMPTY")
 
 
 func _uses_cover() -> bool:
@@ -98,6 +134,8 @@ func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 	var now := session.elapsed_usec()
 	if _uses_cover():
 		_qualified[request.get_instance_id()] = _exposure.accepts(combat_mode, now, absf(player.position.x), absf(_lateral()))
+	elif _uses_reference():
+		_qualified[request.get_instance_id()] = true
 	else:
 		_qualified[request.get_instance_id()] = _movement.accepts(combat_mode as MovementRule.Mode, now, _lateral(), speed, player.is_on_floor())
 
