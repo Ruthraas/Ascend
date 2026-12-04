@@ -27,3 +27,9 @@ Use o binário de console do Godot e os templates de exportação da mesma vers�
 ```
 
 A arena percorre strafes a 60 passos de física por segundo e solicita um disparo a cada 200 ms. O cenário de reinício faz 30 reinícios e compara amostras do working set antes e depois. A suíte headless verifica a invariância da sensibilidade com o mesmo replay a 30, 60 e 144 FPS.
+
+## Histórico local
+
+Classic Aim grava um arquivo JSON versionado por sessão finalizada em `user://session_history/`. A gravação usa um temporário no mesmo diretório, flush e renomeação. Uma gravação interrompida antes da renomeação deixa o temporário fora da leitura do histórico. Reenviar o mesmo registro com o mesmo ID não cria uma segunda sessão. A leitura adapta o formato plano v0 em memória e preserva o arquivo original. Versões desconhecidas ficam no disco para uma versão compatível do Ascend.
+
+SQLite foi avaliado para consultas e índices. Na etapa atual, cada sessão gera apenas um pequeno resumo, e arquivos independentes evitam regravar todo o histórico. A leitura percorre os arquivos quando solicitada. Reavalie SQLite quando o volume do histórico ou as consultas de evolução justificarem índices e a dependência nativa.

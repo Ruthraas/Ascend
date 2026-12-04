@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Config = preload("res://training/classic/classic_session_config.gd")
+const History = preload("res://storage/session_history.gd")
 const APP: PackedScene = preload("res://app/main.tscn")
 
 
@@ -70,7 +71,15 @@ static func verify_menu_session(tree: SceneTree, directory: String, mode: Config
 	var summary: Dictionary = arena.aim_metrics.summary()
 	passed = passed and summary.hits == 1 and summary.misses == 1
 	passed = passed and arena.score_label.is_visible_in_tree() and arena.score_label.text == arena.tr(&"CLASSIC_SCORE") % 75
+	var store := History.new(directory.path_join("session_history"))
+	var previous_count := store.load_sessions().size()
 	arena.finish_button.pressed.emit()
+	arena.session.finish()
+	var sessions := store.load_sessions()
+	var saved: Array[Dictionary] = sessions.filter(func(record: Dictionary) -> bool:
+		return record.id == arena._session_id)
+	passed = passed and sessions.size() == previous_count + 1 and saved.size() == 1
+	passed = passed and not saved.is_empty() and saved[0].metrics.score == 75 and saved[0].metrics.accuracy_percent == 50.0
 	passed = passed and arena.state_label.text == "CLASSIC_RESULTS"
 	passed = passed and arena.accuracy_readout.is_visible_in_tree()
 	passed = passed and arena.accuracy_readout.text == arena.tr(&"CLASSIC_ACCURACY") % 50.0

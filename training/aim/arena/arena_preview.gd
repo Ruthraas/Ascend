@@ -11,6 +11,7 @@ const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 const TargetPool = preload("res://training/aim/targets/target_pool.gd")
+const SessionHistory = preload("res://storage/session_history.gd")
 const SessionClock = preload("res://training/aim/session/session_clock.gd")
 const Settings = preload("res://storage/settings_store.gd")
 const SettingsRuntime = preload("res://app/settings_runtime.gd")
@@ -30,6 +31,7 @@ var _target_appeared_usec: int = -1
 var _active_target: Target
 var _next_position: int = 0
 var _respawn_delay: float = 0.0
+var _session_id: String
 var _shown_seconds: int = -1
 
 @onready var player: FPSPlayer = $SpawnPoints/Start/Player
@@ -148,6 +150,8 @@ func _toggle_pause() -> void:
 
 
 func _reset_run() -> void:
+	if classic_config != null:
+		_session_id = SessionHistory.new_id()
 	aim_metrics.reset()
 	if _tracking != null:
 		_tracking.reset()
@@ -181,6 +185,30 @@ func _on_session_finished() -> void:
 	_refresh_controls()
 	if classic_config != null:
 		restart_button.grab_focus()
+		_save_session_result()
+
+
+func _save_session_result() -> void:
+	var metrics: Dictionary
+	if _tracking != null:
+		metrics = {"on_target_usec": _tracking.on_target_usec}
+	else:
+		metrics = aim_metrics.summary()
+		metrics["score"] = ClassicConfig.score(metrics.hits, metrics.misses)
+	var record := {
+		"id": _session_id,
+		"game": Profile.DEFAULT_ID,
+		"exercise": ClassicConfig.Exercise.find_key(classic_config.exercise).to_lower(),
+		"difficulty": ClassicConfig.Difficulty.find_key(classic_config.difficulty).to_lower(),
+		"seed": classic_config.seed_value,
+		"duration_seconds": duration_seconds,
+		"elapsed_usec": session.elapsed_usec(),
+		"finished_at_unix": int(Time.get_unix_time_from_system()),
+		"metrics": metrics,
+	}
+	var error := SessionHistory.new(settings_directory.path_join("session_history")).save(record)
+	if error != OK:
+		push_warning("Unable to save Classic Aim session: %s" % error_string(error))
 
 
 func _clear_targets() -> void:

@@ -3,6 +3,7 @@ extends RefCounted
 const APP: PackedScene = preload("res://app/main.tscn")
 const Config = preload("res://training/classic/classic_session_config.gd")
 const Run = preload("res://training/classic/tracking_run.gd")
+const History = preload("res://storage/session_history.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 const TICKS: int = 60
 const END_USEC: int = 1_000_000
@@ -70,6 +71,11 @@ static func verify_menu(tree: SceneTree, directory: String) -> bool:
 	await tree.physics_frame
 	passed = passed and target.is_active()
 	arena.session.finish()
+	var history := History.new(directory.path_join("session_history"))
+	var sessions := history.load_sessions()
+	var saved: Array[Dictionary] = sessions.filter(func(record: Dictionary) -> bool:
+		return record.id == arena._session_id)
+	passed = passed and saved.size() == 1 and saved[0].exercise == "tracking" and saved[0].metrics.on_target_usec == 0
 	passed = passed and not target.is_active() and arena.tracking_readout.is_visible_in_tree()
 	tree.unload_current_scene()
 	await tree.process_frame
