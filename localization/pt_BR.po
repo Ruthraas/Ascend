@@ -947,3 +947,48 @@ msgstr "Duelo perdido"
 
 msgid "COMBAT_DUEL_TIMEOUT"
 msgstr "Tempo esgotado"
+
+msgid "CUSTOM_COUNT"
+msgstr "Quantidade de alvos"
+
+msgid "CUSTOM_DISTANCE"
+msgstr "Distância frontal (m)"
+
+msgid "CUSTOM_RADIUS"
+msgstr "Raio do alvo (m)"
+
+msgid "CUSTOM_SPEED"
+msgstr "Velocidade de movimento (m/s)"
+
+msgid "CUSTOM_RESPAWN"
+msgstr "Intervalo de reposição (s)"
+
+msgid "CUSTOM_DURATION"
+msgstr "Duração da sessão (s)"
+
+msgid "CUSTOM_HIT_POINTS"
+msgstr "Pontos por acerto"
+
+msgid "CUSTOM_MISS_PENALTY"
+msgstr "Penalidade por erro"
+
+msgid "CUSTOM_MOVEMENT"
+msgstr "Movimento dos alvos"
+
+msgid "CUSTOM_STATIONARY"
+msgstr "Parado"
+
+msgid "CUSTOM_HORIZONTAL"
+msgstr "Lateral"
+
+msgid "CUSTOM_DIFFICULTY"
+msgstr "Dificuldade"
+
+msgid "CUSTOM_START"
+msgstr "Iniciar treino personalizado"
+
+msgid "CUSTOM_INVALID_FIELD"
+msgstr "Confira o campo %s."
+
+msgid "CUSTOM_FIELD_LIMITS"
+msgstr "Faixa permitida de %s a %s. Alvos móveis exigem velocidade positiva."

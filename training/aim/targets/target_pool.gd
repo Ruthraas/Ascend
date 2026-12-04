@@ -7,6 +7,8 @@ const SPAWN_MASK: int = (1 << 0) | (1 << 1) | Target.COLLISION_LAYER
 @export_range(1, 64, 1) var capacity: int = 4
 @export var spawn_bounds: AABB = AABB(Vector3(-10, 0, -14), Vector3(20, 4.5, 28))
 
+@export_range(0.12, 0.75, 0.01) var target_radius: float = 0.6
+
 var _targets: Array[Target] = []
 var _query := PhysicsShapeQueryParameters3D.new()
 
@@ -19,6 +21,7 @@ func _ready() -> void:
 		var target := TARGET_SCENE.instantiate() as Target
 		target.name = "TrainingTarget%d" % (index + 1)
 		add_child(target)
+		target.configure_radius(target_radius)
 		_targets.append(target)
 		target_ids.append(target.get_rid())
 	_query.exclude = target_ids

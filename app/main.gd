@@ -18,6 +18,9 @@ const MODULES: Dictionary[StringName, StringName] = {
 const CLASSIC: StringName = &"classic_aim"
 const COMBAT_ARENA: PackedScene = preload("res://training/combat/combat_arena.tscn")
 const RHYTHM_ARENA: PackedScene = preload("res://training/aim/arena/rhythm_arena.tscn")
+const CUSTOM_ARENA: PackedScene = preload("res://training/aim/arena/custom_arena.tscn")
+const CustomAimPanel = preload("res://app/custom_aim_panel.gd")
+const CustomExercise = preload("res://training/custom/custom_exercise.gd")
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const CrosshairPanel = preload("res://app/crosshair_panel.gd")
@@ -30,6 +33,7 @@ const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
 @onready var crosshair_panel: CrosshairPanel = %CrosshairPanel
+@onready var custom_aim_panel: CustomAimPanel = %CustomAimPanel
 @onready var map_panel = %MapPanel
 @onready var combat_panel = %CombatPanel
 @onready var sensitivity_panel: SensitivityPanel = %SensitivityPanel
@@ -44,6 +48,7 @@ const SettingsPanel = preload("res://app/settings_panel.gd")
 @onready var unavailable: Label = %Unavailable
 @onready var route_scroll: ScrollContainer = %RouteScroll
 
+var initial_custom_exercise: CustomExercise
 var initial_route: StringName = HOME
 var _buttons: Dictionary[StringName, Button] = {}
 var _active_route: StringName = HOME
@@ -95,6 +100,11 @@ func _ready() -> void:
 	rhythm_metronome.get_node("%LocalAudio").chart_requested.connect(_open_rhythm_chart)
 	combat_panel.drill_requested.connect(_open_combat_session)
 	_resize_shell()
+
+	custom_aim_panel.practice_requested.connect(_open_custom_session)
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: custom_aim_panel.refresh_language())
+	if initial_custom_exercise != null:
+		custom_aim_panel.edit(initial_custom_exercise)
 	_open_route(initial_route)
 
 
@@ -129,7 +139,8 @@ func _open_route(route: StringName) -> void:
 	crosshair_panel.visible = route == &"crosshair_lab"
 	if crosshair_panel.visible:
 		crosshair_panel.open(settings_panel.settings_directory)
-	unavailable.visible = route != HOME and not crosshair_panel.visible and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
+	custom_aim_panel.visible = route == &"custom_aim"
+	unavailable.visible = route != HOME and not crosshair_panel.visible and not custom_aim_panel.visible and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
 	for key: StringName in _buttons:
@@ -162,6 +173,15 @@ func _resize_shell() -> void:
 func _start_dashboard_training(exercise: String) -> void:
 	var mode: int = ClassicConfig.Exercise.get(exercise.to_upper(), ClassicConfig.Exercise.GRIDSHOT)
 	_open_classic_session(ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL, mode, randi()))
+
+
+func _open_custom_session(config: CustomExercise) -> void:
+	var arena := CUSTOM_ARENA.instantiate()
+	arena.custom_config = config
+	arena.settings_directory = settings_panel.settings_directory
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		custom_aim_panel.show_launch_error()
 
 
 func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:

@@ -8,6 +8,18 @@ var activation_id: int = 0
 var remaining_time: float = 0.0
 
 
+func configure_radius(radius: float) -> void:
+	if is_equal_approx(sphere.radius, radius):
+		return
+	sphere = sphere.duplicate() as SphereShape3D
+	sphere.radius = radius
+	$Shape.shape = sphere
+	var mesh := $Mesh.mesh.duplicate() as SphereMesh
+	mesh.height = radius * 2.0
+	mesh.radius = radius
+	$Mesh.mesh = mesh
+
+
 func is_active() -> bool:
 	return collision_layer == COLLISION_LAYER
 

@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://app/custom_aim_panel.gd" id="1"]
+
+[node name="CustomAimPanel" type="VBoxContainer"]
+visible = false
+layout_mode = 2
+script = ExtResource("1")
+
+[node name="MovementLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CUSTOM_MOVEMENT"
+
+[node name="Movement" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CUSTOM_MOVEMENT"
+
+[node name="DifficultyLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CUSTOM_DIFFICULTY"
+
+[node name="Difficulty" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CUSTOM_DIFFICULTY"
+
+[node name="Fields" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Start" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "CUSTOM_START"

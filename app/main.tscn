@@ -21,6 +21,7 @@
 [ext_resource type="FontVariation" path="res://ui/ascend_semibold.tres" id="semibold"]
 
 [ext_resource type="PackedScene" path="res://app/crosshair_panel.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://app/custom_aim_panel.tscn" id="47_custom"]
 
 [node name="Ascend" type="PanelContainer"]
 anchors_preset = 15
@@ -224,5 +225,9 @@ layout_mode = 2
 script = ExtResource("combat")
 
 [node name="CrosshairPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("10")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CustomAimPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("47_custom")]
 unique_name_in_owner = true
 layout_mode = 2
