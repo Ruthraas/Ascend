@@ -446,3 +446,18 @@ msgstr "Baixa confiança: os pares de testes divergiram (menor %d, maior %d). Re
 
 msgid "TRIAL_ANALYSIS_INSUFFICIENT"
 msgstr "Amostras válidas insuficientes. Complete as duas repetições de cada tarefa com pelo menos três medições por amostra."
+
+msgid "RHYTHM_METRONOME_BPM"
+msgstr "Andamento (BPM)"
+
+msgid "RHYTHM_METRONOME_START"
+msgstr "Iniciar metrônomo"
+
+msgid "RHYTHM_METRONOME_STOP"
+msgstr "Parar metrônomo"
+
+msgid "RHYTHM_METRONOME_IDLE"
+msgstr "Metrônomo parado"
+
+msgid "RHYTHM_METRONOME_BEAT"
+msgstr "Batida %d"

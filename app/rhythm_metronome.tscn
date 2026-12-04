@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://app/rhythm_metronome.gd" id="1"]
+
+[node name="RhythmMetronome" type="VBoxContainer"]
+visible = false
+script = ExtResource("1")
+
+[node name="BPMLabel" type="Label" parent="."]
+layout_mode = 2
+text = "RHYTHM_METRONOME_BPM"
+
+[node name="BPM" type="SpinBox" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+step = 1.0
+accessibility_name = "RHYTHM_METRONOME_BPM"
+
+[node name="Toggle" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text = "RHYTHM_METRONOME_START"
+
+[node name="Position" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+text = "RHYTHM_METRONOME_IDLE"
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
