@@ -5,3 +5,7 @@
 
 [node name="CombatArena" instance=ExtResource("1")]
 script = ExtResource("2")
+[node name="Exposure" type="Label" parent="Controls/SessionPanel/SessionLayout"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
