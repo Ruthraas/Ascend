@@ -33,10 +33,12 @@ text = "RHYTHM_METRONOME_IDLE"
 [node name="Player" type="AudioStreamPlayer" parent="."]
 
 [node name="Practice" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 autowrap_mode = 3
 text = "RHYTHM_PRACTICE_START"
 
 [node name="LocalAudio" parent="." instance=ExtResource("local_audio")]
+unique_name_in_owner = true
 layout_mode = 2

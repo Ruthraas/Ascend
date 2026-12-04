@@ -16,6 +16,10 @@
 
 [ext_resource type="Script" path="res://app/combat_panel.gd" id="combat"]
 
+[ext_resource type="Texture2D" path="res://assets/ascend/mark.svg" id="mark"]
+
+[ext_resource type="FontVariation" path="res://ui/ascend_semibold.tres" id="semibold"]
+
 [node name="Ascend" type="PanelContainer"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,108 +29,161 @@ grow_vertical = 2
 theme = ExtResource("1")
 script = ExtResource("2")
 
-[node name="Shell" type="VBoxContainer" parent="."]
-layout_mode = 2
+theme_type_variation = &"ShellRoot"
 
-[node name="Header" type="HBoxContainer" parent="Shell"]
+[node name="Shell" type="HBoxContainer" parent="."]
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="Brand" type="Label" parent="Shell/Header"]
-layout_mode = 2
-theme_type_variation = &"TitleLabel"
-text = "Ascend"
-size_flags_horizontal = 3
-
-[node name="LanguagePicker" type="OptionButton" parent="Shell/Header"]
+[node name="Sidebar" type="PanelContainer" parent="Shell"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(240, 0)
+theme_type_variation = &"SidebarPanel"
 
-[node name="Workspace" type="HBoxContainer" parent="Shell"]
+[node name="SidebarLayout" type="VBoxContainer" parent="Shell/Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Brand" type="HBoxContainer" parent="Shell/Sidebar/SidebarLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+theme_override_constants/separation = 11
+
+[node name="Mark" type="TextureRect" parent="Shell/Sidebar/SidebarLayout/Brand"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 36)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("mark")
+
+[node name="Wordmark" type="Label" parent="Shell/Sidebar/SidebarLayout/Brand"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("semibold")
+theme_override_font_sizes/font_size = 23
+text = "ASCEND"
+
+[node name="NavigationScroll" type="ScrollContainer" parent="Shell/Sidebar/SidebarLayout"]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="NavigationScroll" type="ScrollContainer" parent="Shell/Workspace"]
-custom_minimum_size = Vector2(152, 0)
-layout_mode = 2
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Navigation" type="VBoxContainer" parent="Shell/Workspace/NavigationScroll"]
+[node name="Navigation" type="VBoxContainer" parent="Shell/Sidebar/SidebarLayout/NavigationScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="FooterLine" type="HSeparator" parent="Shell/Sidebar/SidebarLayout"]
+layout_mode = 2
+
+[node name="Version" type="Label" parent="Shell/Sidebar/SidebarLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 12
+text = "Alpha"
+
+[node name="Workspace" type="VBoxContainer" parent="Shell"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="Shell/Workspace"]
+layout_mode = 2
+theme_type_variation = &"TopPanel"
+
+[node name="TopRow" type="HBoxContainer" parent="Shell/Workspace/TopBar"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Shell/Workspace/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="LanguagePicker" type="OptionButton" parent="Shell/Workspace/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
 
 [node name="RouteScroll" type="ScrollContainer" parent="Shell/Workspace"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Page" type="VBoxContainer" parent="Shell/Workspace/RouteScroll"]
+[node name="PageMargin" type="MarginContainer" parent="Shell/Workspace/RouteScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Page" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/PageMargin"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Heading" type="Label" parent="Shell/Workspace/RouteScroll/Page"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"TitleLabel"
-autowrap_mode = 3
 
-[node name="Dashboard" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page"]
+[node name="Dashboard" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/PageMargin/Page"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("6")
 
-[node name="Daily" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Daily" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Routine" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Routine" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 
-[node name="Lifetime" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Lifetime" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 
-[node name="Rationale" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Rationale" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Recommendation" type="Button" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Recommendation" type="Button" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 autowrap_mode = 3
 
-[node name="RecentTitle" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="RecentTitle" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 text = "HOME_RECENT"
 
-[node name="Empty" type="Label" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Empty" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "HOME_EMPTY"
 autowrap_mode = 3
 
-[node name="Recent" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="Recent" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 
-[node name="History" type="Button" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="History" type="Button" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 text = "NAV_PERFORMANCE"
 
 
-[node name="ClassicShortcut" type="Button" parent="Shell/Workspace/RouteScroll/Page/Dashboard"]
+[node name="ClassicShortcut" type="Button" parent="Shell/Workspace/RouteScroll/PageMargin/Page/Dashboard"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 autowrap_mode = 3
 text = "HOME_CLASSIC_SHORTCUT"
 
-[node name="Unavailable" type="Label" parent="Shell/Workspace/RouteScroll/Page"]
+[node name="Unavailable" type="Label" parent="Shell/Workspace/RouteScroll/PageMargin/Page"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -134,31 +191,31 @@ theme_type_variation = &"MutedLabel"
 text = "MODULE_UNAVAILABLE"
 autowrap_mode = 3
 
-[node name="SettingsPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("3")]
+[node name="SettingsPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ClassicSetup" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("4")]
+[node name="ClassicSetup" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("4")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HistoryPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("5")]
+[node name="HistoryPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("5")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SensitivityPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("7")]
+[node name="SensitivityPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("7")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="RhythmMetronome" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("8")]
+[node name="RhythmMetronome" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MapPanel" parent="Shell/Workspace/RouteScroll/Page" instance=ExtResource("9")]
+[node name="MapPanel" parent="Shell/Workspace/RouteScroll/PageMargin/Page" instance=ExtResource("9")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="CombatPanel" type="VBoxContainer" parent="Shell/Workspace/RouteScroll/Page"]
+[node name="CombatPanel" type="GridContainer" parent="Shell/Workspace/RouteScroll/PageMargin/Page"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

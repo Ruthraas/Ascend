@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 signal preview_started
 signal chart_requested(stream: AudioStream, beatmap: Beatmap, track_id: String)
 
@@ -35,10 +37,21 @@ func _ready() -> void:
 		_canceled = true
 		cancel.hide())
 	analyze_button.pressed.connect(_analyze_track)
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 8)
+	add_child(actions)
+	move_child(actions, pick.get_index())
+	Form.move(self, actions, ["Pick", "Preview", "Analyze"])
+	Form.action(pick, true, 168.0)
+	Form.action(toggle, false, 168.0)
+	Form.action(analyze_button, false, 168.0)
 	$BeatmapEditor/Train.pressed.connect(_launch_chart)
 	for level: String in Beatmap.DIFFICULTIES:
 		$BeatmapEditor/Difficulty.add_item("CLASSIC_" + level.to_upper())
 	$BeatmapEditor/Difficulty.select(1)
+	var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	if not downloads.is_empty() and DirAccess.dir_exists_absolute(downloads):
+		chooser.current_dir = downloads
 	pick.pressed.connect(func() -> void: chooser.popup_centered_ratio(0.75))
 	chooser.file_selected.connect(open_track)
 	toggle.pressed.connect(_toggle)

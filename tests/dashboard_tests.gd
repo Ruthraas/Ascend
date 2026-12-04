@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Summary = preload("res://analytics/dashboard_summary.gd")
 const Progress = preload("res://analytics/dashboard_progress.gd")
 const History = preload("res://storage/session_history.gd")
 const Config = preload("res://training/classic/classic_session_config.gd")
@@ -15,6 +16,11 @@ static func verify_dashboard(tree: SceneTree, root: String) -> bool:
 	]
 	var partial := Progress.summarize(fixtures, today, 0)
 	var passed: bool = partial.today.size() == 2 and partial.completed == 2
+	var timestamp := int(Time.get_unix_time_from_system()) + int(Time.get_time_zone_from_system().bias) * 60
+	var empty_period := Summary.summarize([], timestamp, 0)
+	var measured_period := Summary.summarize(fixtures, timestamp, 0)
+	passed = passed and empty_period.current == [null, null, null]
+	passed = passed and measured_period.current[0] == 50.0 and measured_period.current[1] == null
 	passed = passed and partial.recommendation.reason == "insufficient" and partial.recommendation.exercise == "tracking"
 	fixtures.append(_record(4, "gridshot", 30, "2020-01-01"))
 	var measured := Progress.summarize(fixtures, today, 0)

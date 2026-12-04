@@ -59,9 +59,18 @@ func _ready() -> void:
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
 	_update_language_picker(TranslationServer.get_locale())
 
+	resized.connect(_resize_shell)
+	var version: String = ProjectSettings.get_setting("application/config/version", "")
+	%Version.text = "Alpha" if version.is_empty() else version + "  ·  Alpha"
 	var route_group := ButtonGroup.new()
 	for route: StringName in MODULES:
+		if route in [&"classic_aim", &"sensitivity_lab", &"map_academy", &"performance"]:
+			navigation.add_child(HSeparator.new())
 		var button := Button.new()
+		button.theme_type_variation = &"NavigationButton"
+		button.icon = load("res://assets/ascend/%s.svg" % route)
+		button.accessibility_name = MODULES[route]
+		button.tooltip_text = MODULES[route]
 		button.text = MODULES[route]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -72,14 +81,16 @@ func _ready() -> void:
 		navigation.add_child(button)
 		_buttons[route] = button
 	dashboard.exercise_requested.connect(_open_exercise_setup)
+	dashboard.quick_requested.connect(_start_dashboard_training)
 	dashboard.history_requested.connect(_open_route.bind(&"performance"))
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: dashboard.refresh_language())
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
 	classic_setup.session_requested.connect(_open_classic_session)
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
 	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
-	rhythm_metronome.get_node("LocalAudio").chart_requested.connect(_open_rhythm_chart)
+	rhythm_metronome.get_node("%LocalAudio").chart_requested.connect(_open_rhythm_chart)
 	combat_panel.drill_requested.connect(_open_combat_session)
+	_resize_shell()
 	_open_route(initial_route)
 
 
@@ -105,7 +116,7 @@ func _open_route(route: StringName) -> void:
 		sensitivity_panel.open(settings_panel.settings_directory)
 	rhythm_metronome.visible = route == &"rhythm_aim"
 	if rhythm_metronome.visible:
-		rhythm_metronome.get_node("LocalAudio").open_library(settings_panel.settings_directory)
+		rhythm_metronome.get_node("%LocalAudio").open_library(settings_panel.settings_directory)
 	map_panel.visible = route == &"map_academy"
 	if map_panel.visible:
 		map_panel.open()
@@ -113,9 +124,36 @@ func _open_route(route: StringName) -> void:
 	unavailable.visible = route != HOME and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
+	for key: StringName in _buttons:
+		_buttons[key].set_pressed_no_signal(key == route)
 	var button: Button = _buttons[route]
-	button.set_pressed_no_signal(true)
 	button.grab_focus()
+
+
+func _resize_shell() -> void:
+	var rail := size.x < 850
+	var compact := size.y < 720
+	var sidebar_width := 76 if rail else (244 if size.x >= 1280 else 212)
+	%Sidebar.custom_minimum_size.x = sidebar_width
+	%Wordmark.visible = not rail
+	%Brand.custom_minimum_size.y = 44 if compact else 60
+	navigation.add_theme_constant_override("separation", 2 if compact else 4)
+	for route: StringName in _buttons:
+		var button := _buttons[route]
+		button.text = "" if rail else MODULES[route]
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if rail else HORIZONTAL_ALIGNMENT_LEFT
+		button.custom_minimum_size.y = 38 if compact else 44
+	var page_margin := 12 if size.x < 1100 else 24
+	%PageMargin.add_theme_constant_override("margin_left", page_margin)
+	%PageMargin.add_theme_constant_override("margin_right", page_margin)
+	%PageMargin.add_theme_constant_override("margin_top", 12 if compact else 16)
+	dashboard.reflow(size.x - sidebar_width - 2 * page_margin - 12)
+
+
+
+func _start_dashboard_training(exercise: String) -> void:
+	var mode: int = ClassicConfig.Exercise.get(exercise.to_upper(), ClassicConfig.Exercise.GRIDSHOT)
+	_open_classic_session(ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL, mode, randi()))
 
 
 func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:

@@ -34,6 +34,14 @@ var _shown: int = 0
 
 
 func _ready() -> void:
+	var filters := HFlowContainer.new()
+	filters.add_theme_constant_override("h_separation", 8)
+	filters.add_theme_constant_override("v_separation", 8)
+	add_child(filters)
+	move_child(filters, 0)
+	for field: Control in [exercise, difficulty, bests_only, metric_picker]:
+		field.custom_minimum_size.x = 172 if field != bests_only else 210
+		field.reparent(filters)
 	_setup_filter(exercise, "HISTORY_ALL_EXERCISES", EXERCISES)
 	_setup_filter(difficulty, "HISTORY_ALL_DIFFICULTIES", DIFFICULTIES)
 	exercise.item_selected.connect(func(_index: int) -> void: _render())
