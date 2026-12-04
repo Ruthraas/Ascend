@@ -1,0 +1,101 @@
+extends Control
+
+const Layout = preload("res://maps/map_layout.gd")
+const View = preload("res://maps/map_view_transform.gd")
+const BACKGROUND := Color("#101921")
+const ROOM := Color("#334e60")
+const ROOM_EDGE := Color("#7299aa")
+const MARKER := Color("#f2ca79")
+const ZOOM_STEP: float = 1.25
+
+var layout_data: Layout
+var view := View.new()
+var _dragging := false
+
+
+func _ready() -> void:
+	focus_entered.connect(queue_redraw)
+	focus_exited.connect(queue_redraw)
+	resized.connect(func() -> void:
+		view.resize(size)
+		queue_redraw())
+
+
+func load_map(map: Layout) -> void:
+	layout_data = map
+	reset_view()
+
+
+func reset_view() -> void:
+	if layout_data != null:
+		view.reset(layout_data.extent)
+		view.resize(size)
+		queue_redraw()
+
+
+func zoom_in() -> void:
+	_zoom(ZOOM_STEP, size * 0.5)
+
+
+func zoom_out() -> void:
+	_zoom(1.0 / ZOOM_STEP, size * 0.5)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if layout_data == null:
+		return
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_dragging = event.pressed
+			if _dragging:
+				grab_focus()
+			accept_event()
+		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and event.ctrl_pressed:
+			_zoom(ZOOM_STEP if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / ZOOM_STEP, event.position)
+			accept_event()
+	elif event is InputEventMouseMotion and _dragging:
+		_pan(event.relative)
+		accept_event()
+	elif event is InputEventScreenDrag:
+		_pan(event.relative)
+		accept_event()
+	elif event is InputEventMagnifyGesture:
+		_zoom(event.factor, event.position)
+		accept_event()
+	elif event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_LEFT:
+				_pan(Vector2(40, 0))
+			KEY_RIGHT:
+				_pan(Vector2(-40, 0))
+			KEY_UP:
+				_pan(Vector2(0, 40))
+			KEY_DOWN:
+				_pan(Vector2(0, -40))
+			_:
+				return
+		accept_event()
+
+
+func _zoom(multiplier: float, anchor: Vector2) -> void:
+	view.zoom_at(multiplier, anchor)
+	queue_redraw()
+
+
+func _pan(delta: Vector2) -> void:
+	view.pan(delta)
+	queue_redraw()
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), BACKGROUND)
+	if layout_data == null:
+		return
+	for room: Rect2 in layout_data.rooms:
+		var projected := Rect2(view.screen_at(room.position), room.size * view.scale())
+		draw_rect(projected, ROOM)
+		draw_rect(projected, ROOM_EDGE, false, 1.0)
+	for marker: Vector2 in layout_data.markers:
+		draw_circle(view.screen_at(marker), 4.0, MARKER, true, -1.0, true)
+	if has_focus():
+		draw_rect(Rect2(Vector2.ONE, size - Vector2.ONE * 2.0), MARKER, false, 2.0)

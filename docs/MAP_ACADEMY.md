@@ -17,3 +17,7 @@ A Riot restringe o uso da sua propriedade intelectual em aplicativos, incluindo 
 | Recursos e guias de terceiros, mesmo gratuitos | Fonte e titular ainda não apresentados. | Fora do pacote inicial. |
 
 Ao editar o inventário, registre o caminho do recurso, sua autoria ou titular, a fonte, a licença ou referência verificável de autorização quando aplicável, e a decisão de uso. Confira se a autorização cobre cópia, adaptação quando necessária e redistribuição no executável. Antes de empacotar, revise os arquivos, textos e imagens incluídos com o inventário. Material sem procedência verificável fica de fora.
+
+## Cenários disponíveis
+
+Átrio e Travessia são plantas originais criadas para o Ascend na #48. Os arquivos-fonte são `maps/content/atrium.json` e `maps/content/crossing.json`. Ambos usam retângulos, pontos e nomes próprios. A renderização usa primitivas do Godot e não inclui imagens de terceiros.
