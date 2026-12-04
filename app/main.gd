@@ -20,12 +20,14 @@ const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn"
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const ClassicSetup = preload("res://app/classic_setup.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
+const RhythmMetronome = preload("res://app/rhythm_metronome.gd")
 const Dashboard = preload("res://app/dashboard.gd")
 const SensitivityPanel = preload("res://app/sensitivity_panel.gd")
 const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
 @onready var sensitivity_panel: SensitivityPanel = %SensitivityPanel
+@onready var rhythm_metronome: RhythmMetronome = %RhythmMetronome
 @onready var history_panel: HistoryPanel = %HistoryPanel
 @onready var classic_setup: ClassicSetup = %ClassicSetup
 @onready var settings_panel: SettingsPanel = %SettingsPanel
@@ -48,6 +50,7 @@ func _ready() -> void:
 	language_picker.item_selected.connect(_select_language)
 	settings_panel.locale_changed.connect(_update_language_picker)
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: sensitivity_panel.refresh_language())
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: rhythm_metronome.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
 	_update_language_picker(TranslationServer.get_locale())
 
@@ -92,7 +95,8 @@ func _open_route(route: StringName) -> void:
 	sensitivity_panel.visible = route == &"sensitivity_lab"
 	if sensitivity_panel.visible:
 		sensitivity_panel.open(settings_panel.settings_directory)
-	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible
+	rhythm_metronome.visible = route == &"rhythm_aim"
+	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]
