@@ -386,3 +386,45 @@ msgstr "Enter a positive sensitivity and a whole DPI within the supported range.
 
 msgid "SENS_LAB_INVALID_TARGET"
 msgstr "Check the source values and enter a valid whole target DPI."
+
+msgid "TRIAL_SHORT"
+msgstr "Short flicks"
+
+msgid "TRIAL_LONG"
+msgstr "Long flicks"
+
+msgid "TRIAL_MICRO"
+msgstr "Micro-adjustments"
+
+msgid "TRIAL_SAMPLE"
+msgstr "Sample %d/%d · %s · repeat %d · sensitivity %s"
+
+msgid "TRIAL_AIM_HELP"
+msgstr "Click to capture the mouse and hit the targets from the starting position."
+
+msgid "TRIAL_EXIT"
+msgstr "End comparison"
+
+msgid "TRIAL_RETRY"
+msgstr "Retry saving"
+
+msgid "TRIAL_NEXT"
+msgstr "Next sample"
+
+msgid "TRIAL_DONE"
+msgstr "Back to Sensitivity Lab"
+
+msgid "TRIAL_START"
+msgstr "Start sensitivity comparison"
+
+msgid "TRIAL_PLAN"
+msgstr "Tests 90% and 110% of the source sensitivity. Each setting repeats short flicks, long flicks and micro-adjustments twice, for 10 seconds each."
+
+msgid "TRIAL_HISTORY"
+msgstr "Recent comparison samples"
+
+msgid "TRIAL_EMPTY"
+msgstr "No saved comparison samples."
+
+msgid "TRIAL_INVALID"
+msgstr "Enter a valid VALORANT sensitivity and DPI to start."

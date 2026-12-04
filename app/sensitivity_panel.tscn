@@ -71,3 +71,36 @@ max_length = 32
 [node name="Converted" type="Label" parent="."]
 layout_mode = 2
 autowrap_mode = 3
+
+[node name="TrialDivider" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="TrialPlan" type="Label" parent="."]
+layout_mode = 2
+text = "TRIAL_PLAN"
+autowrap_mode = 3
+
+[node name="StartComparison" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "TRIAL_START"
+autowrap_mode = 3
+
+[node name="TrialStatus" type="Label" parent="."]
+visible = false
+layout_mode = 2
+text = "TRIAL_INVALID"
+autowrap_mode = 3
+
+[node name="TrialTitle" type="Label" parent="."]
+layout_mode = 2
+text = "TRIAL_HISTORY"
+autowrap_mode = 3
+
+[node name="TrialEmpty" type="Label" parent="."]
+layout_mode = 2
+text = "TRIAL_EMPTY"
+autowrap_mode = 3
+
+[node name="TrialHistory" type="VBoxContainer" parent="."]
+layout_mode = 2
