@@ -1,7 +1,7 @@
 extends VBoxContainer
 
 signal preview_started
-signal chart_requested(stream: AudioStream, beatmap: Beatmap)
+signal chart_requested(stream: AudioStream, beatmap: Beatmap, track_id: String)
 
 const Beatmap = preload("res://audio/rhythm_beatmap.gd")
 const BeatAnalysis = preload("res://audio/local_beat_analysis.gd")
@@ -11,6 +11,7 @@ var _worker: Thread
 var _analyzing := false
 var _analysis: Dictionary = {}
 var _pending_path: String
+var _track_id: String
 
 @onready var analyze_button: Button = $Analyze
 @onready var analysis_result: Label = $AnalysisResult
@@ -78,6 +79,7 @@ func _process(_delta: float) -> void:
 		_analysis.clear()
 		analysis_result.hide()
 		player.stream = result.stream
+		_track_id = result.track_id
 		status.text = _pending_path.get_file()
 	else:
 		status.text = result.status
@@ -124,7 +126,7 @@ func _launch_chart() -> void:
 		status.text = "RHYTHM_CHART_EMPTY"
 		return
 	stop_preview()
-	chart_requested.emit(player.stream, map)
+	chart_requested.emit(player.stream, map, _track_id)
 
 
 func refresh_analysis_language() -> void:

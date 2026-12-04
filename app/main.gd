@@ -116,15 +116,16 @@ func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -
 	classic_setup.select_preset(exercise, difficulty, duration)
 
 
-func _open_rhythm_chart(stream: AudioStream, chart: RefCounted) -> void:
-	_open_rhythm_session(120, stream, chart)
+func _open_rhythm_chart(stream: AudioStream, chart: RefCounted, track_id: String) -> void:
+	_open_rhythm_session(120, stream, chart, track_id)
 
 
-func _open_rhythm_session(bpm: int, stream: AudioStream = null, chart: RefCounted = null) -> void:
+func _open_rhythm_session(bpm: int, stream: AudioStream = null, chart: RefCounted = null, track_id: String = "") -> void:
 	var arena := RHYTHM_ARENA.instantiate()
 	arena.bpm = bpm
 	arena.imported_stream = stream
 	arena.beatmap = chart
+	arena.track_id = track_id
 	arena.settings_directory = settings_panel.settings_directory
 	if get_tree().change_scene_to_node(arena) != OK:
 		arena.free()

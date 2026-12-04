@@ -554,3 +554,6 @@ msgstr "Treinar com esta faixa"
 
 msgid "RHYTHM_CHART_EMPTY"
 msgstr "Nenhum alvo ficou disponível com esses ajustes."
+
+msgid "RHYTHM_SCORE"
+msgstr "Pontos %d · combo %d · melhor %d · precisão %.1f%%"
