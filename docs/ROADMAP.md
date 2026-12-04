@@ -15,3 +15,5 @@ As [Issues](https://github.com/Ruthraas/Ascend/issues) registram tarefas, depend
 | v0.0.9 | Map Academy 2D |
 | v0.1.0 | Primeira distribuição Windows |
 | Futuro | Expansão de modalidades, conteúdo e jogos |
+
+Os [planos das expansões](FUTURE_PLANS.md) detalham contratos e critérios dos protótipos posteriores à primeira release.
