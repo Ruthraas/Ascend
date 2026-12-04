@@ -92,6 +92,17 @@ layout_mode = 2
 text = "TRIAL_INVALID"
 autowrap_mode = 3
 
+[node name="AnalysisTitle" type="Label" parent="."]
+visible = false
+layout_mode = 2
+text = "TRIAL_ANALYSIS_TITLE"
+autowrap_mode = 3
+
+[node name="Analysis" type="Label" parent="."]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
 [node name="TrialTitle" type="Label" parent="."]
 layout_mode = 2
 text = "TRIAL_HISTORY"

@@ -1,5 +1,6 @@
 extends VBoxContainer
 
+const Analysis = preload("res://labs/sensitivity_analysis.gd")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const History = preload("res://storage/session_history.gd")
 
@@ -11,6 +12,7 @@ const PROFILE_DIRECTORY := "res://games/profiles"
 
 var _profiles: Array[Profile] = []
 var _initialized := false
+var _records: Array[Dictionary] = []
 
 @onready var source: OptionButton = $Source
 @onready var target: OptionButton = $Target
@@ -51,8 +53,13 @@ func open(directory: String) -> void:
 			sensitivity.text = str(preferences.sensitivity)
 			dpi.text = str(preferences.dpi)
 			target_dpi.text = dpi.text
+	_records = History.new(directory.path_join(Comparison.DIRECTORY)).load_sessions()
+	refresh_language()
+
+
+func refresh_language() -> void:
 	refresh_results()
-	_load_comparisons(directory)
+	_render_comparisons()
 
 
 func refresh_results() -> void:
@@ -85,13 +92,28 @@ func show_comparison_error() -> void:
 	$TrialStatus.show()
 
 
-func _load_comparisons(directory: String) -> void:
+func _render_comparisons() -> void:
 	for child: Node in $TrialHistory.get_children():
 		$TrialHistory.remove_child(child)
 		child.queue_free()
-	var records := History.new(directory.path_join(Comparison.DIRECTORY)).load_sessions()
-	$TrialEmpty.visible = records.is_empty()
-	for entry: Dictionary in records.slice(0, Comparison.TOTAL):
+	var report := Analysis.analyze(_records)
+	$AnalysisTitle.visible = not _records.is_empty()
+	$Analysis.visible = not _records.is_empty()
+	var lines := PackedStringArray()
+	for row: Dictionary in report.rows:
+		lines.append(tr(&"TRIAL_ANALYSIS_ROW") % [_format(row.sensitivity), row.accuracy, row.spread, row.overshoot, row.undershoot, row.endpoints])
+	match report.status:
+		"range":
+			lines.append(tr(&"TRIAL_ANALYSIS_RANGE") % [_format(report.min), _format(report.max), report.dpi, maxi(report.low_votes, report.high_votes), report.pairs])
+		"tie":
+			lines.append(tr(&"TRIAL_ANALYSIS_TIE"))
+		"inconclusive":
+			lines.append(tr(&"TRIAL_ANALYSIS_NOISY") % [report.low_votes, report.high_votes])
+		_:
+			lines.append(tr(&"TRIAL_ANALYSIS_INSUFFICIENT"))
+	$Analysis.text = "\n".join(lines)
+	$TrialEmpty.visible = _records.is_empty()
+	for entry: Dictionary in _records.slice(0, Comparison.TOTAL):
 		if not Comparison.TASK_LABELS.has(entry.get("task")) or not entry.has("order") or not entry.has("repetition") or not entry.has("sensitivity"):
 			continue
 		var item := Label.new()

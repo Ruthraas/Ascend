@@ -11,6 +11,7 @@ const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 const TargetPool = preload("res://training/aim/targets/target_pool.gd")
+const SensitivityAnalysis = preload("res://labs/sensitivity_analysis.gd")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const SessionHistory = preload("res://storage/session_history.gd")
 const SessionClock = preload("res://training/aim/session/session_clock.gd")
@@ -24,6 +25,7 @@ var comparison: Comparison
 var _trial_record: Dictionary = {}
 var _trial_saved := false
 var _trial_yaw: float
+var _trial_starting_aim := Vector3.ZERO
 var classic_config: ClassicConfig
 var settings_directory: String = "user://"
 var session_time_source: Callable
@@ -238,6 +240,7 @@ func _save_session_result() -> void:
 	if comparison != null:
 		if session.elapsed_usec() >= duration_seconds * USEC_PER_SECOND:
 			record.merge(comparison.current())
+			metrics["signed_endpoints"] = SensitivityAnalysis.endpoint_summary(aim_metrics.events())
 			record["comparison_id"] = comparison.id
 			record["dpi"] = comparison.dpi
 			record["exercise"] = "sensitivity_" + record.task
@@ -288,6 +291,7 @@ func _clear_targets() -> void:
 	else:
 		target_pool.clear()
 	_active_target = null
+	_trial_starting_aim = Vector3.ZERO
 
 
 func _set_gameplay(active: bool) -> void:
@@ -365,6 +369,8 @@ func _physics_process(delta: float) -> void:
 		_respawn_delay = 0.15
 	else:
 		_target_appeared_usec = session.elapsed_usec()
+		if comparison != null:
+			_trial_starting_aim = -shooter.lens.global_basis.z
 
 
 func _step_tracking() -> void:
@@ -389,7 +395,8 @@ func _finish_tracking_segment() -> void:
 func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 	var elapsed := session.elapsed_usec()
 	if _gridshot == null:
-		aim_metrics.capture(request, elapsed, _active_target, _target_appeared_usec)
+		aim_metrics.capture(request, elapsed, _active_target, _target_appeared_usec, _trial_starting_aim)
+		_trial_starting_aim = Vector3.ZERO
 		return
 	var cell := _gridshot.reference_for(request.pose)
 	if cell == null:

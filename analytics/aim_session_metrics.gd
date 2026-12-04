@@ -1,5 +1,6 @@
 extends RefCounted
 
+const SensitivityAnalysis = preload("res://labs/sensitivity_analysis.gd")
 const Emitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 
@@ -9,6 +10,7 @@ class Observation:
 	var activation_id: int = 0
 	var target_appeared_usec: int = -1
 	var angular_error_degrees: Variant = null
+	var signed_error_degrees: Variant = null
 
 var _pending: Dictionary[int, Observation] = {}
 var _events: Array[Dictionary] = []
@@ -25,7 +27,7 @@ var _previous_miss: Observation
 var _previous_direction: Vector3
 
 
-func capture(request: Emitter.ShotRequest, at_usec: int, target: Target, appeared_usec: int) -> void:
+func capture(request: Emitter.ShotRequest, at_usec: int, target: Target, appeared_usec: int, starting_aim: Vector3 = Vector3.ZERO) -> void:
 	var observation := Observation.new()
 	observation.timestamp_usec = at_usec
 	if is_instance_valid(target) and target.is_active():
@@ -36,6 +38,8 @@ func capture(request: Emitter.ShotRequest, at_usec: int, target: Target, appeare
 		var to_center := target.global_position - request.pose.origin
 		if not direction.is_zero_approx() and not to_center.is_zero_approx():
 			observation.angular_error_degrees = rad_to_deg(direction.angle_to(to_center))
+			if not starting_aim.is_zero_approx():
+				observation.signed_error_degrees = SensitivityAnalysis.signed_error(starting_aim, direction, to_center)
 	_pending[request.get_instance_id()] = observation
 
 
@@ -70,6 +74,7 @@ func record(result: Emitter.ShotResult) -> bool:
 		"outcome": result.outcome,
 		"reaction_usec": reaction_usec,
 		"angular_error_degrees": observation.angular_error_degrees,
+		"signed_error_degrees": observation.signed_error_degrees,
 	})
 	return true
 
