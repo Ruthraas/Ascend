@@ -20,6 +20,18 @@ New-Item -ItemType Directory -Force build | Out-Null
 godot --headless --path . --export-release "Windows Desktop" build/Ascend.exe
 ```
 
+## Instalador do Windows
+
+O executável portátil pode ser aberto diretamente. Para empacotar o mesmo executável, rode o workflow **Windows build** com a entrada `installer_version` no formato `0.1.0`, ou use o compilador do Inno Setup 6.7.4 após a exportação. [Inno Setup](https://jrsoftware.org/inno-setup/downloads)
+
+```powershell
+./packaging/windows/Build-Installer.ps1 -Iscc "C:/caminho/ISCC.exe" -Executable build/Ascend.exe -Version 0.1.0 -OutputDirectory build/installer
+```
+
+O instalador funciona offline e instala para o usuário atual em `%LOCALAPPDATA%/Programs/Ascend` por padrão. Atualizações usam a mesma identidade do instalador. As configurações e o histórico ficam no diretório de dados do usuário e são preservados na atualização e na desinstalação.
+
+O workflow testa instalação inicial, inicialização bloqueada para rede, atualização e desinstalação em um runner Windows separado do build do Godot. Para testar a troca entre dois executáveis diferentes em uma máquina de testes, use `packaging/windows/Test-Installer.ps1` com `-PreviousExecutable`, além de `-Executable` e `-Iscc`. O teste precisa de permissão para adicionar e remover uma regra temporária de firewall.
+
 ## Configurações
 
 Use o menu **Configurações** para ajustar a mira do perfil ativo, vídeo, áudio, controles, idioma e a preferência de movimento reduzido. Salve os ajustes de mira na seção do jogo e use **Aplicar configurações** para as demais preferências. Alterações de vídeo voltam ao estado anterior se forem canceladas ou se o tempo de confirmação acabar.
