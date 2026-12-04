@@ -269,3 +269,12 @@ msgstr "Click to capture the mouse. Keep your crosshair on the target."
 
 msgid "TRACKING_RESULT"
 msgstr "On target: %.2f s (%.1f%%)"
+
+msgid "CLASSIC_RESULTS"
+msgstr "Session results"
+
+msgid "CLASSIC_ACCURACY"
+msgstr "Accuracy: %.1f%%"
+
+msgid "CLASSIC_NO_SHOTS"
+msgstr "Accuracy unavailable (no shots)"

@@ -269,3 +269,12 @@ msgstr "Clique para capturar o mouse. Mantenha a mira no alvo."
 
 msgid "TRACKING_RESULT"
 msgstr "Tempo no alvo: %.2f s (%.1f%%)"
+
+msgid "CLASSIC_RESULTS"
+msgstr "Resultado da sessão"
+
+msgid "CLASSIC_ACCURACY"
+msgstr "Precisão: %.1f%%"
+
+msgid "CLASSIC_NO_SHOTS"
+msgstr "Precisão indisponível (sem disparos)"

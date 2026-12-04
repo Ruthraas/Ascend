@@ -69,3 +69,7 @@ Selecione Microshot no Classic Aim. O primeiro alvo aparece no centro, a 6 m do 
 ## Tracking
 
 Selecione Tracking no Classic Aim. Siga o alvo com a mira a partir da posição inicial. A dificuldade ajusta a velocidade da trajetória. O motor amostra a mira a cada passo de física e contabiliza o intervalo até a próxima amostra quando a mira estava no alvo. O resultado mostra o tempo acumulado e a porcentagem da sessão ativa. Pausar congela a trajetória e a contagem. Reiniciar volta ao início e zera o resultado.
+
+## Resultados do Classic Aim
+
+Ao encerrar ou atingir o limite da sessão, o painel mostra pontuação, acertos, erros e precisão dos exercícios de disparo. Uma sessão sem disparos tem pontuação zero e precisão indisponível. Tracking mostra o tempo e a porcentagem no alvo. Use Reiniciar para repetir a configuração ou Menu para voltar ao menu principal.
