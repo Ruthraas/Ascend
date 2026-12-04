@@ -37,6 +37,27 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 text = "MAP_RESET_VIEW"
 
+[node name="Filters" type="HFlowContainer" parent="."]
+layout_mode = 2
+
+[node name="Category" type="OptionButton" parent="Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+fit_to_longest_item = false
+accessibility_name = "MAP_ALL_CATEGORIES"
+
+[node name="Agent" type="OptionButton" parent="Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+fit_to_longest_item = false
+accessibility_name = "MAP_ALL_AGENTS"
+
+[node name="Situation" type="OptionButton" parent="Filters"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+fit_to_longest_item = false
+accessibility_name = "MAP_ALL_SITUATIONS"
+
 [node name="MapCanvas" type="Control" parent="."]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 250)
@@ -49,4 +70,7 @@ script = ExtResource("2")
 layout_mode = 2
 visible = false
 text = "MAP_UNAVAILABLE"
+autowrap_mode = 3
+[node name="MarkerList" type="Label" parent="."]
+layout_mode = 2
 autowrap_mode = 3

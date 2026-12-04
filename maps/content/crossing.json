@@ -5,5 +5,11 @@
   "width": 640,
   "height": 440,
   "rooms": [[45, 76, 184, 108], [229, 108, 126, 54], [301, 162, 54, 102], [355, 210, 120, 54], [475, 188, 116, 102], [105, 290, 108, 106], [155, 184, 45, 106], [213, 322, 230, 54], [443, 290, 38, 86], [331, 54, 180, 54]],
-  "markers": [[110, 126], [324, 228], [528, 238], [153, 346], [424, 80]]
+  "markers": [[110, 126], [324, 228], [528, 238], [153, 346], [424, 80]],
+  "annotations": [
+    {"id":"passage","category":"callout","label_key":"MAP_POINT_PASSAGE","point":[322,230]},
+    {"id":"site_s","category":"site","label_key":"MAP_POINT_OUTPOST","point":[152,344]},
+    {"id":"ramp","category":"spot","label_key":"MAP_POINT_RAMP","point":[514,256],"agent":"flint","situation":"attack"},
+    {"id":"choke","category":"smoke","label_key":"MAP_POINT_CROSSING","point":[410,231],"agent":"cobalt","situation":"attack"}
+  ]
 }

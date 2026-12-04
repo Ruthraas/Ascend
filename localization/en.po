@@ -51,6 +51,99 @@ msgstr "Drag or use arrow keys to pan. Hold Ctrl and scroll to zoom."
 msgid "MAP_UNAVAILABLE"
 msgstr "No training maps are available."
 
+msgid "MAP_ALL_CATEGORIES"
+msgstr "All marker types"
+
+msgid "MAP_ALL_AGENTS"
+msgstr "All training agents"
+
+msgid "MAP_ALL_SITUATIONS"
+msgstr "All situations"
+
+msgid "MAP_NO_MATCHES"
+msgstr "No markers match these filters."
+
+msgid "MAP_LAYER_CALLOUT"
+msgstr "Callout"
+
+msgid "MAP_LAYER_SITE"
+msgstr "Bombsite"
+
+msgid "MAP_LAYER_SPOT"
+msgstr "Position"
+
+msgid "MAP_LAYER_PIXEL"
+msgstr "Tight angle"
+
+msgid "MAP_LAYER_SMOKE"
+msgstr "Smoke"
+
+msgid "MAP_LAYER_ONE_WAY"
+msgstr "One-way"
+
+msgid "MAP_LAYER_LINEUP"
+msgstr "Lineup"
+
+msgid "MAP_LAYER_WALLBANG"
+msgstr "Wallbang"
+
+msgid "MAP_AGENT_CONTROLLER"
+msgstr "Cobalt · Controller"
+
+msgid "MAP_AGENT_DUELIST"
+msgstr "Flint · Duelist"
+
+msgid "MAP_AGENT_INITIATOR"
+msgstr "Radar · Initiator"
+
+msgid "MAP_AGENT_SENTINEL"
+msgstr "Bastion · Sentinel"
+
+msgid "MAP_SITUATION_ATTACK"
+msgstr "Attack"
+
+msgid "MAP_SITUATION_DEFENSE"
+msgstr "Defense"
+
+msgid "MAP_SITUATION_POST_PLANT"
+msgstr "Post-plant"
+
+msgid "MAP_POINT_GALLERY"
+msgstr "Upper gallery"
+
+msgid "MAP_POINT_ATRIUM_SITE"
+msgstr "East site"
+
+msgid "MAP_POINT_LEDGE"
+msgstr "Low ledge"
+
+msgid "MAP_POINT_NARROW"
+msgstr "Narrow opening"
+
+msgid "MAP_POINT_ENTRY"
+msgstr "Gallery entrance"
+
+msgid "MAP_POINT_ARCH"
+msgstr "High arch"
+
+msgid "MAP_POINT_COLUMN"
+msgstr "Back column"
+
+msgid "MAP_POINT_DIVIDER"
+msgstr "Thin partition"
+
+msgid "MAP_POINT_PASSAGE"
+msgstr "Central passage"
+
+msgid "MAP_POINT_OUTPOST"
+msgstr "Lower site"
+
+msgid "MAP_POINT_RAMP"
+msgstr "Ramp corner"
+
+msgid "MAP_POINT_CROSSING"
+msgstr "Crossing choke"
+
 msgid "NAV_COMPETITIVE_ACADEMY"
 msgstr "Competitive Academy"
 

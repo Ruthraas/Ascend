@@ -50,6 +50,7 @@ func _ready() -> void:
 		language_picker.set_item_metadata(language_picker.item_count - 1, code)
 	language_picker.item_selected.connect(_select_language)
 	settings_panel.locale_changed.connect(_update_language_picker)
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: map_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: sensitivity_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: rhythm_metronome.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
