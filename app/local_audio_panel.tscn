@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://app/local_audio_panel.gd" id="1"]
+
+[node name="LocalAudio" type="VBoxContainer"]
+script = ExtResource("1")
+
+[node name="Pick" type="Button" parent="."]
+layout_mode = 2
+text = "RHYTHM_AUDIO_PICK"
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+
+[node name="Preview" type="Button" parent="."]
+layout_mode = 2
+text = "RHYTHM_AUDIO_PREVIEW"
+disabled = true
+custom_minimum_size = Vector2(0, 44)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
+
+[node name="Chooser" type="FileDialog" parent="."]
+title = "RHYTHM_AUDIO_PICK"
+access = 2
+file_mode = 0
+filters = PackedStringArray("*.mp3 ; MP3", "*.wav ; WAV", "*.ogg ; OGG")

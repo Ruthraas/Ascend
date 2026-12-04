@@ -17,3 +17,7 @@ Selecione **Treinar com alvos** em Rhythm Aim. O treino começa em pausa e usa u
 A leitura compensa a latência estimada da saída de áudio. Em pausa, use **Atraso dos alvos** para calibrar de −250 a +250 ms. Um valor positivo atrasa os alvos. O valor da saída é a estimativa do driver. A calibração manual também pode levar em conta a diferença percebida entre áudio e imagem. [Relógio de áudio no Godot](https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html)
 
 Na execução local de referência, o WASAPI reportou 10,0 ms de latência de saída. Durante nove batidas a 120 BPM a 60 passos de física por segundo, a atualização do alvo chegou entre 0,45 e 20,04 ms depois da batida estimada. A comparação usou o relógio registrado pelo aplicativo. Atraso acústico e latência do monitor exigem medição externa.
+
+### Prévia de áudio local
+
+O seletor aceita MP3, WAV RIFF e OGG Vorbis com até 32 MiB. A leitura e a criação do stream são feitas sob demanda em uma thread de trabalho. A faixa fica no computador e não é copiada para a biblioteca. As três fixtures de teste são tons sintéticos originais de 440 Hz gerados com FFmpeg e não fazem parte do executável.

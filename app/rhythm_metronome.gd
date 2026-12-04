@@ -19,6 +19,7 @@ var _last_beat: int = -1
 
 
 func _ready() -> void:
+	$LocalAudio.preview_started.connect(stop)
 	bpm.min_value = Grid.MIN_BPM
 	bpm.max_value = Grid.MAX_BPM
 	bpm.value = 120
@@ -47,6 +48,7 @@ func stop() -> void:
 
 
 func _toggle() -> void:
+	$LocalAudio.stop_preview()
 	if is_processing():
 		stop()
 		return

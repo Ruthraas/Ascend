@@ -503,3 +503,27 @@ msgstr "Playback position"
 
 msgid "RHYTHM_SEEK_APPLY"
 msgstr "Apply position"
+
+msgid "RHYTHM_AUDIO_PICK"
+msgstr "Open local audio…"
+
+msgid "RHYTHM_AUDIO_PREVIEW"
+msgstr "Play preview"
+
+msgid "RHYTHM_AUDIO_STOP"
+msgstr "Stop preview"
+
+msgid "RHYTHM_AUDIO_LOADING"
+msgstr "Loading audio…"
+
+msgid "RHYTHM_AUDIO_FORMAT"
+msgstr "Select an MP3, WAV or OGG file."
+
+msgid "RHYTHM_AUDIO_UNREADABLE"
+msgstr "Could not read the file. Check where it is stored and try again."
+
+msgid "RHYTHM_AUDIO_SIZE"
+msgstr "Select a nonempty file up to 32 MiB."
+
+msgid "RHYTHM_AUDIO_INVALID"
+msgstr "This audio could not be decoded. Try a different file or export it again."
