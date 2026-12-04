@@ -428,3 +428,21 @@ msgstr "Nenhuma amostra de comparação salva."
 
 msgid "TRIAL_INVALID"
 msgstr "Informe sensibilidade e DPI válidos de VALORANT para iniciar."
+
+msgid "TRIAL_ANALYSIS_TITLE"
+msgstr "Última comparação"
+
+msgid "TRIAL_ANALYSIS_ROW"
+msgstr "%s · precisão %.1f%% · variação %.2f° · %d além do alvo, %d antes do alvo (%d amostras)"
+
+msgid "TRIAL_ANALYSIS_RANGE"
+msgstr "Faixa para retestar: %s–%s com %d DPI. A mesma configuração se destacou em %d de %d pares de testes, sem pares a favor da outra."
+
+msgid "TRIAL_ANALYSIS_TIE"
+msgstr "As configurações ficaram próximas dentro dos critérios da comparação. Considere as duas opções."
+
+msgid "TRIAL_ANALYSIS_NOISY"
+msgstr "Baixa confiança: os pares de testes divergiram (menor %d, maior %d). Repita a comparação."
+
+msgid "TRIAL_ANALYSIS_INSUFFICIENT"
+msgstr "Amostras válidas insuficientes. Complete as duas repetições de cada tarefa com pelo menos três medições por amostra."

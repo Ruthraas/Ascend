@@ -1,4 +1,4 @@
-﻿extends RefCounted
+extends RefCounted
 
 const APP: PackedScene = preload("res://app/main.tscn")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
@@ -56,6 +56,17 @@ static func verify_flow(tree: SceneTree, root: String) -> bool:
 	passed = passed and arena.session.elapsed_usec() == 0 and arena._session_id != id_before and store.load_sessions().is_empty()
 	for index: int in 4:
 		arena.resume_session()
+		if index == 0:
+			arena.camera.rotation_degrees.y = 10.0
+			await tree.physics_frame
+			await tree.physics_frame
+			arena.camera.rotation_degrees.y = 0.0
+			var fire := InputEventAction.new()
+			fire.action = &"fire"
+			fire.pressed = true
+			arena.shooter.process_trigger(fire)
+			await tree.physics_frame
+			await tree.physics_frame
 		manual.now += Comparison.SECONDS * 1_000_000
 		arena.session.update()
 		passed = passed and arena.session.state == Clock.State.FINISHED and arena.trial_next.visible
@@ -69,6 +80,7 @@ static func verify_flow(tree: SceneTree, root: String) -> bool:
 	passed = passed and by_order.has(4) and by_order[4].task == "short" and by_order[4].repetition == 1
 	passed = passed and is_equal_approx(by_order[4].sensitivity, 0.44) and by_order[4].dpi == 800
 	passed = passed and by_order[4].comparison_id == by_order[1].comparison_id
+	passed = passed and by_order[1].metrics.signed_endpoints.count == 1 and by_order[1].metrics.hits == 1
 	passed = passed and is_equal_approx(arena.camera.degrees_per_count, coefficient * 0.44)
 	arena.menu_button.pressed.emit()
 	await tree.scene_changed

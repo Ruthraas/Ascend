@@ -12,6 +12,7 @@ const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
 const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const MicroshotTests = preload("res://tests/microshot_tests.gd")
 const TrackingTests = preload("res://tests/tracking_tests.gd")
+const AnalysisTests = preload("res://tests/sensitivity_analysis_tests.gd")
 const ComparisonTests = preload("res://tests/sensitivity_comparison_tests.gd")
 const SensitivityTests = preload("res://tests/sensitivity_calculator_tests.gd")
 const DashboardTests = preload("res://tests/dashboard_tests.gd")
@@ -71,6 +72,7 @@ func _run() -> void:
 		"sensitivity/conversion-and-invalid-input": SensitivityTests.verify_math,
 		"sensitivity/menu-calculator": SensitivityTests.verify_panel.bind(self, directory),
 		"sensitivity/comparison-order": ComparisonTests.verify_order,
+		"sensitivity/signed-errors-and-range": AnalysisTests.verify_analysis,
 		"sensitivity/comparison-restart-and-cancel": ComparisonTests.verify_flow.bind(self, directory),
 	}
 	var failures := 0

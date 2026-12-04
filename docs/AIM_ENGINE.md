@@ -83,3 +83,9 @@ O Sensitivity Lab lê a sensibilidade e o DPI salvos ao abrir pela primeira vez.
 A comparação usa 90% e 110% da sensibilidade informada. A ordem é baixa, alta, alta, baixa. Em cada bloco, há amostras de 10 segundos de flicks curtos, longos e microajustes. A posição do jogador fica fixa. Os flicks usam a mesma sequência por tarefa e os microajustes usam a mesma seed em todos os blocos. Mantenha o DPI físico do mouse igual ao informado.
 
 Os resultados completos são gravados em `user://sensitivity_history/` com ID da comparação, ordem, repetição, tarefa, sensibilidade, DPI e métricas. Reiniciar descarta a tentativa vigente e mantém a ordem. Encerrar a comparação preserva amostras completas. O Sensitivity Lab mostra as amostras recentes e mantém as preferências do perfil intactas.
+
+### Análise da comparação
+
+A análise usa o primeiro disparo por ativação. O erro assinado é a projeção angular no sentido da mira inicial para o centro do alvo. Um erro acima de +0,1° indica que a mira passou do alvo e abaixo de −0,1° indica que ficou antes. Movimentos com direção inicial a menos de 0,1° do centro ou disparos fora do hemisfério do alvo não fornecem uma medida assinada. A estabilidade usa o desvio padrão desses erros por amostra.
+
+São exigidas 12 amostras com pelo menos três erros assinados cada. A regra compara seis pares da mesma tarefa e repetição. Uma configuração se destaca em um par se melhorar a precisão em pelo menos 5 pontos percentuais ou reduzir a dispersão ou o viés absoluto em pelo menos 0,25°, sem piorar outra métrica além do respectivo limiar. Diferenças pequenas em todos os pares indicam empate. Resultados conflitantes ou inconsistentes indicam confiança baixa. Com cinco ou mais pares favoráveis e nenhum contrário, a faixa para reteste fica entre a configuração vencedora e o ponto médio das testadas. Essa regra exploratória não é um intervalo estatístico nem altera as configurações.

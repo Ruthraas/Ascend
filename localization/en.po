@@ -428,3 +428,21 @@ msgstr "No saved comparison samples."
 
 msgid "TRIAL_INVALID"
 msgstr "Enter a valid VALORANT sensitivity and DPI to start."
+
+msgid "TRIAL_ANALYSIS_TITLE"
+msgstr "Latest comparison"
+
+msgid "TRIAL_ANALYSIS_ROW"
+msgstr "%s · accuracy %.1f%% · variation %.2f° · %d overshoots, %d undershoots (%d endpoints)"
+
+msgid "TRIAL_ANALYSIS_RANGE"
+msgstr "Range to retest: %s–%s at %d DPI. The same setting led %d of %d task pairs without a pair favoring the other setting."
+
+msgid "TRIAL_ANALYSIS_TIE"
+msgstr "The settings were similar within the comparison thresholds. Keep both as options."
+
+msgid "TRIAL_ANALYSIS_NOISY"
+msgstr "Low confidence: the task pairs did not agree (lower %d, higher %d). Repeat the comparison."
+
+msgid "TRIAL_ANALYSIS_INSUFFICIENT"
+msgstr "Not enough valid samples. Complete both repetitions of each task with at least three measured endpoints per sample."
