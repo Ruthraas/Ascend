@@ -14,6 +14,7 @@ const ShotTests = preload("res://tests/shot_tests.gd")
 const TargetPoolTests = preload("res://tests/target_pool_tests.gd")
 const SessionTests = preload("res://tests/session_tests.gd")
 const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
+const CustomPresetTests = preload("res://tests/custom_preset_tests.gd")
 const CustomAimTests = preload("res://tests/custom_aim_tests.gd")
 const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const MicroshotTests = preload("res://tests/microshot_tests.gd")
@@ -81,6 +82,8 @@ func _run() -> void:
 		"metrics/empty-session-and-known-replay": AimMetricsTests.verify_replay.bind(self),
 		"metrics/press-timestamps-and-restart": AimMetricsTests.verify_preview.bind(self, directory),
 		"custom-aim/limits-and-invalid-fields": CustomAimTests.verify_limits,
+		"custom-aim/preset-file-round-trip": CustomPresetTests.verify_files.bind(directory),
+		"custom-aim/preset-editor-controls": CustomPresetTests.verify_editor.bind(self, directory),
 		"custom-aim/editor-and-runtime-parameters": CustomAimTests.verify_session.bind(self, directory),
 		"classic/config-validation-and-score": ClassicTests.verify_config_and_score,
 		"classic/menu-to-scored-session": ClassicTests.verify_menu_session.bind(self, directory),

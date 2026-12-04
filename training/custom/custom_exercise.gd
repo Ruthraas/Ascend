@@ -64,3 +64,10 @@ func target_lifetime() -> float:
 
 func score(hits: int, misses: int) -> int:
 	return maxi(0, hits * hit_points - misses * miss_penalty)
+
+
+func to_dictionary() -> Dictionary:
+	var values := {"movement": movement, "difficulty": difficulty}
+	for field: String in LIMITS:
+		values[field] = get(field)
+	return values

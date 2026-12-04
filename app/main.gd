@@ -140,6 +140,8 @@ func _open_route(route: StringName) -> void:
 	if crosshair_panel.visible:
 		crosshair_panel.open(settings_panel.settings_directory)
 	custom_aim_panel.visible = route == &"custom_aim"
+	if custom_aim_panel.visible:
+		custom_aim_panel.open(settings_panel.settings_directory)
 	unavailable.visible = route != HOME and not crosshair_panel.visible and not custom_aim_panel.visible and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
