@@ -63,6 +63,7 @@ func _run() -> void:
 		"tracking/menu-pause-and-results": TrackingTests.verify_menu.bind(self, directory),
 		"history/migrate-retry-and-partial-write": SessionHistoryTests.verify_store.bind(directory),
 		"history/filters-order-and-personal-bests": HistoryPanelTests.verify_history.bind(self, directory),
+		"history/chart-units-and-gaps": HistoryPanelTests.verify_series,
 	}
 	var failures := 0
 	for name: String in cases:

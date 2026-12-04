@@ -305,3 +305,30 @@ msgstr "Show more"
 
 msgid "HISTORY_BESTS_HELP"
 msgstr "Personal bests compare full sessions of the same game, exercise, difficulty and duration."
+
+msgid "HISTORY_METRIC_ACCURACY"
+msgstr "Accuracy (%)"
+
+msgid "HISTORY_METRIC_REACTION"
+msgstr "Mean reaction (ms)"
+
+msgid "HISTORY_METRIC_SPEED"
+msgstr "Speed (hits/min)"
+
+msgid "HISTORY_METRIC_CONSISTENCY"
+msgstr "Reaction variability (ms)"
+
+msgid "HISTORY_METRIC_MICROADJUST"
+msgstr "Mean micro-adjustment (°)"
+
+msgid "HISTORY_METRIC_ANGLE"
+msgstr "Mean angular error (°)"
+
+msgid "HISTORY_CHART_EMPTY"
+msgstr "No samples for this metric."
+
+msgid "HISTORY_CHART_SCALE"
+msgstr "Scale 0–%.2f · Latest sample %.2f"
+
+msgid "HISTORY_CHART_WINDOW"
+msgstr "%d sessions, oldest first · %d missing samples"

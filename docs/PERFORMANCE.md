@@ -35,3 +35,15 @@ Classic Aim grava um arquivo JSON versionado por sessão finalizada em `user://s
 SQLite foi avaliado para consultas e índices. Na etapa atual, cada sessão gera apenas um pequeno resumo, e arquivos independentes evitam regravar todo o histórico. A leitura percorre os arquivos quando solicitada. Reavalie SQLite quando o volume do histórico ou as consultas de evolução justificarem índices e a dependência nativa.
 
 A tela Desempenho lista sessões da mais recente para a mais antiga, com filtros de exercício, dificuldade e recordes pessoais. Para concorrer a recorde, a sessão deve chegar à duração configurada e registrar disparos ou tempo positivo no alvo. Cada grupo compara o mesmo jogo, exercício, dificuldade e duração. Vence a maior pontuação nos exercícios de disparo ou o maior tempo no alvo no Tracking. Todos os empates no maior valor recebem a marca de recorde pessoal.
+
+## Evolução
+
+O gráfico mostra até 30 sessões que correspondem aos filtros, em ordem cronológica. Uma marca no eixo indica uma sessão sem amostra e o traçado é interrompido nesse ponto. A escala usa zero como base e 100% como teto para precisão. As demais métricas usam o maior valor da janela arredondado para cima, com teto mínimo de 1.
+
+- Precisão é a porcentagem de acertos entre os disparos.
+- Reação média e variação da reação usam milissegundos. A variação é o desvio padrão populacional e exige dois tempos de reação.
+- Velocidade é a quantidade de acertos por minuto de sessão ativa.
+- Microajuste é a média dos deslocamentos angulares maiores que zero e de até 3° entre um erro e o disparo seguinte contra a mesma ativação de alvo. A métrica mede as poses dos disparos.
+- Erro angular médio é a distância angular até o centro do alvo, em graus, nas amostras válidas.
+
+As sessões gravadas antes da coleta de variação da reação e microajustes apresentam lacunas nessas séries. Tracking não produz amostras para as métricas de disparo.

@@ -305,3 +305,30 @@ msgstr "Mostrar mais"
 
 msgid "HISTORY_BESTS_HELP"
 msgstr "Os recordes comparam sessões completas do mesmo jogo, exercício, dificuldade e duração."
+
+msgid "HISTORY_METRIC_ACCURACY"
+msgstr "Precisão (%)"
+
+msgid "HISTORY_METRIC_REACTION"
+msgstr "Reação média (ms)"
+
+msgid "HISTORY_METRIC_SPEED"
+msgstr "Velocidade (acertos/min)"
+
+msgid "HISTORY_METRIC_CONSISTENCY"
+msgstr "Variação da reação (ms)"
+
+msgid "HISTORY_METRIC_MICROADJUST"
+msgstr "Microajuste médio (°)"
+
+msgid "HISTORY_METRIC_ANGLE"
+msgstr "Erro angular médio (°)"
+
+msgid "HISTORY_CHART_EMPTY"
+msgstr "Sem amostras para esta métrica."
+
+msgid "HISTORY_CHART_SCALE"
+msgstr "Escala de 0 a %.2f · Última amostra %.2f"
+
+msgid "HISTORY_CHART_WINDOW"
+msgstr "%d sessões, da mais antiga à mais recente · %d amostras ausentes"

@@ -52,6 +52,18 @@ static func verify_replay(tree: SceneTree) -> bool:
 	passed = passed and absf(summary.average_angular_error_degrees - 10.0 / 3.0) < 0.0001
 	metrics.reset()
 	passed = passed and metrics.events().is_empty() and metrics.summary() == empty
+	var first_hit := _result(0.0, Emitter.Outcome.HIT, target)
+	var miss := _result(2.0, Emitter.Outcome.MISS, null)
+	var follow_up := _result(0.0, Emitter.Outcome.HIT, target)
+	metrics.capture(first_hit.request, 200_000, target, 100_000)
+	metrics.record(first_hit)
+	metrics.capture(miss.request, 250_000, target, 100_000)
+	metrics.record(miss)
+	metrics.capture(follow_up.request, 400_000, target, 100_000)
+	metrics.record(follow_up)
+	var updated := metrics.summary()
+	passed = passed and updated.reaction_stddev_usec == 100_000.0
+	passed = passed and absf(updated.average_microadjust_degrees - 2.0) < 0.0001
 	target.queue_free()
 	return passed
 

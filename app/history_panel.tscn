@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://app/history_panel.gd" id="1"]
+
+[ext_resource type="Script" path="res://ui/session_trend_chart.gd" id="2"]
 
 [node name="HistoryPanel" type="VBoxContainer"]
 visible = false
@@ -21,6 +23,27 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 tooltip_text = "HISTORY_BESTS_HELP"
 text = "HISTORY_BESTS_ONLY"
+autowrap_mode = 3
+
+[node name="Metric" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+fit_to_longest_item = false
+
+[node name="ChartStatus" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Chart" type="Control" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 140)
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="ChartWindow" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
 autowrap_mode = 3
 
 [node name="Empty" type="Label" parent="."]
