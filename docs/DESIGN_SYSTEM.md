@@ -12,6 +12,6 @@ Abra [ui/theme_preview.tscn](../ui/theme_preview.tscn) como cena independente. U
 
 ## Atualização visual do App Shell e dashboard
 
-A sidebar e o cabeçalho preservam as rotas existentes. Os recursos de tema em `ui/ascend_theme.tres` definem a paleta escura, os estados dos controles e o destaque rosa. Inter é distribuída sob OFL com a licença em `assets/ascend/Inter-OFL.txt`. Marca, ícones e banner geométrico são vetores originais do Ascend.
+A sidebar e o cabeçalho preservam as rotas existentes. Os recursos de tema em `ui/ascend_theme.tres` definem a paleta escura, os estados dos controles e o destaque rosa. Inter é distribuída sob OFL com a licença em `assets/ascend/Inter-OFL.txt`. A marca e os ícones são vetores originais do Ascend. O banner usa um retrato original gerado para o projeto, codificado em WebP.
 
 O dashboard usa apenas sessões locais. A precisão pondera acertos por disparos. Reação e variabilidade são médias das amostras disponíveis por sessão. As barras mostram minutos registrados por dia. Os atalhos iniciam sessões existentes de 30 segundos na dificuldade normal. A sequência educacional aparece sem atribuição enquanto o progresso da academia não estiver disponível.

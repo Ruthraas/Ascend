@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7e1fkibx24cv"
-path="res://.godot/imported/banner.svg-c1f8b03f22e00c42865a6eefedfae36a.ctex"
+uid="uid://cjthxy1mbdwvw"
+path="res://.godot/imported/banner-portrait.webp-179afb75dba4d6054e4d0f12bd889f3e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ascend/banner.svg"
-dest_files=["res://.godot/imported/banner.svg-c1f8b03f22e00c42865a6eefedfae36a.ctex"]
+source_file="res://assets/ascend/banner-portrait.webp"
+dest_files=["res://.godot/imported/banner-portrait.webp-179afb75dba4d6054e4d0f12bd889f3e.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

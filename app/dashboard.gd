@@ -102,18 +102,28 @@ func _build_layout() -> void:
 	var history_button: Button = $History
 	history_button.pressed.connect(func() -> void: history_requested.emit())
 	var hero := PanelContainer.new()
-	hero.custom_minimum_size.y = 148
+	hero.custom_minimum_size.y = 180
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#111318")
+	hero.add_theme_stylebox_override("panel", background)
 	hero.clip_contents = true
 	add_child(hero)
 	var art := TextureRect.new()
-	art.texture = preload("res://assets/ascend/banner.svg")
+	art.texture = preload("res://assets/ascend/banner-portrait.webp")
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hero.add_child(art)
 	var hero_text := VBoxContainer.new()
 	hero_text.alignment = BoxContainer.ALIGNMENT_CENTER
-	hero.add_child(hero_text)
+	var inset := MarginContainer.new()
+	inset.add_theme_constant_override("margin_left", 24)
+	inset.add_theme_constant_override("margin_right", 18)
+	inset.add_theme_constant_override("margin_top", 8)
+	inset.add_theme_constant_override("margin_bottom", 8)
+	inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero.add_child(inset)
+	inset.add_child(hero_text)
 	_welcome = RichTextLabel.new()
 	_welcome.bbcode_enabled = true
 	_welcome.fit_content = true
