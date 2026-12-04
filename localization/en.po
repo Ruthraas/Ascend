@@ -947,3 +947,48 @@ msgstr "Duel lost"
 
 msgid "COMBAT_DUEL_TIMEOUT"
 msgstr "Time expired"
+
+msgid "CUSTOM_COUNT"
+msgstr "Target count"
+
+msgid "CUSTOM_DISTANCE"
+msgstr "Forward distance (m)"
+
+msgid "CUSTOM_RADIUS"
+msgstr "Target radius (m)"
+
+msgid "CUSTOM_SPEED"
+msgstr "Movement speed (m/s)"
+
+msgid "CUSTOM_RESPAWN"
+msgstr "Respawn interval (s)"
+
+msgid "CUSTOM_DURATION"
+msgstr "Session duration (s)"
+
+msgid "CUSTOM_HIT_POINTS"
+msgstr "Points per hit"
+
+msgid "CUSTOM_MISS_PENALTY"
+msgstr "Penalty per miss"
+
+msgid "CUSTOM_MOVEMENT"
+msgstr "Target movement"
+
+msgid "CUSTOM_STATIONARY"
+msgstr "Stationary"
+
+msgid "CUSTOM_HORIZONTAL"
+msgstr "Side to side"
+
+msgid "CUSTOM_DIFFICULTY"
+msgstr "Difficulty"
+
+msgid "CUSTOM_START"
+msgstr "Start custom exercise"
+
+msgid "CUSTOM_INVALID_FIELD"
+msgstr "Check this field: %s."
+
+msgid "CUSTOM_FIELD_LIMITS"
+msgstr "Allowed range: %s to %s. Moving targets require a positive speed."

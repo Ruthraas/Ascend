@@ -101,3 +101,9 @@ Crosshair Placement alterna referências a 1,65 m; Head Tracking move uma refer�
 One Tap exige um intervalo de 280 ms. Burst Control permite três disparos por rajada e exige 320 ms para reabrir a rajada. Spray Control repete ao segurar, limita o grupo a oito disparos e exige pausa de 400 ms. Trigger Discipline verifica a mira sobre um alvo ativo.
 
 O duelo usa um bot local que reage enquanto tem linha de visão. Um acerto vence o duelo. Três acertos do bot ou o término do relógio encerram a tentativa. As dificuldades mudam a demora da reação.
+
+## Custom Aim
+
+O editor valida de um a seis alvos simultâneos. Distância frontal e raio são medidos em metros a partir da posição fixa de treino. O movimento lateral percorre a mesma faixa em sentidos alternados e usa a velocidade informada. A reposição começa a contar após o acerto ou o vencimento da vida do alvo, definida pela dificuldade. Pontos por acerto e penalidade por erro afetam o placar da sessão, com mínimo de zero.
+
+Reiniciar repete a configuração. Voltar pelo menu da arena reabre o editor com os mesmos campos. A #45 trata da biblioteca de presets e do compartilhamento.
