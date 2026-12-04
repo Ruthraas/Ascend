@@ -76,6 +76,7 @@ func _ready() -> void:
 	classic_setup.session_requested.connect(_open_classic_session)
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
 	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
+	rhythm_metronome.get_node("LocalAudio").chart_requested.connect(_open_rhythm_chart)
 	_open_route(initial_route)
 
 
@@ -116,9 +117,15 @@ func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -
 	classic_setup.select_preset(exercise, difficulty, duration)
 
 
-func _open_rhythm_session(bpm: int) -> void:
+func _open_rhythm_chart(stream: AudioStream, chart: RefCounted) -> void:
+	_open_rhythm_session(120, stream, chart)
+
+
+func _open_rhythm_session(bpm: int, stream: AudioStream = null, chart: RefCounted = null) -> void:
 	var arena := RHYTHM_ARENA.instantiate()
 	arena.bpm = bpm
+	arena.imported_stream = stream
+	arena.beatmap = chart
 	arena.settings_directory = settings_panel.settings_directory
 	if get_tree().change_scene_to_node(arena) != OK:
 		arena.free()

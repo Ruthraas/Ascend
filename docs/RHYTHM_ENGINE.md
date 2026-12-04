@@ -25,3 +25,7 @@ O seletor aceita MP3, WAV RIFF e OGG Vorbis com até 32 MiB. A leitura e a cria�
 ### Análise de andamento
 
 A análise mistura até os primeiros 180 segundos de áudio local em janelas de 10 ms, fora da thread principal. Ela identifica ataques por aumento de energia, estima BPM pela mediana dos intervalos válidos e indica mudança quando três intervalos consecutivos confirmam o novo andamento. A regularidade mede a proporção de intervalos compatíveis com a mediana. Pulsos fracos, síncopes e subdivisões podem alterar a estimativa. As fixtures sintéticas verificam silêncio, 120 BPM, transição para 80 BPM e offset com tolerâncias de 1 BPM e 12 ms. [Decodificação por AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html#class-audiostreamplayback-method-mix-audio)
+
+### Beatmaps
+
+O documento v1 guarda os pulsos originais em microssegundos, duração, BPM manual opcional, offset e dificuldade. A geração refaz os eventos em ordem sem modificar os pulsos originais. BPM zero preserva o andamento detectado. BPM manual cria uma grade a partir do primeiro pulso. Fácil usa pulsos alternados e alvos centrais. Normal alterna os pontos da arena. Difícil alterna alvos laterais com janela de 240 ms.

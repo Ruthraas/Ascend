@@ -653,3 +653,15 @@ msgstr "Estimativa de %.1f BPM · regularidade %.0f%% · primeiro pulso em %.2f 
 
 msgid "RHYTHM_ANALYSIS_CHANGE"
 msgstr "Mudança em %.2f s · %.1f BPM"
+
+msgid "RHYTHM_CHART_TEMPO"
+msgstr "BPM manual (0 usa os pulsos detectados)"
+
+msgid "RHYTHM_CHART_OFFSET"
+msgstr "Offset das batidas (ms)"
+
+msgid "RHYTHM_CHART_PLAY"
+msgstr "Treinar com esta faixa"
+
+msgid "RHYTHM_CHART_EMPTY"
+msgstr "Nenhum alvo ficou disponível com esses ajustes."

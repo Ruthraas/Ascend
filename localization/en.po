@@ -653,3 +653,15 @@ msgstr "Estimated %.1f BPM · regularity %.0f%% · first pulse %.2f s · %d dete
 
 msgid "RHYTHM_ANALYSIS_CHANGE"
 msgstr "Change at %.2f s · %.1f BPM"
+
+msgid "RHYTHM_CHART_TEMPO"
+msgstr "BPM override (0 uses detected pulses)"
+
+msgid "RHYTHM_CHART_OFFSET"
+msgstr "Beat offset (ms)"
+
+msgid "RHYTHM_CHART_PLAY"
+msgstr "Train with this track"
+
+msgid "RHYTHM_CHART_EMPTY"
+msgstr "No targets remain with these settings."

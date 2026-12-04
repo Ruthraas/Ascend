@@ -1,10 +1,15 @@
 extends "res://training/aim/arena/arena_preview.gd"
 
+const Beatmap = preload("res://audio/rhythm_beatmap.gd")
 const Grid = preload("res://audio/metronome_grid.gd")
 const Wave = preload("res://audio/metronome_wave.gd")
 const PlaybackClock = preload("res://audio/rhythm_playback_clock.gd")
 const PRACTICE_SECONDS: int = 30
 
+var imported_stream: AudioStream
+var beatmap: Beatmap
+var _events := PackedInt64Array()
+var _duration_usec: int = PRACTICE_SECONDS * USEC_PER_SECOND
 var bpm: int = 120
 var playback_time_source: Callable
 var _playback: PlaybackClock
@@ -22,11 +27,16 @@ var _last_beat: int = -2
 
 func _ready() -> void:
 	var grid := Grid.new(bpm)
-	_playback = PlaybackClock.new(grid, PRACTICE_SECONDS * USEC_PER_SECOND)
-	_audio.stream = Wave.timeline(grid, PRACTICE_SECONDS)
+	if beatmap != null and imported_stream != null:
+		_duration_usec = beatmap.duration_usec
+		_events = beatmap.events()
+		_audio.stream = imported_stream
+	else:
+		_audio.stream = Wave.timeline(grid, PRACTICE_SECONDS)
+	_playback = PlaybackClock.new(grid, _duration_usec)
 	_device_latency = AudioServer.get_output_latency()
 	_latency.text = tr(&"RHYTHM_OUTPUT_LATENCY") % (_device_latency * 1000.0)
-	_seek.max_value = PRACTICE_SECONDS - 0.1
+	_seek.max_value = maxf(0.0, _duration_usec / float(USEC_PER_SECOND) - 0.1)
 	_seek_button.pressed.connect(_seek_from_controls)
 	_offset.value_changed.connect(_set_offset)
 	# The shared session state remains active through seek. Audio determines its end.
@@ -86,22 +96,25 @@ func _refresh_controls() -> void:
 
 
 func _update_clock_label() -> void:
-	var seconds := ceili(PRACTICE_SECONDS - _playback.position_usec / float(USEC_PER_SECOND))
+	var seconds := ceili((_duration_usec - _playback.position_usec) / float(USEC_PER_SECOND))
 	if seconds != _shown_seconds:
 		_shown_seconds = seconds
-		clock_label.text = "%02d:%02d" % [0, seconds]
+		clock_label.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]
 
 
 func _physics_process(_delta: float) -> void:
 	if session.state != SessionClock.State.RUNNING:
 		return
 	if not _audio.playing:
-		_playback.seek(PRACTICE_SECONDS * USEC_PER_SECOND)
+		_playback.seek(_duration_usec)
 		session.finish()
 		return
 	_observe_audio()
 	_update_clock_label()
-	var beat := _playback.current_beat()
+	if _playback.position_usec >= _duration_usec:
+		session.finish()
+		return
+	var beat := _current_beat()
 	if beat == _last_beat or (beat < 0 and not _playback.has_audible_position()):
 		return
 	_last_beat = beat
@@ -110,9 +123,24 @@ func _physics_process(_delta: float) -> void:
 		beat_readout.text = "RHYTHM_WAITING_BEAT"
 		return
 	beat_readout.text = tr(&"RHYTHM_METRONOME_BEAT") % (beat + 1)
-	var marker := target_positions.get_child(beat % target_positions.get_child_count()) as Marker3D
-	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), float(PRACTICE_SECONDS))
+	var marker_index := beat % target_positions.get_child_count()
+	var lifetime := float(PRACTICE_SECONDS)
+	if beatmap != null and beatmap.difficulty == "easy":
+		marker_index = 0
+	elif beatmap != null and beatmap.difficulty == "hard":
+		marker_index = 1 + beat % 2
+		lifetime = 0.24
+	var marker := target_positions.get_child(marker_index) as Marker3D
+	_active_target = target_pool.spawn(target_pool.to_local(marker.global_position), lifetime)
 	_target_appeared_usec = session.elapsed_usec()
+
+
+func _current_beat() -> int:
+	if beatmap == null:
+		return _playback.current_beat()
+	if not _playback.has_audible_position():
+		return -1
+	return _events.bsearch(_playback.position_usec - _playback.offset_usec, false) - 1
 
 
 func _observe_audio() -> void:

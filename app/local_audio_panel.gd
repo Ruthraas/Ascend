@@ -1,7 +1,9 @@
 extends VBoxContainer
 
 signal preview_started
+signal chart_requested(stream: AudioStream, beatmap: Beatmap)
 
+const Beatmap = preload("res://audio/rhythm_beatmap.gd")
 const BeatAnalysis = preload("res://audio/local_beat_analysis.gd")
 const Loader = preload("res://audio/local_track_loader.gd")
 
@@ -22,6 +24,10 @@ var _pending_path: String
 func _ready() -> void:
 	set_process(false)
 	analyze_button.pressed.connect(_analyze_track)
+	$BeatmapEditor/Train.pressed.connect(_launch_chart)
+	for level: String in Beatmap.DIFFICULTIES:
+		$BeatmapEditor/Difficulty.add_item("CLASSIC_" + level.to_upper())
+	$BeatmapEditor/Difficulty.select(1)
 	pick.pressed.connect(func() -> void: chooser.popup_centered_ratio(0.75))
 	chooser.file_selected.connect(open_track)
 	toggle.pressed.connect(_toggle)
@@ -38,6 +44,7 @@ func open_track(path: String) -> void:
 	player.stream = null
 	_analysis.clear()
 	analysis_result.hide()
+	$BeatmapEditor.hide()
 	_pending_path = path
 	_worker = Thread.new()
 	if _worker.start(Loader.load_audio.bind(path)) != OK:
@@ -61,6 +68,7 @@ func _process(_delta: float) -> void:
 	if _analyzing:
 		_analyzing = false
 		_analysis = result
+		$BeatmapEditor.visible = not result.beats.is_empty()
 		refresh_analysis_language()
 		status.text = _pending_path.get_file()
 		toggle.disabled = false
@@ -92,6 +100,31 @@ func _analyze_track() -> void:
 	toggle.disabled = true
 	analyze_button.disabled = true
 	set_process(true)
+
+
+func _launch_chart() -> void:
+	if _worker != null or player.stream == null or _analysis.is_empty():
+		return
+	var tempo: SpinBox = $BeatmapEditor/BPM
+	var offset: SpinBox = $BeatmapEditor/Offset
+	tempo.apply()
+	offset.apply()
+	var original: Array[int] = []
+	for seconds: float in _analysis.beats:
+		original.append(roundi(seconds * 1_000_000.0))
+	var map := Beatmap.parse({
+		"version": Beatmap.VERSION,
+		"duration_usec": roundi(_analysis.duration_seconds * 1_000_000.0),
+		"original": original,
+		"bpm": tempo.value,
+		"offset_usec": roundi(offset.value * 1000.0),
+		"difficulty": Beatmap.DIFFICULTIES[$BeatmapEditor/Difficulty.selected],
+	})
+	if map == null or map.events().is_empty():
+		status.text = "RHYTHM_CHART_EMPTY"
+		return
+	stop_preview()
+	chart_requested.emit(player.stream, map)
 
 
 func refresh_analysis_language() -> void:
