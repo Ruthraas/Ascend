@@ -860,3 +860,30 @@ msgstr "Erro médio em relação à referência: %.2f°"
 
 msgid "COMBAT_REFERENCE_EMPTY"
 msgstr "Sem amostras da referência"
+
+msgid "COMBAT_TAP"
+msgstr "One Tap"
+
+msgid "COMBAT_BURST"
+msgstr "Controle de rajada"
+
+msgid "COMBAT_SPRAY"
+msgstr "Controle de spray"
+
+msgid "COMBAT_DISCIPLINE"
+msgstr "Disciplina de disparo"
+
+msgid "COMBAT_TAP_HELP"
+msgstr "Separe os disparos por pelo menos 280 ms."
+
+msgid "COMBAT_BURST_HELP"
+msgstr "Faça até três disparos e pause antes da próxima rajada."
+
+msgid "COMBAT_SPRAY_HELP"
+msgstr "Segure para disparar até oito tiros, solte e espere antes de repetir."
+
+msgid "COMBAT_DISCIPLINE_HELP"
+msgstr "Atire apenas quando a mira estiver sobre um alvo ativo."
+
+msgid "COMBAT_TRIGGER_INVALID"
+msgstr "Disparo fora da regra do exercício"

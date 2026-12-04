@@ -21,6 +21,8 @@ const TARGET_LAYER: int = 1 << 2
 
 @export_range(0.1, 100.0, 0.1, "or_greater") var shot_range: float = 30.0
 
+var repeat_seconds: float = 0.0
+var _until_repeat: float = 0.0
 var accepting_input: bool = true
 
 @onready var camera: FPSCamera = $"../FPSCamera"
@@ -52,14 +54,24 @@ func process_trigger(event: InputEvent) -> bool:
 	if _trigger_held or not event.is_action_pressed(&"fire"):
 		return false
 	_trigger_held = true
+	_until_repeat = repeat_seconds
+	_enqueue_shot()
+	return true
+
+
+func _enqueue_shot() -> void:
 	var request := ShotRequest.new()
 	request.pose = lens.global_transform
 	_queued.append(request)
 	shot_requested.emit(request)
-	return true
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if accepting_input and _trigger_held and repeat_seconds > 0.0:
+		_until_repeat -= delta
+		if _until_repeat <= 0.000001:
+			_until_repeat += repeat_seconds
+			_enqueue_shot()
 	if not accepting_input or _queued.is_empty():
 		return
 	var queued := _queued

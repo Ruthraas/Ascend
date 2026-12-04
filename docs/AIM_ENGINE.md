@@ -97,3 +97,5 @@ A arena usa aceleração horizontal própria. Strafe pontua com velocidade later
 Peek Training usa cobertura original, com tempo exposto contado pela linha de visão até o centro do alvo. Jiggle Peek exige saída lateral de até 1,65 m e acerto nos primeiros 350 ms de exposição. Wide Swing exige pelo menos 2 m de deslocamento e 2,5 m/s laterais.
 
 Crosshair Placement alterna referências a 1,65 m; Head Tracking move uma referência lateralmente na mesma altura. O HUD mostra o desvio angular médio durante a captura do mouse.
+
+One Tap exige um intervalo de 280 ms. Burst Control permite três disparos por rajada e exige 320 ms para reabrir a rajada. Spray Control repete ao segurar, limita o grupo a oito disparos e exige pausa de 400 ms. Trigger Discipline verifica a mira sobre um alvo ativo.
