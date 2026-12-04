@@ -46,6 +46,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="Brand" type="HBoxContainer" parent="Shell/Sidebar/SidebarLayout"]
+unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 60)
 theme_override_constants/separation = 11
@@ -58,6 +59,7 @@ stretch_mode = 5
 texture = ExtResource("mark")
 
 [node name="Wordmark" type="Label" parent="Shell/Sidebar/SidebarLayout/Brand"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("semibold")
 theme_override_font_sizes/font_size = 23
@@ -116,6 +118,7 @@ horizontal_scroll_mode = 0
 follow_focus = true
 
 [node name="PageMargin" type="MarginContainer" parent="Shell/Workspace/RouteScroll"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 24

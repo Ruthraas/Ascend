@@ -35,7 +35,9 @@ var _metric_values: Array[Label] = []
 var _changes: Array[Label] = []
 var _days: Array[Label] = []
 var _rows: Array[BoxContainer] = []
-var _quick: HFlowContainer
+var _quick: GridContainer
+var _metrics_row: GridContainer
+var _routine_columns: BoxContainer
 var _next_routine := "gridshot"
 
 
@@ -126,17 +128,17 @@ func _build_layout() -> void:
 	var first := _row()
 	var daily_card := _card(first)
 	_section(daily_card, "calendar", "UI_DAILY")
-	var routine_columns := HBoxContainer.new()
-	routine_columns.add_theme_constant_override("separation", 12)
-	daily_card.add_child(routine_columns)
+	_routine_columns = BoxContainer.new()
+	_routine_columns.add_theme_constant_override("separation", 12)
+	daily_card.add_child(_routine_columns)
 	var daily_copy := VBoxContainer.new()
 	daily_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	routine_columns.add_child(daily_copy)
+	_routine_columns.add_child(daily_copy)
 	_label(daily_copy, "UI_ROUTINE_NAME", 21)
 	_label(daily_copy, "UI_ROUTINE_TIME", 13, true)
 	_routine_start = _button(daily_copy, "UI_START_ROUTINE", "play", true)
 	_routine_start.pressed.connect(func() -> void: quick_requested.emit(_next_routine))
-	_ring = _plot(routine_columns, Plot.Kind.RING, 112)
+	_ring = _plot(_routine_columns, Plot.Kind.RING, 112)
 	_ring.custom_minimum_size.x = 128
 	_ring.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_ratio = Label.new()
@@ -152,13 +154,14 @@ func _build_layout() -> void:
 	var performance_header := _section(performance, "performance", "UI_7DAY_PERFORMANCE")
 	history_button.reparent(performance_header)
 	history_button.text = "UI_HISTORY"
-	var metrics_row := HBoxContainer.new()
-	metrics_row.add_theme_constant_override("separation", 10)
-	performance.add_child(metrics_row)
+	_metrics_row = GridContainer.new()
+	_metrics_row.columns = 3
+	_metrics_row.add_theme_constant_override("h_separation", 10)
+	performance.add_child(_metrics_row)
 	for key: String in ["HISTORY_METRIC_ACCURACY", "HISTORY_METRIC_REACTION", "HISTORY_METRIC_CONSISTENCY"]:
 		var metric := VBoxContainer.new()
 		metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		metrics_row.add_child(metric)
+		_metrics_row.add_child(metric)
 		_label(metric, key, 12, true)
 		_metric_values.append(_label(metric, "", 26))
 		_changes.append(_label(metric, "", 12, true))
@@ -199,7 +202,7 @@ func _build_layout() -> void:
 
 	var quick := _card(self)
 	_section(quick, "classic_aim", "UI_QUICK")
-	_quick = HFlowContainer.new()
+	_quick = GridContainer.new()
 	_quick.add_theme_constant_override("h_separation", 12)
 	_quick.add_theme_constant_override("v_separation", 12)
 	quick.add_child(_quick)
@@ -216,8 +219,6 @@ func _build_layout() -> void:
 	for node: Control in [empty, recent, rationale, recommendation, lifetime, routine, $ClassicShortcut]:
 		node.reparent(history)
 	$RecentTitle.hide()
-	resized.connect(_reflow)
-	_reflow.call_deferred()
 
 
 func _update_visuals(done: Dictionary, bias: int) -> void:
@@ -258,12 +259,15 @@ func _launch_quick(exercise: String) -> void:
 	quick_requested.emit(exercise if exercise != "random" else Progress.ROUTINE.pick_random())
 
 
-func _reflow() -> void:
+func reflow(available_width: float) -> void:
+	if _quick == null:
+		return
 	for row: BoxContainer in _rows:
-		row.vertical = size.x < 660
-	var columns := 4 if size.x >= 900 else (2 if size.x >= 450 else 1)
-	for tile: Control in _quick.get_children():
-		tile.custom_minimum_size.x = floorf(maxf(0.0, size.x - 44.0 - (columns - 1) * 12.0) / columns)
+		row.vertical = available_width < 720
+	_quick.columns = 4 if available_width >= 900 else (2 if available_width >= 460 else 1)
+	_metrics_row.columns = 3 if available_width >= 460 else 1
+	_routine_columns.vertical = available_width < 420
+
 
 
 func _row() -> BoxContainer:
@@ -328,7 +332,7 @@ func _button(parent: Control, title: String, icon: String, primary: bool) -> But
 	button.text = title
 	button.icon = load("res://assets/ascend/%s.svg" % icon)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.custom_minimum_size.y = 40
+	button.custom_minimum_size.y = 44
 	button.theme_type_variation = &"PrimaryButton" if primary else &"Button"
 	parent.add_child(button)
 	return button
