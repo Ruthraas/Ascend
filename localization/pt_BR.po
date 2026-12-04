@@ -362,3 +362,27 @@ msgstr "Repetir %s · %s · %d s"
 
 msgid "HOME_ROUTINE_DONE"
 msgstr "%s · concluído"
+
+msgid "SENS_LAB_SOURCE"
+msgstr "Jogo de origem"
+
+msgid "SENS_LAB_TARGET"
+msgstr "Jogo de destino"
+
+msgid "SENS_LAB_TARGET_DPI"
+msgstr "DPI de destino"
+
+msgid "SENS_LAB_RESULT"
+msgstr "eDPI: %s · cm/360°: %s"
+
+msgid "SENS_LAB_CONVERTED"
+msgstr "Sensibilidade equivalente: %s"
+
+msgid "SENS_LAB_NO_PROFILE"
+msgstr "Nenhum perfil de jogo compatível está disponível."
+
+msgid "SENS_LAB_INVALID"
+msgstr "Informe uma sensibilidade positiva e um DPI inteiro dentro dos limites."
+
+msgid "SENS_LAB_INVALID_TARGET"
+msgstr "Confira os valores de origem e informe um DPI inteiro válido no destino."

@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://app/sensitivity_panel.gd" id="1"]
+
+[node name="SensitivityPanel" type="VBoxContainer"]
+visible = false
+script = ExtResource("1")
+
+[node name="SourceLabel" type="Label" parent="."]
+layout_mode = 2
+text = "SENS_LAB_SOURCE"
+autowrap_mode = 3
+
+[node name="Source" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "SENS_LAB_SOURCE"
+fit_to_longest_item = false
+
+[node name="SensitivityLabel" type="Label" parent="."]
+layout_mode = 2
+text = "SET_SENSITIVITY"
+autowrap_mode = 3
+
+[node name="Sensitivity" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "SET_SENSITIVITY"
+max_length = 32
+
+[node name="DPILabel" type="Label" parent="."]
+layout_mode = 2
+text = "SET_DPI"
+autowrap_mode = 3
+
+[node name="DPI" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "SET_DPI"
+max_length = 32
+
+[node name="Result" type="Label" parent="."]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Divider" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="TargetLabel" type="Label" parent="."]
+layout_mode = 2
+text = "SENS_LAB_TARGET"
+autowrap_mode = 3
+
+[node name="Target" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "SENS_LAB_TARGET"
+fit_to_longest_item = false
+
+[node name="TargetDPILabel" type="Label" parent="."]
+layout_mode = 2
+text = "SENS_LAB_TARGET_DPI"
+autowrap_mode = 3
+
+[node name="TargetDPI" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "SENS_LAB_TARGET_DPI"
+max_length = 32
+
+[node name="Converted" type="Label" parent="."]
+layout_mode = 2
+autowrap_mode = 3
