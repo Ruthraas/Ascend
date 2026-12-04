@@ -70,10 +70,34 @@ static func verify_menu_session(tree: SceneTree, directory: String, mode: Config
 	var summary: Dictionary = arena.aim_metrics.summary()
 	passed = passed and summary.hits == 1 and summary.misses == 1
 	passed = passed and arena.score_label.is_visible_in_tree() and arena.score_label.text == arena.tr(&"CLASSIC_SCORE") % 75
-	arena.restart_session()
+	arena.finish_button.pressed.emit()
+	passed = passed and arena.state_label.text == "CLASSIC_RESULTS"
+	passed = passed and arena.accuracy_readout.is_visible_in_tree()
+	passed = passed and arena.accuracy_readout.text == arena.tr(&"CLASSIC_ACCURACY") % 50.0
+	passed = passed and arena.score_label.text == arena.tr(&"CLASSIC_SCORE") % 75
+	passed = passed and not arena.pause_button.is_visible_in_tree() and not arena.finish_button.is_visible_in_tree()
+	arena.restart_button.pressed.emit()
 	passed = passed and arena.score_label.text == arena.tr(&"CLASSIC_SCORE") % 0
+	passed = passed and not arena.metrics_readout.is_visible_in_tree() and arena.finish_button.is_visible_in_tree()
+	var original_locale := TranslationServer.get_locale()
+	for locale: String in ["en", "pt_BR"]:
+		TranslationServer.set_locale(locale)
+		await tree.process_frame
+		arena.finish_button.pressed.emit()
+		var expected := "Accuracy unavailable (no shots)" if locale == "en" else "Precisão indisponível (sem disparos)"
+		passed = passed and arena.accuracy_readout.is_visible_in_tree() and arena.accuracy_readout.text == expected
+		if arena.accuracy_readout.text != expected:
+			printerr(locale, ": ", arena.accuracy_readout.text)
+		passed = passed and arena.score_label.text == arena.tr(&"CLASSIC_SCORE") % 0
+		if locale == "en":
+			arena.restart_button.pressed.emit()
+	TranslationServer.set_locale(original_locale)
 	if not passed:
 		printerr("Classic Aim menu failed to start or score the configured session: ", summary, " duration: ", arena.duration_seconds, " difficulty: ", arena.classic_config.difficulty, " score: ", arena.score_label.text)
+	passed = passed and arena.menu_button.is_visible_in_tree()
+	arena.menu_button.pressed.emit()
+	await tree.scene_changed
+	passed = passed and tree.current_scene.has_node("%ClassicShortcut")
 	tree.unload_current_scene()
 	await tree.process_frame
 	return passed

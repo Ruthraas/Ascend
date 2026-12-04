@@ -49,6 +49,8 @@ var _shown_seconds: int = -1
 @onready var angular_readout: Label = %AngularReadout
 @onready var score_label: Label = %ClassicScore
 @onready var tracking_readout: Label = %TrackingReadout
+@onready var accuracy_readout: Label = %ClassicAccuracy
+@onready var restart_button: Button = %SessionRestart
 @onready var menu_button: Button = %SessionMenu
 @onready var finish_button: Button = %SessionFinish
 
@@ -80,7 +82,7 @@ func _ready() -> void:
 	session.finished.connect(_on_session_finished)
 	pause_button.pressed.connect(_toggle_pause)
 	finish_button.pressed.connect(session.finish)
-	%SessionRestart.pressed.connect(restart_session)
+	restart_button.pressed.connect(restart_session)
 	menu_button.pressed.connect(_return_to_menu)
 	_apply_preferences()
 	if classic_config != null:
@@ -167,9 +169,18 @@ func _reset_run() -> void:
 
 func _on_session_finished() -> void:
 	_finish_tracking_segment()
+	if classic_config != null and _tracking == null:
+		_refresh_metrics()
+		var summary := aim_metrics.summary()
+		if summary.hits + summary.misses == 0:
+			accuracy_readout.text = tr(&"CLASSIC_NO_SHOTS")
+		else:
+			accuracy_readout.text = tr(&"CLASSIC_ACCURACY") % summary.accuracy_percent
 	_set_gameplay(false)
 	_clear_targets()
 	_refresh_controls()
+	if classic_config != null:
+		restart_button.grab_focus()
 
 
 func _clear_targets() -> void:
@@ -194,14 +205,19 @@ func _set_gameplay(active: bool) -> void:
 func _refresh_controls() -> void:
 	var paused := session.state == SessionClock.State.PAUSED
 	var finished := session.state == SessionClock.State.FINISHED
+	var classic_finished := finished and classic_config != null
 	metrics_readout.visible = paused or finished
+	accuracy_readout.visible = classic_finished and _tracking == null
+	clock_label.visible = not classic_finished
+	pause_button.visible = not classic_finished
+	finish_button.visible = not classic_finished
 	menu_button.visible = classic_config != null and (paused or finished)
 	session_panel.reset_size.call_deferred()
 	pause_button.disabled = finished
 	finish_button.disabled = finished
 	pause_button.text = "SESSION_RESUME" if paused else "SESSION_PAUSE"
 	if finished:
-		state_label.text = "SESSION_FINISHED"
+		state_label.text = "CLASSIC_RESULTS" if classic_finished else "SESSION_FINISHED"
 	elif paused:
 		state_label.text = "SESSION_PAUSED"
 	else:
