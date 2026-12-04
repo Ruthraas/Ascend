@@ -1,4 +1,4 @@
-﻿extends RefCounted
+extends RefCounted
 
 const Analysis = preload("res://audio/local_beat_analysis.gd")
 const PANEL: PackedScene = preload("res://app/local_audio_panel.tscn")
@@ -28,6 +28,10 @@ static func verify_beats(tree: SceneTree) -> bool:
 		if not panel.is_processing():
 			break
 	passed = passed and panel.analysis_result.visible and panel.analysis_result.text.contains("120.0")
+	var requested: Array = []
+	panel.chart_requested.connect(func(stream: AudioStream, chart: RefCounted) -> void: requested.append([stream, chart]))
+	(panel.get_node("BeatmapEditor/Train") as Button).pressed.emit()
+	passed = passed and requested.size() == 1 and requested[0][0] == wave and requested[0][1].events().size() == fixed.size()
 	panel.queue_free()
 	await tree.process_frame
 	return passed

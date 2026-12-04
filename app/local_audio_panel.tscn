@@ -39,3 +39,39 @@ title = "RHYTHM_AUDIO_PICK"
 access = 2
 file_mode = 0
 filters = PackedStringArray("*.mp3 ; MP3", "*.wav ; WAV", "*.ogg ; OGG")
+[node name="BeatmapEditor" type="VBoxContainer" parent="."]
+layout_mode = 2
+visible = false
+
+[node name="BPMLabel" type="Label" parent="BeatmapEditor"]
+layout_mode = 2
+text = "RHYTHM_CHART_TEMPO"
+autowrap_mode = 3
+
+[node name="BPM" type="SpinBox" parent="BeatmapEditor"]
+layout_mode = 2
+max_value = 300.0
+step = 0.1
+accessibility_name = "RHYTHM_CHART_TEMPO"
+
+[node name="OffsetLabel" type="Label" parent="BeatmapEditor"]
+layout_mode = 2
+text = "RHYTHM_CHART_OFFSET"
+autowrap_mode = 3
+
+[node name="Offset" type="SpinBox" parent="BeatmapEditor"]
+layout_mode = 2
+min_value = -5000.0
+max_value = 5000.0
+accessibility_name = "RHYTHM_CHART_OFFSET"
+
+[node name="Difficulty" type="OptionButton" parent="BeatmapEditor"]
+layout_mode = 2
+accessibility_name = "CLASSIC_DIFFICULTY"
+fit_to_longest_item = false
+
+[node name="Train" type="Button" parent="BeatmapEditor"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "RHYTHM_CHART_PLAY"
+autowrap_mode = 3

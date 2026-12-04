@@ -14,6 +14,7 @@ const MicroshotTests = preload("res://tests/microshot_tests.gd")
 const TrackingTests = preload("res://tests/tracking_tests.gd")
 const AnalysisTests = preload("res://tests/sensitivity_analysis_tests.gd")
 const MapViewTests = preload("res://tests/map_view_tests.gd")
+const BeatmapTests = preload("res://tests/rhythm_beatmap_tests.gd")
 const BeatAnalysisTests = preload("res://tests/local_beat_analysis_tests.gd")
 const LocalAudioTests = preload("res://tests/local_audio_tests.gd")
 const ComparisonTests = preload("res://tests/sensitivity_comparison_tests.gd")
@@ -79,6 +80,7 @@ func _run() -> void:
 		"sensitivity/comparison-order": ComparisonTests.verify_order,
 		"rhythm/local-audio-formats-and-preview": LocalAudioTests.verify_audio.bind(self, directory),
 		"rhythm/beat-analysis-silence-and-variable-tempo": BeatAnalysisTests.verify_beats.bind(self),
+		"rhythm/beatmap-round-trip-and-difficulty": BeatmapTests.verify_chart,
 		"sensitivity/signed-errors-and-range": AnalysisTests.verify_analysis,
 		"maps/schema-and-transform": MapViewTests.verify_schema_and_view,
 		"maps/menu-selection-and-zoom": MapViewTests.verify_panel.bind(self, directory),
