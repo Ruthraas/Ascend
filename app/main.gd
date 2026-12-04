@@ -16,12 +16,12 @@ const MODULES: Dictionary[StringName, StringName] = {
 }
 
 const CLASSIC: StringName = &"classic_aim"
-const COMBAT_ARENA: PackedScene = preload("res://training/combat/combat_arena.tscn")
-const RHYTHM_ARENA: PackedScene = preload("res://training/aim/arena/rhythm_arena.tscn")
-const CUSTOM_ARENA: PackedScene = preload("res://training/aim/arena/custom_arena.tscn")
+const COMBAT_ARENA_PATH: String = "res://training/combat/combat_arena.tscn"
+const RHYTHM_ARENA_PATH: String = "res://training/aim/arena/rhythm_arena.tscn"
+const CUSTOM_ARENA_PATH: String = "res://training/aim/arena/custom_arena.tscn"
 const CustomAimPanel = preload("res://app/custom_aim_panel.gd")
 const CustomExercise = preload("res://training/custom/custom_exercise.gd")
-const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
+const ARENA_PATH: String = "res://training/aim/arena/arena_preview.tscn"
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const CrosshairPanel = preload("res://app/crosshair_panel.gd")
 const ClassicSetup = preload("res://app/classic_setup.gd")
@@ -178,7 +178,7 @@ func _start_dashboard_training(exercise: String) -> void:
 
 
 func _open_custom_session(config: CustomExercise) -> void:
-	var arena := CUSTOM_ARENA.instantiate()
+	var arena := (load(CUSTOM_ARENA_PATH) as PackedScene).instantiate()
 	arena.custom_config = config
 	arena.settings_directory = settings_panel.settings_directory
 	if get_tree().change_scene_to_node(arena) != OK:
@@ -196,7 +196,7 @@ func _open_rhythm_chart(stream: AudioStream, chart: RefCounted, track_id: String
 
 
 func _open_rhythm_session(bpm: int, stream: AudioStream = null, chart: RefCounted = null, track_id: String = "") -> void:
-	var arena := RHYTHM_ARENA.instantiate()
+	var arena := (load(RHYTHM_ARENA_PATH) as PackedScene).instantiate()
 	arena.bpm = bpm
 	arena.imported_stream = stream
 	arena.beatmap = chart
@@ -208,7 +208,7 @@ func _open_rhythm_session(bpm: int, stream: AudioStream = null, chart: RefCounte
 
 
 func _open_comparison(plan: Comparison) -> void:
-	var arena := ARENA.instantiate()
+	var arena := (load(ARENA_PATH) as PackedScene).instantiate()
 	arena.comparison = plan
 	arena.classic_config = ClassicConfig.create(Comparison.SECONDS, ClassicConfig.Difficulty.NORMAL, ClassicConfig.Exercise.BASIC, plan.seed_value)
 	arena.settings_directory = settings_panel.settings_directory
@@ -218,7 +218,7 @@ func _open_comparison(plan: Comparison) -> void:
 
 
 func _open_combat_session(mode: int, difficulty: int) -> void:
-	var arena := COMBAT_ARENA.instantiate()
+	var arena := (load(COMBAT_ARENA_PATH) as PackedScene).instantiate()
 	arena.combat_mode = mode
 	var exercise := ClassicConfig.Exercise.TRACKING if mode == arena.HEAD_TRACKING else ClassicConfig.Exercise.BASIC
 	arena.classic_config = ClassicConfig.create(30, difficulty, exercise)
@@ -228,7 +228,7 @@ func _open_combat_session(mode: int, difficulty: int) -> void:
 		push_error("Could not open Combat Aim.")
 
 func _open_crosshair_practice() -> void:
-	var arena := ARENA.instantiate()
+	var arena := (load(ARENA_PATH) as PackedScene).instantiate()
 	arena.settings_directory = settings_panel.settings_directory
 	arena.return_route = &"crosshair_lab"
 	if get_tree().change_scene_to_node(arena) != OK:
@@ -237,7 +237,7 @@ func _open_crosshair_practice() -> void:
 
 
 func _open_classic_session(config: ClassicConfig) -> void:
-	var arena := ARENA.instantiate()
+	var arena := (load(ARENA_PATH) as PackedScene).instantiate()
 	arena.classic_config = config
 	arena.settings_directory = settings_panel.settings_directory
 	if get_tree().change_scene_to_node(arena) != OK:
