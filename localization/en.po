@@ -713,3 +713,24 @@ msgstr "Reverse your strafe and fire as your speed crosses zero."
 
 msgid "COMBAT_OFF_WINDOW"
 msgstr "Shot outside the movement window"
+
+msgid "COMBAT_PEEK"
+msgstr "Peek Training"
+
+msgid "COMBAT_JIGGLE"
+msgstr "Jiggle Peek"
+
+msgid "COMBAT_WIDE"
+msgstr "Wide Swing"
+
+msgid "COMBAT_PEEK_HELP"
+msgstr "Start behind cover and expose the target before shooting."
+
+msgid "COMBAT_JIGGLE_HELP"
+msgstr "Take a short peek and shoot within 350 ms of exposure."
+
+msgid "COMBAT_WIDE_HELP"
+msgstr "Swing at least 2 m from cover and shoot while moving laterally."
+
+msgid "COMBAT_EXPOSURE"
+msgstr "Exposed: %.1f s"

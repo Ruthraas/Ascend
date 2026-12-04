@@ -713,3 +713,24 @@ msgstr "Inverta o strafe e atire quando sua velocidade passar por zero."
 
 msgid "COMBAT_OFF_WINDOW"
 msgstr "Disparo fora da janela de movimento"
+
+msgid "COMBAT_PEEK"
+msgstr "Peek Training"
+
+msgid "COMBAT_JIGGLE"
+msgstr "Jiggle Peek"
+
+msgid "COMBAT_WIDE"
+msgstr "Wide Swing"
+
+msgid "COMBAT_PEEK_HELP"
+msgstr "Comece atrás da cobertura e exponha o alvo antes de atirar."
+
+msgid "COMBAT_JIGGLE_HELP"
+msgstr "Faça uma saída curta e atire nos primeiros 350 ms de exposição."
+
+msgid "COMBAT_WIDE_HELP"
+msgstr "Saia pelo menos 2 m da cobertura e atire em movimento lateral."
+
+msgid "COMBAT_EXPOSURE"
+msgstr "Tempo exposto: %.1f s"
