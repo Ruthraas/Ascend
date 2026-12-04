@@ -1,8 +1,9 @@
 extends "res://training/aim/arena/arena_preview.gd"
 
 const MovementRule = preload("res://training/combat/movement_window.gd")
+const TriggerRule = preload("res://training/combat/trigger_rule.gd")
 const Exposure = preload("res://training/combat/peek_exposure.gd")
-const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP", "COMBAT_PLACEMENT_HELP", "COMBAT_HEAD_TRACKING_HELP"]
+const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP", "COMBAT_PLACEMENT_HELP", "COMBAT_HEAD_TRACKING_HELP", "COMBAT_TAP_HELP", "COMBAT_BURST_HELP", "COMBAT_SPRAY_HELP", "COMBAT_DISCIPLINE_HELP"]
 
 const PLACEMENT: int = 6
 const HEAD_TRACKING: int = 7
@@ -10,6 +11,7 @@ const HEAD_HEIGHT: float = 1.65
 
 var _reference_error := 0.0
 var _reference_samples := 0
+var _trigger := TriggerRule.new()
 var combat_mode: int
 var _exposure := Exposure.new()
 var _cover_ray := PhysicsRayQueryParameters3D.new()
@@ -26,6 +28,8 @@ func _ready() -> void:
 	super._ready()
 	player.horizontal_acceleration = 35.0
 	mouse_help.text = MODE_HELP[combat_mode]
+	if combat_mode == TriggerRule.SPRAY:
+		shooter.repeat_seconds = 0.1
 	if combat_mode == PLACEMENT:
 		for marker: Marker3D in target_positions.get_children():
 			marker.position.y = HEAD_HEIGHT
@@ -48,6 +52,7 @@ func _reset_run() -> void:
 	_exposure = Exposure.new()
 	_update_exposure_label()
 	_qualified.clear()
+	_trigger = TriggerRule.new()
 	super._reset_run()
 
 
@@ -55,6 +60,7 @@ func _set_gameplay(active: bool) -> void:
 	if not active:
 		_qualified.clear()
 		_movement = MovementRule.new()
+		_trigger = TriggerRule.new()
 		_exposure.observe(session.elapsed_usec(), false)
 	super._set_gameplay(active)
 
@@ -134,6 +140,11 @@ func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 	var now := session.elapsed_usec()
 	if _uses_cover():
 		_qualified[request.get_instance_id()] = _exposure.accepts(combat_mode, now, absf(player.position.x), absf(_lateral()))
+	elif combat_mode >= TriggerRule.ONE_TAP:
+		var aimed := false
+		if combat_mode == TriggerRule.DISCIPLINE and is_instance_valid(_active_target) and _active_target.is_active():
+			aimed = TrackingRun.aims_at(request.pose, _active_target.global_position, _active_target.sphere.radius)
+		_qualified[request.get_instance_id()] = _trigger.accepts(combat_mode, now, aimed)
 	elif _uses_reference():
 		_qualified[request.get_instance_id()] = true
 	else:
@@ -145,8 +156,15 @@ func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
 	_qualified.erase(result.request.get_instance_id())
 	if not qualified:
 		result.outcome = ShotEmitter.Outcome.MISS
+	if qualified and result.outcome == ShotEmitter.Outcome.HIT and combat_mode in [TriggerRule.BURST, TriggerRule.SPRAY]:
+		if aim_metrics.record(result):
+			_refresh_metrics()
+		shot_feedback.text = "ARENA_SHOT_HIT"
+		return
 	super._show_shot_feedback(result)
-	if not qualified:
+	if not qualified and combat_mode >= TriggerRule.ONE_TAP:
+		shot_feedback.text = "COMBAT_TRIGGER_INVALID"
+	elif not qualified:
 		shot_feedback.text = "COMBAT_OFF_WINDOW"
 
 

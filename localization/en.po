@@ -860,3 +860,30 @@ msgstr "Mean reference error: %.2f°"
 
 msgid "COMBAT_REFERENCE_EMPTY"
 msgstr "No reference samples"
+
+msgid "COMBAT_TAP"
+msgstr "One Tap"
+
+msgid "COMBAT_BURST"
+msgstr "Burst Control"
+
+msgid "COMBAT_SPRAY"
+msgstr "Spray Control"
+
+msgid "COMBAT_DISCIPLINE"
+msgstr "Trigger Discipline"
+
+msgid "COMBAT_TAP_HELP"
+msgstr "Space each shot by at least 280 ms."
+
+msgid "COMBAT_BURST_HELP"
+msgstr "Fire up to three shots, then pause before the next burst."
+
+msgid "COMBAT_SPRAY_HELP"
+msgstr "Hold to fire up to eight shots, then release and pause."
+
+msgid "COMBAT_DISCIPLINE_HELP"
+msgstr "Fire only while the crosshair is on an active target."
+
+msgid "COMBAT_TRIGGER_INVALID"
+msgstr "Shot outside the drill rule"
