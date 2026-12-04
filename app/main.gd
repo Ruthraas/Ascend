@@ -19,8 +19,10 @@ const CLASSIC: StringName = &"classic_aim"
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const ClassicSetup = preload("res://app/classic_setup.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
+const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
+@onready var history_panel: HistoryPanel = %HistoryPanel
 @onready var classic_setup: ClassicSetup = %ClassicSetup
 @onready var settings_panel: SettingsPanel = %SettingsPanel
 @onready var language_picker: OptionButton = %LanguagePicker
@@ -40,6 +42,7 @@ func _ready() -> void:
 		language_picker.set_item_metadata(language_picker.item_count - 1, code)
 	language_picker.item_selected.connect(_select_language)
 	settings_panel.locale_changed.connect(_update_language_picker)
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
 	_update_language_picker(TranslationServer.get_locale())
 
 	var route_group := ButtonGroup.new()
@@ -71,7 +74,10 @@ func _open_route(route: StringName) -> void:
 	dashboard.visible = route == HOME
 	settings_panel.visible = route == &"settings"
 	classic_setup.visible = route == CLASSIC
-	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible
+	history_panel.visible = route == &"performance"
+	if history_panel.visible:
+		history_panel.show_history(settings_panel.settings_directory)
+	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible and not history_panel.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]

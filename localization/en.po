@@ -278,3 +278,30 @@ msgstr "Accuracy: %.1f%%"
 
 msgid "CLASSIC_NO_SHOTS"
 msgstr "Accuracy unavailable (no shots)"
+
+msgid "HISTORY_ALL_EXERCISES"
+msgstr "All exercises"
+
+msgid "HISTORY_ALL_DIFFICULTIES"
+msgstr "All difficulties"
+
+msgid "HISTORY_BESTS_ONLY"
+msgstr "Personal bests only"
+
+msgid "HISTORY_EMPTY"
+msgstr "Finish a Classic Aim session to see it here."
+
+msgid "HISTORY_NO_MATCHES"
+msgstr "No sessions match these filters."
+
+msgid "HISTORY_BEST"
+msgstr "Personal best"
+
+msgid "HISTORY_SESSION_DETAILS"
+msgstr "%s UTC · %.1f / %d s"
+
+msgid "HISTORY_MORE"
+msgstr "Show more"
+
+msgid "HISTORY_BESTS_HELP"
+msgstr "Personal bests compare full sessions of the same game, exercise, difficulty and duration."
