@@ -163,10 +163,24 @@ jobs:
           ./packaging/windows/Build-Installer.ps1 -Iscc $iscc -Executable candidate/Ascend.exe -Version $env:ASCEND_INSTALLER_VERSION -OutputDirectory build/installer
           ./packaging/windows/Test-Installer.ps1 -Iscc $iscc -Executable candidate/Ascend.exe
 
+      - name: Record SHA-256 for the tested Windows executables
+        shell: pwsh
+        run: |
+          $installer = Get-Item -LiteralPath "build/installer/Ascend-${env:ASCEND_INSTALLER_VERSION}-windows-x64-setup.exe" -ErrorAction Stop
+          $files = @(Get-Item -LiteralPath candidate/Ascend.exe -ErrorAction Stop) + @($installer)
+          $checksums = foreach ($file in $files) {
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            '{0}  {1}' -f $hash, $file.Name
+          }
+          $checksums | Set-Content -LiteralPath build/installer/SHA256SUMS.txt -Encoding ascii
+          Get-Content -LiteralPath build/installer/SHA256SUMS.txt
+
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: Ascend-windows-x64-installer
-          path: build/installer/*.exe
+          path: |
+            build/installer/*.exe
+            build/installer/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
