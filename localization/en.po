@@ -842,3 +842,21 @@ msgstr "Immortal"
 
 msgid "UI_RANK_RADIANT"
 msgstr "Radiant"
+
+msgid "COMBAT_PLACEMENT"
+msgstr "Crosshair Placement"
+
+msgid "COMBAT_HEAD_TRACKING"
+msgstr "Head Tracking"
+
+msgid "COMBAT_PLACEMENT_HELP"
+msgstr "Move between reference points and keep your crosshair at head height."
+
+msgid "COMBAT_HEAD_TRACKING_HELP"
+msgstr "Follow the moving head-height reference with the crosshair."
+
+msgid "COMBAT_REFERENCE_ERROR"
+msgstr "Mean reference error: %.2f°"
+
+msgid "COMBAT_REFERENCE_EMPTY"
+msgstr "No reference samples"

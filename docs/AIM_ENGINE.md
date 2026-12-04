@@ -95,3 +95,5 @@ São exigidas 12 amostras com pelo menos três erros assinados cada. A regra com
 A arena usa aceleração horizontal própria. Strafe pontua com velocidade lateral de pelo menos 2,5 m/s. Parar e atirar exige velocidade de até 0,5 m/s dentro de 400 ms após um strafe. Deadzoning exige a mesma velocidade em até 180 ms após inverter a direção ainda em movimento. O disparo precisa acontecer com o jogador no chão. Essas janelas pertencem ao simulador Ascend.
 
 Peek Training usa cobertura original, com tempo exposto contado pela linha de visão até o centro do alvo. Jiggle Peek exige saída lateral de até 1,65 m e acerto nos primeiros 350 ms de exposição. Wide Swing exige pelo menos 2 m de deslocamento e 2,5 m/s laterais.
+
+Crosshair Placement alterna referências a 1,65 m; Head Tracking move uma referência lateralmente na mesma altura. O HUD mostra o desvio angular médio durante a captura do mouse.

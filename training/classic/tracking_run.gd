@@ -1,4 +1,4 @@
-﻿extends RefCounted
+extends RefCounted
 
 const Config = preload("res://training/classic/classic_session_config.gd")
 const ANGULAR_SPEED: Dictionary[Config.Difficulty, float] = {
@@ -7,6 +7,7 @@ const ANGULAR_SPEED: Dictionary[Config.Difficulty, float] = {
 	Config.Difficulty.HARD: 2.3,
 }
 
+var vertical_amplitude: float = 0.65
 var on_target_usec: int = 0
 var _speed: float
 var _last_sample_usec: int = 0
@@ -25,7 +26,7 @@ func reset() -> void:
 
 func position_at(elapsed_usec: int) -> Vector3:
 	var phase := float(elapsed_usec) / 1_000_000.0 * _speed
-	return Vector3(3.0 * sin(phase), 1.65 + 0.65 * sin(2.0 * phase), -6.0)
+	return Vector3(3.0 * sin(phase), 1.65 + vertical_amplitude * sin(2.0 * phase), -6.0)
 
 
 func sample(elapsed_usec: int, on_target: bool) -> void:

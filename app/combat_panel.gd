@@ -2,7 +2,7 @@ extends GridContainer
 
 signal drill_requested(mode: int)
 
-const MODES := ["COMBAT_STRAFE", "COMBAT_STOP", "COMBAT_DEADZONE", "COMBAT_PEEK", "COMBAT_JIGGLE", "COMBAT_WIDE"]
+const MODES := ["COMBAT_STRAFE", "COMBAT_STOP", "COMBAT_DEADZONE", "COMBAT_PEEK", "COMBAT_JIGGLE", "COMBAT_WIDE", "COMBAT_PLACEMENT", "COMBAT_HEAD_TRACKING"]
 
 
 func _ready() -> void:

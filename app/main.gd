@@ -190,7 +190,8 @@ func _open_comparison(plan: Comparison) -> void:
 func _open_combat_session(mode: int) -> void:
 	var arena := COMBAT_ARENA.instantiate()
 	arena.combat_mode = mode
-	arena.classic_config = ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL)
+	var exercise := ClassicConfig.Exercise.TRACKING if mode == arena.HEAD_TRACKING else ClassicConfig.Exercise.BASIC
+	arena.classic_config = ClassicConfig.create(30, ClassicConfig.Difficulty.NORMAL, exercise)
 	arena.settings_directory = settings_panel.settings_directory
 	if get_tree().change_scene_to_node(arena) != OK:
 		arena.free()
