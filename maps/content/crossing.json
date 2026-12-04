@@ -10,6 +10,6 @@
     {"id":"passage","category":"callout","label_key":"MAP_POINT_PASSAGE","point":[322,230]},
     {"id":"site_s","category":"site","label_key":"MAP_POINT_OUTPOST","point":[152,344]},
     {"id":"ramp","category":"spot","label_key":"MAP_POINT_RAMP","point":[514,256],"agent":"flint","situation":"attack"},
-    {"id":"choke","category":"smoke","label_key":"MAP_POINT_CROSSING","point":[410,231],"agent":"cobalt","situation":"attack"}
+    {"id":"choke","category":"smoke","label_key":"MAP_POINT_CROSSING","guide_key":"MAP_GUIDE_CROSSING","point":[410,231],"agent":"cobalt","situation":"attack"}
   ]
 }

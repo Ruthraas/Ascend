@@ -23,3 +23,5 @@ Ao editar o inventário, registre o caminho do recurso, sua autoria ou titular, 
 Átrio e Travessia são plantas originais criadas para o Ascend na #48. Os arquivos-fonte são `maps/content/atrium.json` e `maps/content/crossing.json`. Ambos usam retângulos, pontos e nomes próprios. A renderização usa primitivas do Godot e não inclui imagens de terceiros.
 
 Os marcadores de Átrio e Travessia são dados originais da #49, armazenados nas mesmas plantas. As traduções estão em `localization/en.po` e `localization/pt_BR.po`. Cobalto, Sílex, Radar e Bastião são agentes fictícios de treino identificados pelo papel tático. Marcadores sem agente ou situação são gerais e continuam visíveis sob esses filtros.
+
+Os seis guias da #50 foram escritos para as plantas originais. Selecione um ponto no mapa ou use a lista de marcadores pelo teclado. Os textos localizados abordam rota, plant, posicionamento, ângulos, pós-plant e retake.

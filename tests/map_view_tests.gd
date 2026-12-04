@@ -45,8 +45,20 @@ static func verify_panel(tree: SceneTree, directory: String) -> bool:
 	var panel := menu.get_node("%MapPanel")
 	var passed: bool = panel.visible and not menu.unavailable.visible and panel.selector.item_count == 2
 	passed = passed and panel.canvas.displayed.size() == 8
+	(panel.marker_list.get_child(0) as Button).pressed.emit()
+	passed = passed and panel.guide_body.is_visible_in_tree() and panel.guide_body.text == panel.tr(&"MAP_GUIDE_GALLERY")
+	var marker: Dictionary = panel.canvas.displayed[1]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = panel.canvas.view.screen_at(marker.position)
+	click.pressed = true
+	panel.canvas._gui_input(click)
+	click.pressed = false
+	panel.canvas._gui_input(click)
+	passed = passed and panel.canvas.selected_marker == "site_e" and panel.guide_body.text == panel.tr(&"MAP_GUIDE_ATRIUM_SITE")
 	panel.category.select(5)
 	panel.category.item_selected.emit(5)
+	passed = passed and not panel.guide_body.visible
 	passed = passed and panel.canvas.displayed.size() == 1 and panel.canvas.displayed[0].id == "entry"
 	panel.agent.select(2)
 	panel.agent.item_selected.emit(2)

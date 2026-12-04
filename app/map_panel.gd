@@ -9,12 +9,15 @@ var _maps: Array[Layout] = []
 @onready var category: OptionButton = $Filters/Category
 @onready var agent: OptionButton = $Filters/Agent
 @onready var situation: OptionButton = $Filters/Situation
-@onready var marker_list: Label = $MarkerList
+@onready var marker_list: VBoxContainer = $MarkerList
+@onready var guide_title: Label = $GuideTitle
+@onready var guide_body: Label = $GuideBody
 @onready var canvas = $MapCanvas
 
 
 func _ready() -> void:
 	selector.item_selected.connect(_choose_map)
+	canvas.marker_chosen.connect(_show_marker)
 	_setup_filter(category, "MAP_ALL_CATEGORIES", Annotations.CATEGORIES)
 	_setup_filter(agent, "MAP_ALL_AGENTS", Annotations.AGENTS)
 	_setup_filter(situation, "MAP_ALL_SITUATIONS", Annotations.SITUATIONS)
@@ -36,6 +39,7 @@ func open() -> void:
 
 
 func _choose_map(index: int) -> void:
+	canvas.select_marker("")
 	canvas.load_map(_maps[index])
 	refresh_language()
 
@@ -55,7 +59,30 @@ func refresh_language() -> void:
 	var map := _maps[selector.selected]
 	var items := Annotations.filter(map.annotations, category.get_selected_metadata(), agent.get_selected_metadata(), situation.get_selected_metadata())
 	canvas.show_annotations(items)
-	var lines := PackedStringArray()
+	for child: Node in marker_list.get_children():
+		marker_list.remove_child(child)
+		child.queue_free()
+	$MarkerEmpty.visible = items.is_empty()
 	for marker: Dictionary in items:
-		lines.append("%s · %s" % [tr(Annotations.CATEGORIES[marker.category]), tr(marker.label_key)])
-	marker_list.text = tr(&"MAP_NO_MATCHES") if lines.is_empty() else "\n".join(lines)
+		var button := Button.new()
+		button.custom_minimum_size.y = 44
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.text = "%s · %s" % [tr(Annotations.CATEGORIES[marker.category]), tr(marker.label_key)]
+		button.pressed.connect(_show_marker.bind(marker.id))
+		marker_list.add_child(button)
+	_show_marker(canvas.selected_marker)
+
+
+func _show_marker(id: String) -> void:
+	for marker: Dictionary in canvas.displayed:
+		if marker.id == id:
+			canvas.select_marker(id)
+			guide_title.text = tr(marker.label_key)
+			guide_body.text = tr(marker.guide_key) if not marker.guide_key.is_empty() else tr(Annotations.CATEGORIES[marker.category])
+			guide_title.show()
+			guide_body.show()
+			return
+	canvas.select_marker("")
+	guide_title.hide()
+	guide_body.hide()

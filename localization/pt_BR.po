@@ -144,6 +144,24 @@ msgstr "Canto da rampa"
 msgid "MAP_POINT_CROSSING"
 msgstr "Gargalo da travessia"
 
+msgid "MAP_GUIDE_GALLERY"
+msgstr "Rota: comece na galeria superior, atravesse a passagem central e termine no bombsite leste. Pare em cada entrada e confira os dois lados."
+
+msgid "MAP_GUIDE_ATRIUM_SITE"
+msgstr "Plant: escolha um ponto dentro do bombsite que a equipe consiga cobrir da entrada. Confira se o caminho de volta continua livre."
+
+msgid "MAP_GUIDE_LEDGE"
+msgstr "Posicionamento: recue da abertura e escolha um ângulo para segurar. Ao revelar sua posição, mude a linha de visão."
+
+msgid "MAP_GUIDE_NARROW"
+msgstr "Ângulos: desloque-se lateralmente em passos curtos para abrir uma parte da passagem por vez. Mantenha a mira na altura da cabeça."
+
+msgid "MAP_GUIDE_COLUMN"
+msgstr "Pós-plant: monte duas linhas de visão de posições diferentes. Combine quem observa a entrada e quem observa o objetivo."
+
+msgid "MAP_GUIDE_CROSSING"
+msgstr "Retake: reagrupe antes do gargalo. Limpem juntos os cantos próximos e avancem ao bombsite enquanto alguém cobre a passagem."
+
 msgid "NAV_COMPETITIVE_ACADEMY"
 msgstr "Competitive Academy"
 

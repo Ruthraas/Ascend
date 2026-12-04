@@ -144,6 +144,24 @@ msgstr "Ramp corner"
 msgid "MAP_POINT_CROSSING"
 msgstr "Crossing choke"
 
+msgid "MAP_GUIDE_GALLERY"
+msgstr "Route: start at the upper gallery, cross the central passage and finish at the east site. Stop at each doorway and check both sides."
+
+msgid "MAP_GUIDE_ATRIUM_SITE"
+msgstr "Plant: choose a spot inside the site that the team can cover from the entrance. Check that your return path stays open."
+
+msgid "MAP_GUIDE_LEDGE"
+msgstr "Positioning: stand back from the opening and pick one angle to hold. After revealing your position, move to a different line of sight."
+
+msgid "MAP_GUIDE_NARROW"
+msgstr "Angles: move sideways in small steps and reveal one section of the opening at a time. Keep the crosshair at head height."
+
+msgid "MAP_GUIDE_COLUMN"
+msgstr "Post-plant: set two lines of sight toward the site from separate positions. Agree on who watches the approach and who watches the objective."
+
+msgid "MAP_GUIDE_CROSSING"
+msgstr "Retake: regroup before the choke. Clear the near corners together, then move toward the site while a teammate covers the passage."
+
 msgid "NAV_COMPETITIVE_ACADEMY"
 msgstr "Competitive Academy"
 
