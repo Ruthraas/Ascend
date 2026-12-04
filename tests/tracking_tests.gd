@@ -51,17 +51,23 @@ static func verify_menu(tree: SceneTree, directory: String) -> bool:
 	await tree.scene_changed
 
 	var arena := tree.current_scene
+	var passed: bool = arena.classic_config.exercise == Config.Exercise.TRACKING
+	# Headless physics ticks can run without advancing the wall clock.
+	var time_usec: Array[int] = [0]
+	arena.session._clock = func() -> int: return time_usec[0]
+	arena.restart_session()
 	await tree.physics_frame
 	await tree.physics_frame
 	var target := arena.target_pool.get_child(0) as Target
 	var initial := target.position
-	var passed: bool = arena.classic_config.exercise == Config.Exercise.TRACKING
 	passed = passed and target.is_active() and not arena.shooter.accepting_input
+	time_usec[0] += 100_000
 	await tree.physics_frame
 	await tree.physics_frame
 	passed = passed and target.position.distance_to(initial) > 0.001
 	arena.pause_session()
 	var paused_position := target.position
+	time_usec[0] += 100_000
 	await tree.physics_frame
 	await tree.physics_frame
 	passed = passed and target.position == paused_position and arena.tracking_readout.is_visible_in_tree()
