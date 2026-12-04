@@ -270,6 +270,54 @@ corner_radius_top_right = 3
 corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
 
+[sub_resource type="StyleBoxFlat" id="dashboard_primary"]
+content_margin_left = 10.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 10.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+bg_color = Color(0.85098, 0.15294, 0.27451, 1)
+border_color = Color(1.00000, 0.21176, 0.34510, 1)
+
+[sub_resource type="StyleBoxFlat" id="dashboard_primaryHover"]
+content_margin_left = 10.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 10.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+bg_color = Color(0.72941, 0.12941, 0.23922, 1)
+border_color = Color(1.00000, 0.32157, 0.42745, 1)
+
+[sub_resource type="StyleBoxFlat" id="dashboard_primaryPressed"]
+content_margin_left = 10.0
+border_width_left = 1
+content_margin_top = 6.0
+border_width_top = 1
+content_margin_right = 10.0
+border_width_right = 1
+content_margin_bottom = 6.0
+border_width_bottom = 1
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+bg_color = Color(0.66275, 0.11373, 0.21176, 1)
+border_color = Color(0.85098, 0.15294, 0.27451, 1)
+
 [resource]
 default_font = ExtResource("inter")
 default_font_size = 15
@@ -346,3 +394,10 @@ VScrollBar/styles/scroll_focus = SubResource("scroll")
 VScrollBar/styles/grabber = SubResource("scroll_thumb")
 VScrollBar/styles/grabber_highlight = SubResource("scroll_thumb")
 VScrollBar/styles/grabber_pressed = SubResource("scroll_thumb")
+DashboardPlay/base_type = &"Button"
+DashboardPlay/constants/icon_max_width = 16
+DashboardPlay/constants/h_separation = 6
+DashboardPlay/styles/normal = SubResource("dashboard_primary")
+DashboardPlay/styles/hover = SubResource("dashboard_primaryHover")
+DashboardPlay/styles/pressed = SubResource("dashboard_primaryPressed")
+DashboardPlay/styles/hover_pressed = SubResource("dashboard_primaryPressed")

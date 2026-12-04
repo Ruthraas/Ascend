@@ -136,7 +136,9 @@ func _build_layout() -> void:
 	_routine_columns.add_child(daily_copy)
 	_label(daily_copy, "UI_ROUTINE_NAME", 21)
 	_label(daily_copy, "UI_ROUTINE_TIME", 13, true)
-	_routine_start = _button(daily_copy, "UI_START_ROUTINE", "play", true)
+	_routine_start = _play_button("UI_START_ROUTINE")
+	_routine_start.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	daily_copy.add_child(_routine_start)
 	_routine_start.pressed.connect(func() -> void: quick_requested.emit(_next_routine))
 	_ring = _plot(_routine_columns, Plot.Kind.RING, 112)
 	_ring.custom_minimum_size.x = 128
@@ -208,10 +210,22 @@ func _build_layout() -> void:
 	quick.add_child(_quick)
 	for entry: Array in [["gridshot", "classic_aim"], ["microshot", "microshot"], ["tracking", "tracking"], ["random", "random"]]:
 		var tile := _card(_quick)
-		_section(tile, entry[1], EXERCISES.get(entry[0], "UI_RANDOM"))
-		_label(tile, "UI_QUICK_" + str(entry[0]).to_upper(), 13, true)
-		var launch := _button(tile, "UI_START", "play", true)
-		launch.size_flags_horizontal = Control.SIZE_SHRINK_END
+		var tile_row := HBoxContainer.new()
+		tile_row.add_theme_constant_override("separation", 10)
+		tile.add_child(tile_row)
+		var copy := VBoxContainer.new()
+		copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		copy.add_theme_constant_override("separation", 4)
+		tile_row.add_child(copy)
+		var title: String = EXERCISES.get(entry[0], "UI_RANDOM")
+		_section(copy, entry[1], title)
+		_label(copy, "UI_QUICK_" + str(entry[0]).to_upper(), 13, true)
+		var launch := _play_button()
+		launch.custom_minimum_size.x = 44
+		launch.size_flags_vertical = Control.SIZE_SHRINK_END
+		launch.tooltip_text = title
+		launch.accessibility_name = title
+		tile_row.add_child(launch)
 		launch.pressed.connect(_launch_quick.bind(entry[0]))
 
 	var history := _card(self)
@@ -327,12 +341,11 @@ func _plot(parent: Control, kind: Plot.Kind, minimum_height: float) -> Plot:
 	return plot
 
 
-func _button(parent: Control, title: String, icon: String, primary: bool) -> Button:
+func _play_button(title: String = "") -> Button:
 	var button := Button.new()
 	button.text = title
-	button.icon = load("res://assets/ascend/%s.svg" % icon)
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.icon = preload("res://assets/ascend/play.svg")
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if title.is_empty() else HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size.y = 44
-	button.theme_type_variation = &"PrimaryButton" if primary else &"Button"
-	parent.add_child(button)
+	button.theme_type_variation = &"DashboardPlay"
 	return button
