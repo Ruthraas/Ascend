@@ -25,7 +25,7 @@ static func verify_route(tree: SceneTree, directory: String) -> bool:
 		menu.free()
 		return false
 	await tree.scene_changed
-	(menu.combat_panel.get_child(2) as Button).pressed.emit()
+	(menu.combat_panel.find_child("COMBAT_DEADZONE", true, false) as Button).pressed.emit()
 	if tree.current_scene != null:
 		tree.unload_current_scene()
 		return false
