@@ -204,6 +204,7 @@ func _save_session_result() -> void:
 		"duration_seconds": duration_seconds,
 		"elapsed_usec": session.elapsed_usec(),
 		"finished_at_unix": int(Time.get_unix_time_from_system()),
+		"finished_on_local": Time.get_date_string_from_system(),
 		"metrics": metrics,
 	}
 	var error := SessionHistory.new(settings_directory.path_join("session_history")).save(record)

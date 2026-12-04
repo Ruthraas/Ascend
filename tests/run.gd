@@ -12,6 +12,7 @@ const AimMetricsTests = preload("res://tests/aim_metrics_tests.gd")
 const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const MicroshotTests = preload("res://tests/microshot_tests.gd")
 const TrackingTests = preload("res://tests/tracking_tests.gd")
+const DashboardTests = preload("res://tests/dashboard_tests.gd")
 const HistoryPanelTests = preload("res://tests/history_panel_tests.gd")
 const SessionHistoryTests = preload("res://tests/session_history_tests.gd")
 const GridshotTests = preload("res://tests/gridshot_tests.gd")
@@ -64,6 +65,7 @@ func _run() -> void:
 		"history/migrate-retry-and-partial-write": SessionHistoryTests.verify_store.bind(directory),
 		"history/filters-order-and-personal-bests": HistoryPanelTests.verify_history.bind(self, directory),
 		"history/chart-units-and-gaps": HistoryPanelTests.verify_series,
+		"dashboard/routine-recommendation-and-shortcut": DashboardTests.verify_dashboard.bind(self, directory),
 	}
 	var failures := 0
 	for name: String in cases:

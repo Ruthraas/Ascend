@@ -26,6 +26,14 @@ func _ready() -> void:
 	$Start.pressed.connect(_start)
 
 
+func select_preset(mode: String, level: String, seconds: int) -> void:
+	var mode_id: int = Config.Exercise.get(mode.to_upper(), Config.Exercise.GRIDSHOT)
+	var level_id: int = Config.Difficulty.get(level.to_upper(), Config.Difficulty.NORMAL)
+	exercise.select(exercise.get_item_index(mode_id))
+	difficulty.select(difficulty.get_item_index(level_id))
+	duration.value = clampi(seconds, Config.MIN_DURATION_SECONDS, Config.MAX_DURATION_SECONDS)
+
+
 func _start() -> void:
 	duration.apply()
 	var config := Config.create(int(duration.value), difficulty.get_selected_id(), exercise.get_selected_id(), randi())
