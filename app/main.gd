@@ -20,6 +20,7 @@ const COMBAT_ARENA: PackedScene = preload("res://training/combat/combat_arena.ts
 const RHYTHM_ARENA: PackedScene = preload("res://training/aim/arena/rhythm_arena.tscn")
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
+const CrosshairPanel = preload("res://app/crosshair_panel.gd")
 const ClassicSetup = preload("res://app/classic_setup.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
 const RhythmMetronome = preload("res://app/rhythm_metronome.gd")
@@ -28,6 +29,7 @@ const SensitivityPanel = preload("res://app/sensitivity_panel.gd")
 const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
+@onready var crosshair_panel: CrosshairPanel = %CrosshairPanel
 @onready var map_panel = %MapPanel
 @onready var combat_panel = %CombatPanel
 @onready var sensitivity_panel: SensitivityPanel = %SensitivityPanel
@@ -53,6 +55,7 @@ func _ready() -> void:
 		language_picker.set_item_metadata(language_picker.item_count - 1, code)
 	language_picker.item_selected.connect(_select_language)
 	settings_panel.locale_changed.connect(_update_language_picker)
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: crosshair_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: map_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: sensitivity_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: rhythm_metronome.refresh_language())
@@ -86,6 +89,7 @@ func _ready() -> void:
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: dashboard.refresh_language())
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
 	classic_setup.session_requested.connect(_open_classic_session)
+	crosshair_panel.practice_requested.connect(_open_crosshair_practice)
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
 	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
 	rhythm_metronome.get_node("%LocalAudio").chart_requested.connect(_open_rhythm_chart)
@@ -121,7 +125,11 @@ func _open_route(route: StringName) -> void:
 	if map_panel.visible:
 		map_panel.open()
 	combat_panel.visible = route == &"combat_aim"
-	unavailable.visible = route != HOME and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
+
+	crosshair_panel.visible = route == &"crosshair_lab"
+	if crosshair_panel.visible:
+		crosshair_panel.open(settings_panel.settings_directory)
+	unavailable.visible = route != HOME and not crosshair_panel.visible and not combat_panel.visible and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
 	for key: StringName in _buttons:
@@ -196,6 +204,14 @@ func _open_combat_session(mode: int) -> void:
 	if get_tree().change_scene_to_node(arena) != OK:
 		arena.free()
 		push_error("Could not open Combat Aim.")
+
+func _open_crosshair_practice() -> void:
+	var arena := ARENA.instantiate()
+	arena.settings_directory = settings_panel.settings_directory
+	arena.return_route = &"crosshair_lab"
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		crosshair_panel.message.text = "CLASSIC_LAUNCH_ERROR"
 
 
 func _open_classic_session(config: ClassicConfig) -> void:

@@ -30,6 +30,7 @@ const HistoryPanelTests = preload("res://tests/history_panel_tests.gd")
 const SessionHistoryTests = preload("res://tests/session_history_tests.gd")
 const MetronomeTests = preload("res://tests/metronome_tests.gd")
 const RhythmPlaybackTests = preload("res://tests/rhythm_playback_tests.gd")
+const CrosshairTests = preload("res://tests/crosshair_tests.gd")
 const GridshotTests = preload("res://tests/gridshot_tests.gd")
 const FIXTURES: String = "res://tests/fixtures"
 const PROFILES: String = FIXTURES + "/profiles"
@@ -48,6 +49,8 @@ func _run() -> void:
 
 	var directory := scratch.get_current_dir()
 	var cases: Dictionary[String, Callable] = {
+		"crosshair/geometry-scale-and-contrast": CrosshairTests.verify_geometry,
+		"crosshair/preset-round-trip-and-practice": CrosshairTests.verify_practice.bind(self, directory),
 		"settings/defaults": _defaults.bind(directory),
 		"settings/round-trip": _round_trip.bind(directory),
 		"settings/recovery": _recovery.bind(directory),

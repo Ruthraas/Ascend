@@ -17,3 +17,7 @@ A sidebar e o cabeçalho preservam as rotas existentes. Os recursos de tema em `
 O dashboard usa apenas sessões locais. A precisão pondera acertos por disparos. Reação e variabilidade são médias das amostras disponíveis por sessão. As barras mostram minutos registrados por dia. Os atalhos iniciam sessões existentes de 30 segundos na dificuldade normal. A sequência educacional aparece sem atribuição enquanto o progresso da academia não estiver disponível.
 
 O HUD de treino usa o painel ArenaHud com cronômetro em rosa. Durante a sessão ele fica no canto; a pausa e os resultados centralizam o painel sobre uma camada escura. As salas usam materiais grafite e demarcações em vermelho. Os alvos têm emissão discreta para manter contraste com a arena.
+
+## Crosshair Lab
+
+Escolha uma das três predefinições e edite cor, espessura, comprimento, espaçamento, contorno e ponto central. **Salvar e ativar predefinição** grava e aplica à arena. **Salvar e testar no treino** abre a arena e oferece retorno ao laboratório ao pausar. A prévia e o treino usam a mesma geometria em pixels de interface, centralizada na área disponível. O contorno escolhe branco ou preto pelo contraste com a cor dos traços. A prévia mostra superfícies clara e escura para comparar a legibilidade.
