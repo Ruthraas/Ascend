@@ -17,6 +17,7 @@ const MODULES: Dictionary[StringName, StringName] = {
 
 const CLASSIC: StringName = &"classic_aim"
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
+const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const ClassicSetup = preload("res://app/classic_setup.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
 const Dashboard = preload("res://app/dashboard.gd")
@@ -35,6 +36,7 @@ const SettingsPanel = preload("res://app/settings_panel.gd")
 @onready var unavailable: Label = %Unavailable
 @onready var route_scroll: ScrollContainer = %RouteScroll
 
+var initial_route: StringName = HOME
 var _buttons: Dictionary[StringName, Button] = {}
 var _active_route: StringName = HOME
 
@@ -66,7 +68,8 @@ func _ready() -> void:
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: dashboard.refresh_language())
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
 	classic_setup.session_requested.connect(_open_classic_session)
-	_open_route(HOME)
+	sensitivity_panel.comparison_requested.connect(_open_comparison)
+	_open_route(initial_route)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -100,6 +103,16 @@ func _open_route(route: StringName) -> void:
 func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:
 	_open_route(CLASSIC)
 	classic_setup.select_preset(exercise, difficulty, duration)
+
+
+func _open_comparison(plan: Comparison) -> void:
+	var arena := ARENA.instantiate()
+	arena.comparison = plan
+	arena.classic_config = ClassicConfig.create(Comparison.SECONDS, ClassicConfig.Difficulty.NORMAL, ClassicConfig.Exercise.BASIC, plan.seed_value)
+	arena.settings_directory = settings_panel.settings_directory
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		sensitivity_panel.show_comparison_error()
 
 
 func _open_classic_session(config: ClassicConfig) -> void:

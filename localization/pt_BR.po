@@ -386,3 +386,45 @@ msgstr "Informe uma sensibilidade positiva e um DPI inteiro dentro dos limites."
 
 msgid "SENS_LAB_INVALID_TARGET"
 msgstr "Confira os valores de origem e informe um DPI inteiro válido no destino."
+
+msgid "TRIAL_SHORT"
+msgstr "Flicks curtos"
+
+msgid "TRIAL_LONG"
+msgstr "Flicks longos"
+
+msgid "TRIAL_MICRO"
+msgstr "Microajustes"
+
+msgid "TRIAL_SAMPLE"
+msgstr "Amostra %d/%d · %s · repetição %d · sensibilidade %s"
+
+msgid "TRIAL_AIM_HELP"
+msgstr "Clique para capturar o mouse e acerte os alvos a partir da posição inicial."
+
+msgid "TRIAL_EXIT"
+msgstr "Encerrar comparação"
+
+msgid "TRIAL_RETRY"
+msgstr "Tentar salvar novamente"
+
+msgid "TRIAL_NEXT"
+msgstr "Próxima amostra"
+
+msgid "TRIAL_DONE"
+msgstr "Voltar ao Sensitivity Lab"
+
+msgid "TRIAL_START"
+msgstr "Iniciar comparação de sensibilidade"
+
+msgid "TRIAL_PLAN"
+msgstr "Testa 90% e 110% da sensibilidade de origem. Cada configuração repete flicks curtos, longos e microajustes duas vezes, por 10 segundos cada."
+
+msgid "TRIAL_HISTORY"
+msgstr "Amostras recentes de comparação"
+
+msgid "TRIAL_EMPTY"
+msgstr "Nenhuma amostra de comparação salva."
+
+msgid "TRIAL_INVALID"
+msgstr "Informe sensibilidade e DPI válidos de VALORANT para iniciar."

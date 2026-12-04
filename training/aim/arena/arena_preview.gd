@@ -11,6 +11,7 @@ const FPSPlayer = preload("res://training/aim/player/fps_player.gd")
 const ShotEmitter = preload("res://training/aim/player/shot_emitter.gd")
 const Target = preload("res://training/aim/targets/training_target.gd")
 const TargetPool = preload("res://training/aim/targets/target_pool.gd")
+const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const SessionHistory = preload("res://storage/session_history.gd")
 const SessionClock = preload("res://training/aim/session/session_clock.gd")
 const Settings = preload("res://storage/settings_store.gd")
@@ -19,6 +20,10 @@ const USEC_PER_SECOND: int = 1_000_000
 
 @export_range(1, 3600, 1) var duration_seconds: int = 30
 
+var comparison: Comparison
+var _trial_record: Dictionary = {}
+var _trial_saved := false
+var _trial_yaw: float
 var classic_config: ClassicConfig
 var settings_directory: String = "user://"
 var session_time_source: Callable
@@ -53,6 +58,8 @@ var _shown_seconds: int = -1
 @onready var tracking_readout: Label = %TrackingReadout
 @onready var accuracy_readout: Label = %ClassicAccuracy
 @onready var restart_button: Button = %SessionRestart
+@onready var trial_readout: Label = %TrialReadout
+@onready var trial_next: Button = %TrialNext
 @onready var menu_button: Button = %SessionMenu
 @onready var finish_button: Button = %SessionFinish
 
@@ -86,11 +93,19 @@ func _ready() -> void:
 	finish_button.pressed.connect(session.finish)
 	restart_button.pressed.connect(restart_session)
 	menu_button.pressed.connect(_return_to_menu)
+	trial_next.pressed.connect(_advance_trial)
 	_apply_preferences()
+	if comparison != null:
+		player.set_physics_process(false)
+		mouse_help.text = "TRIAL_AIM_HELP"
+		menu_button.text = "TRIAL_EXIT"
 	if classic_config != null:
 		duration_seconds = classic_config.duration_seconds
 		score_label.visible = _tracking == null
-	start_session()
+	if comparison != null:
+		_prepare_trial()
+	else:
+		start_session()
 
 
 func _apply_preferences() -> void:
@@ -103,6 +118,7 @@ func _apply_preferences() -> void:
 	if profile == null:
 		push_warning("VALORANT profile unavailable. The preview uses the camera defaults.")
 		return
+	_trial_yaw = profile.yaw_degrees_per_count
 	var preferences := profile.settings_store(settings_directory).load_settings()
 	if camera.apply_profile(profile, preferences) != OK:
 		push_warning("VALORANT camera preferences could not be applied. Trying the profile defaults.")
@@ -118,6 +134,10 @@ func start_session() -> void:
 
 
 func restart_session() -> void:
+	if comparison != null:
+		if session.state != SessionClock.State.FINISHED:
+			_prepare_trial()
+		return
 	camera.release_mouse()
 	if session.restart():
 		_reset_run()
@@ -145,11 +165,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _toggle_pause() -> void:
 	if session.state == SessionClock.State.PAUSED:
 		resume_session()
+		if comparison != null:
+			camera.capture_mouse()
 	else:
 		pause_session()
 
 
 func _reset_run() -> void:
+	_trial_record.clear()
+	_trial_saved = false
 	if classic_config != null:
 		_session_id = SessionHistory.new_id()
 	aim_metrics.reset()
@@ -183,7 +207,11 @@ func _on_session_finished() -> void:
 	_set_gameplay(false)
 	_clear_targets()
 	_refresh_controls()
-	if classic_config != null:
+	if comparison != null:
+		_save_session_result()
+		_refresh_controls()
+		trial_next.grab_focus()
+	elif classic_config != null:
 		restart_button.grab_focus()
 		_save_session_result()
 
@@ -207,9 +235,51 @@ func _save_session_result() -> void:
 		"finished_on_local": Time.get_date_string_from_system(),
 		"metrics": metrics,
 	}
+	if comparison != null:
+		if session.elapsed_usec() >= duration_seconds * USEC_PER_SECOND:
+			record.merge(comparison.current())
+			record["comparison_id"] = comparison.id
+			record["dpi"] = comparison.dpi
+			record["exercise"] = "sensitivity_" + record.task
+			_trial_record = record
+			_write_trial()
+		return
 	var error := SessionHistory.new(settings_directory.path_join("session_history")).save(record)
 	if error != OK:
 		push_warning("Unable to save Classic Aim session: %s" % error_string(error))
+
+
+func _prepare_trial() -> void:
+	var sample := comparison.current()
+	camera.degrees_per_count = _trial_yaw * sample.sensitivity
+	_microshot = MicroshotPattern.new(target_pool, comparison.seed_value) if sample.task == "micro" else null
+	var offset := 1.5 if sample.task == "short" else 4.5
+	target_positions.get_node("Left").position = Vector3(-offset, 1.65, -6)
+	target_positions.get_node("Right").position = Vector3(offset, 1.65, -6)
+	trial_readout.text = Comparison.description(sample, Comparison.TOTAL)
+	trial_readout.show()
+	start_session()
+	pause_session()
+
+
+func _write_trial() -> void:
+	var error := SessionHistory.new(settings_directory.path_join(Comparison.DIRECTORY)).save(_trial_record)
+	_trial_saved = error == OK
+	if not _trial_saved:
+		push_warning("Unable to save sensitivity sample: %s" % error_string(error))
+
+
+func _advance_trial() -> void:
+	if session.state != SessionClock.State.FINISHED or _trial_record.is_empty():
+		return
+	if not _trial_saved:
+		_write_trial()
+		_refresh_controls()
+		return
+	if comparison.advance():
+		_prepare_trial()
+	else:
+		_return_to_menu()
 
 
 func _clear_targets() -> void:
@@ -239,7 +309,11 @@ func _refresh_controls() -> void:
 	accuracy_readout.visible = classic_finished and _tracking == null
 	clock_label.visible = not classic_finished
 	pause_button.visible = not classic_finished
-	finish_button.visible = not classic_finished
+	finish_button.visible = not classic_finished and comparison == null
+	restart_button.visible = comparison == null or not finished
+	trial_next.visible = comparison != null and finished and not _trial_record.is_empty()
+	if trial_next.visible:
+		trial_next.text = "TRIAL_RETRY" if not _trial_saved else ("TRIAL_NEXT" if comparison.has_next() else "TRIAL_DONE")
 	menu_button.visible = classic_config != null and (paused or finished)
 	session_panel.reset_size.call_deferred()
 	pause_button.disabled = finished
@@ -360,6 +434,15 @@ func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
 
 
 func _return_to_menu() -> void:
-	var result := get_tree().change_scene_to_file("res://app/main.tscn")
+	var result: Error
+	if comparison == null:
+		result = get_tree().change_scene_to_file("res://app/main.tscn")
+	else:
+		var menu := (load("res://app/main.tscn") as PackedScene).instantiate()
+		menu.initial_route = &"sensitivity_lab"
+		menu.get_node("%SettingsPanel").settings_directory = settings_directory
+		result = get_tree().change_scene_to_node(menu)
+		if result != OK:
+			menu.free()
 	if result != OK:
 		push_error("Could not return to the Ascend menu.")

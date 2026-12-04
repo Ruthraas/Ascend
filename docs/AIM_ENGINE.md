@@ -77,3 +77,9 @@ Ao encerrar ou atingir o limite da sessão, o painel mostra pontuação, acertos
 ## Calculadoras e conversão
 
 O Sensitivity Lab lê a sensibilidade e o DPI salvos ao abrir pela primeira vez. A calculadora não altera essas configurações. eDPI é sensibilidade × DPI. A distância em cm/360° é 360 × 2,54 / (eDPI × coeficiente horizontal do perfil). Para converter, o painel calcula a sensibilidade que produz a mesma distância no jogo e DPI de destino. VALORANT é o perfil distribuído inicialmente. A fórmula também aceita outros pares de perfis válidos quando disponíveis.
+
+## Comparação de sensibilidade
+
+A comparação usa 90% e 110% da sensibilidade informada. A ordem é baixa, alta, alta, baixa. Em cada bloco, há amostras de 10 segundos de flicks curtos, longos e microajustes. A posição do jogador fica fixa. Os flicks usam a mesma sequência por tarefa e os microajustes usam a mesma seed em todos os blocos. Mantenha o DPI físico do mouse igual ao informado.
+
+Os resultados completos são gravados em `user://sensitivity_history/` com ID da comparação, ordem, repetição, tarefa, sensibilidade, DPI e métricas. Reiniciar descarta a tentativa vigente e mantém a ordem. Encerrar a comparação preserva amostras completas. O Sensitivity Lab mostra as amostras recentes e mantém as preferências do perfil intactas.

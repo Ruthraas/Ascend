@@ -1,4 +1,9 @@
-﻿extends VBoxContainer
+extends VBoxContainer
+
+const Comparison = preload("res://labs/sensitivity_comparison.gd")
+const History = preload("res://storage/session_history.gd")
+
+signal comparison_requested(plan: Comparison)
 
 const Profile = preload("res://games/game_profile.gd")
 const Calculator = preload("res://labs/sensitivity_calculator.gd")
@@ -17,6 +22,7 @@ var _initialized := false
 
 
 func _ready() -> void:
+	$StartComparison.pressed.connect(_start_comparison)
 	for input: LineEdit in [sensitivity, dpi, target_dpi]:
 		input.text_changed.connect(func(_text: String) -> void: refresh_results())
 	for picker: OptionButton in [source, target]:
@@ -46,6 +52,7 @@ func open(directory: String) -> void:
 			dpi.text = str(preferences.dpi)
 			target_dpi.text = dpi.text
 	refresh_results()
+	_load_comparisons(directory)
 
 
 func refresh_results() -> void:
@@ -60,6 +67,37 @@ func refresh_results() -> void:
 	var equivalent := Calculator.convert(value, current_dpi, _profiles[source.selected], _parse(target_dpi.text), _profiles[target.selected])
 	result.text = tr(&"SENS_LAB_RESULT") % [_format(effective), _format(distance)] if is_finite(distance) else tr(&"SENS_LAB_INVALID")
 	converted.text = tr(&"SENS_LAB_CONVERTED") % _format(equivalent) if is_finite(equivalent) else tr(&"SENS_LAB_INVALID_TARGET")
+
+
+func _start_comparison() -> void:
+	if _profiles.is_empty() or _profiles[source.selected].id != Profile.DEFAULT_ID:
+		show_comparison_error()
+		return
+	var plan := Comparison.create(_parse(sensitivity.text), _parse(dpi.text), randi())
+	if plan == null or not is_finite(Calculator.centimeters_per_turn(plan.candidates[0], plan.dpi, _profiles[source.selected])) or not is_finite(Calculator.centimeters_per_turn(plan.candidates[1], plan.dpi, _profiles[source.selected])):
+		show_comparison_error()
+		return
+	$TrialStatus.hide()
+	comparison_requested.emit(plan)
+
+
+func show_comparison_error() -> void:
+	$TrialStatus.show()
+
+
+func _load_comparisons(directory: String) -> void:
+	for child: Node in $TrialHistory.get_children():
+		$TrialHistory.remove_child(child)
+		child.queue_free()
+	var records := History.new(directory.path_join(Comparison.DIRECTORY)).load_sessions()
+	$TrialEmpty.visible = records.is_empty()
+	for entry: Dictionary in records.slice(0, Comparison.TOTAL):
+		if not Comparison.TASK_LABELS.has(entry.get("task")) or not entry.has("order") or not entry.has("repetition") or not entry.has("sensitivity"):
+			continue
+		var item := Label.new()
+		item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		item.text = Comparison.description(entry, Comparison.TOTAL)
+		$TrialHistory.add_child(item)
 
 
 static func _parse(text: String) -> float:
