@@ -887,3 +887,27 @@ msgstr "Fire only while the crosshair is on an active target."
 
 msgid "COMBAT_TRIGGER_INVALID"
 msgstr "Shot outside the drill rule"
+
+msgid "COMBAT_DUEL_EASY"
+msgstr "Bot duel · Easy"
+
+msgid "COMBAT_DUEL_NORMAL"
+msgstr "Bot duel · Normal"
+
+msgid "COMBAT_DUEL_HARD"
+msgstr "Bot duel · Hard"
+
+msgid "COMBAT_DUEL_HELP"
+msgstr "Use cover. Land a hit before the bot lands three."
+
+msgid "COMBAT_DUEL_LIFE"
+msgstr "Health: %d/3"
+
+msgid "COMBAT_DUEL_WON"
+msgstr "Duel won"
+
+msgid "COMBAT_DUEL_LOST"
+msgstr "Duel lost"
+
+msgid "COMBAT_DUEL_TIMEOUT"
+msgstr "Time expired"

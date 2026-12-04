@@ -887,3 +887,27 @@ msgstr "Atire apenas quando a mira estiver sobre um alvo ativo."
 
 msgid "COMBAT_TRIGGER_INVALID"
 msgstr "Disparo fora da regra do exercício"
+
+msgid "COMBAT_DUEL_EASY"
+msgstr "Duelo com bot · Fácil"
+
+msgid "COMBAT_DUEL_NORMAL"
+msgstr "Duelo com bot · Normal"
+
+msgid "COMBAT_DUEL_HARD"
+msgstr "Duelo com bot · Difícil"
+
+msgid "COMBAT_DUEL_HELP"
+msgstr "Use a cobertura. Acerte o bot antes de receber três acertos."
+
+msgid "COMBAT_DUEL_LIFE"
+msgstr "Vida: %d/3"
+
+msgid "COMBAT_DUEL_WON"
+msgstr "Duelo vencido"
+
+msgid "COMBAT_DUEL_LOST"
+msgstr "Duelo perdido"
+
+msgid "COMBAT_DUEL_TIMEOUT"
+msgstr "Tempo esgotado"

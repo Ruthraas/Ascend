@@ -4,6 +4,7 @@ const Settings = preload("res://storage/settings_store.gd")
 const Profile = preload("res://games/game_profile.gd")
 const ArenaTests = preload("res://tests/arena_tests.gd")
 const CameraTests = preload("res://tests/fps_camera_tests.gd")
+const CombatDuelTests = preload("res://tests/combat_duel_tests.gd")
 const CombatTriggerTests = preload("res://tests/combat_trigger_tests.gd")
 const CombatReferenceTests = preload("res://tests/combat_reference_tests.gd")
 const CombatPeekTests = preload("res://tests/combat_peek_tests.gd")
@@ -67,6 +68,7 @@ func _run() -> void:
 		"combat/peek-occlusion-and-exposure": CombatPeekTests.verify_peek.bind(self, directory),
 		"combat/head-reference-angles": CombatReferenceTests.verify_reference,
 		"combat/trigger-cadence": CombatTriggerTests.verify_cadence,
+		"combat/bot-duel-occlusion-and-reset": CombatDuelTests.verify_duel,
 		"shots/range-occlusion-and-deduplication": ShotTests.verify.bind(self, directory),
 		"targets/spawn-expiration-and-reuse": TargetPoolTests.verify_pool.bind(self),
 		"targets/preview-hit-and-respawn": TargetPoolTests.verify_preview.bind(self, directory),
