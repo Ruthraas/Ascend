@@ -21,6 +21,17 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 autowrap_mode = 3
 
+[node name="Analyze" type="Button" parent="."]
+layout_mode = 2
+text = "RHYTHM_ANALYZE"
+disabled = true
+custom_minimum_size = Vector2(0, 44)
+
+[node name="AnalysisResult" type="Label" parent="."]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
 [node name="Player" type="AudioStreamPlayer" parent="."]
 
 [node name="Chooser" type="FileDialog" parent="."]

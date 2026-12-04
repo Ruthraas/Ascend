@@ -85,6 +85,7 @@ func _emit_current_beat(elapsed_usec: int) -> void:
 
 
 func refresh_language() -> void:
+	$LocalAudio.refresh_analysis_language()
 	if is_processing():
 		position_label.text = tr(&"RHYTHM_METRONOME_BEAT") % (_last_beat + 1)
 

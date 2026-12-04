@@ -527,3 +527,18 @@ msgstr "Select a nonempty file up to 32 MiB."
 
 msgid "RHYTHM_AUDIO_INVALID"
 msgstr "This audio could not be decoded. Try a different file or export it again."
+
+msgid "RHYTHM_ANALYZE"
+msgstr "Analyze tempo"
+
+msgid "RHYTHM_ANALYZING"
+msgstr "Analyzing audio…"
+
+msgid "RHYTHM_ANALYSIS_NO_TEMPO"
+msgstr "Not enough regular pulses to estimate a tempo."
+
+msgid "RHYTHM_ANALYSIS_SUMMARY"
+msgstr "Estimated %.1f BPM · regularity %.0f%% · first pulse %.2f s · %d detected pulses"
+
+msgid "RHYTHM_ANALYSIS_CHANGE"
+msgstr "Change at %.2f s · %.1f BPM"
