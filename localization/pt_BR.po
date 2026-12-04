@@ -1025,3 +1025,18 @@ msgstr "Confira o campo %s."
 
 msgid "CUSTOM_FIELD_LIMITS"
 msgstr "Faixa permitida de %s a %s. Alvos móveis exigem velocidade positiva."
+
+msgid "SET_ACCESSIBILITY"
+msgstr "Acessibilidade"
+
+msgid "SET_AUDIO"
+msgstr "Áudio"
+
+msgid "SET_CONTROLS"
+msgstr "Controles"
+
+msgid "SET_VIDEO"
+msgstr "Vídeo"
+
+msgid "SET_GENERAL"
+msgstr "Geral"
