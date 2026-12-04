@@ -596,3 +596,21 @@ msgstr "Metronome stopped"
 
 msgid "RHYTHM_METRONOME_BEAT"
 msgstr "Beat %d"
+
+msgid "RHYTHM_PRACTICE_START"
+msgstr "Practice with targets"
+
+msgid "RHYTHM_WAITING_BEAT"
+msgstr "Waiting for the beat"
+
+msgid "RHYTHM_OUTPUT_LATENCY"
+msgstr "Estimated audio output latency: %.1f ms"
+
+msgid "RHYTHM_OFFSET"
+msgstr "Target delay"
+
+msgid "RHYTHM_SEEK"
+msgstr "Playback position"
+
+msgid "RHYTHM_SEEK_APPLY"
+msgstr "Apply position"

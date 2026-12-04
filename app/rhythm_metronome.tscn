@@ -29,3 +29,9 @@ autowrap_mode = 3
 text = "RHYTHM_METRONOME_IDLE"
 
 [node name="Player" type="AudioStreamPlayer" parent="."]
+
+[node name="Practice" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text = "RHYTHM_PRACTICE_START"

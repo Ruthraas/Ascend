@@ -16,6 +16,7 @@ const MODULES: Dictionary[StringName, StringName] = {
 }
 
 const CLASSIC: StringName = &"classic_aim"
+const RHYTHM_ARENA: PackedScene = preload("res://training/aim/arena/rhythm_arena.tscn")
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const ClassicSetup = preload("res://app/classic_setup.gd")
@@ -74,6 +75,7 @@ func _ready() -> void:
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
 	classic_setup.session_requested.connect(_open_classic_session)
 	sensitivity_panel.comparison_requested.connect(_open_comparison)
+	rhythm_metronome.practice_requested.connect(_open_rhythm_session)
 	_open_route(initial_route)
 
 
@@ -112,6 +114,15 @@ func _open_route(route: StringName) -> void:
 func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:
 	_open_route(CLASSIC)
 	classic_setup.select_preset(exercise, difficulty, duration)
+
+
+func _open_rhythm_session(bpm: int) -> void:
+	var arena := RHYTHM_ARENA.instantiate()
+	arena.bpm = bpm
+	arena.settings_directory = settings_panel.settings_directory
+	if get_tree().change_scene_to_node(arena) != OK:
+		arena.free()
+		push_error("Could not open Rhythm Aim.")
 
 
 func _open_comparison(plan: Comparison) -> void:

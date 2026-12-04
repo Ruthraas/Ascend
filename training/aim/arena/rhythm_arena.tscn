@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://training/aim/arena/arena_preview.tscn" id="1"]
+[ext_resource type="Script" path="res://training/aim/arena/rhythm_arena.gd" id="2"]
+
+[node name="RhythmArena" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="RhythmBeat" type="Label" parent="Controls/SessionPanel/SessionLayout" index="0"]
+layout_mode = 2
+text = "RHYTHM_WAITING_BEAT"
+
+[node name="RhythmTransport" type="VBoxContainer" parent="Controls/SessionPanel/SessionLayout" index="5"]
+layout_mode = 2
+
+[node name="Latency" type="Label" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="OffsetLabel" type="Label" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+text = "RHYTHM_OFFSET"
+
+[node name="Offset" type="SpinBox" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+min_value = -250.0
+max_value = 250.0
+suffix = "ms"
+accessibility_name = "RHYTHM_OFFSET"
+
+[node name="SeekLabel" type="Label" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+text = "RHYTHM_SEEK"
+
+[node name="Seek" type="SpinBox" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+step = 0.1
+suffix = "s"
+accessibility_name = "RHYTHM_SEEK"
+
+[node name="ApplySeek" type="Button" parent="Controls/SessionPanel/SessionLayout/RhythmTransport"]
+layout_mode = 2
+text = "RHYTHM_SEEK_APPLY"
+
+[node name="RhythmAudio" type="AudioStreamPlayer" parent="." index="9"]
