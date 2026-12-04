@@ -59,13 +59,13 @@ func _ready() -> void:
 		language_picker.add_item(SettingsPanel.LANGUAGES[code])
 		language_picker.set_item_metadata(language_picker.item_count - 1, code)
 	language_picker.item_selected.connect(_select_language)
-	settings_panel.locale_changed.connect(_update_language_picker)
+	settings_panel.locale_changed.connect(_refresh_localized_controls)
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: crosshair_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: map_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: sensitivity_panel.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: rhythm_metronome.refresh_language())
 	settings_panel.locale_changed.connect(func(_locale: String) -> void: history_panel.refresh_language())
-	_update_language_picker(TranslationServer.get_locale())
+	_refresh_localized_controls(TranslationServer.get_locale())
 
 	resized.connect(_resize_shell)
 	var version: String = ProjectSettings.get_setting("application/config/version", "")
@@ -77,7 +77,7 @@ func _ready() -> void:
 		var button := Button.new()
 		button.theme_type_variation = &"NavigationButton"
 		button.icon = load("res://assets/ascend/%s.svg" % route)
-		button.accessibility_name = MODULES[route]
+		button.accessibility_name = tr(MODULES[route])
 		button.tooltip_text = MODULES[route]
 		button.text = MODULES[route]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -248,11 +248,14 @@ func _open_classic_session(config: ClassicConfig) -> void:
 func _select_language(index: int) -> void:
 	var locale: String = language_picker.get_item_metadata(index)
 	if not settings_panel.set_locale_preference(locale):
-		_update_language_picker(TranslationServer.get_locale())
+		_refresh_localized_controls(TranslationServer.get_locale())
 		language_picker.tooltip_text = tr(&"SET_SAVE_ERROR")
 
 
-func _update_language_picker(locale: String) -> void:
+func _refresh_localized_controls(locale: String) -> void:
+	for route: StringName in _buttons:
+		_buttons[route].accessibility_name = tr(MODULES[route])
+	classic_setup.refresh_language()
 	for index: int in language_picker.item_count:
 		if language_picker.get_item_metadata(index) == locale:
 			language_picker.select(index)

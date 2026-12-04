@@ -31,6 +31,13 @@ func _ready() -> void:
 	move_child(row, 2)
 	Form.move(self, Form.card(row), ["DurationLabel", "Duration"])
 	Form.move(self, Form.card(row), ["DifficultyLabel", "Difficulty"])
+	refresh_language()
+
+
+func refresh_language() -> void:
+	exercise.accessibility_name = tr(&"CLASSIC_EXERCISE")
+	duration.get_line_edit().accessibility_name = tr(&"CLASSIC_DURATION")
+	difficulty.accessibility_name = tr(&"CLASSIC_DIFFICULTY")
 
 
 func select_preset(mode: String, level: String, seconds: int) -> void:
