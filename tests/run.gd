@@ -13,6 +13,7 @@ const ClassicTests = preload("res://tests/classic_session_tests.gd")
 const MicroshotTests = preload("res://tests/microshot_tests.gd")
 const TrackingTests = preload("res://tests/tracking_tests.gd")
 const AnalysisTests = preload("res://tests/sensitivity_analysis_tests.gd")
+const MapViewTests = preload("res://tests/map_view_tests.gd")
 const ComparisonTests = preload("res://tests/sensitivity_comparison_tests.gd")
 const SensitivityTests = preload("res://tests/sensitivity_calculator_tests.gd")
 const DashboardTests = preload("res://tests/dashboard_tests.gd")
@@ -74,6 +75,8 @@ func _run() -> void:
 		"sensitivity/menu-calculator": SensitivityTests.verify_panel.bind(self, directory),
 		"sensitivity/comparison-order": ComparisonTests.verify_order,
 		"sensitivity/signed-errors-and-range": AnalysisTests.verify_analysis,
+		"maps/schema-and-transform": MapViewTests.verify_schema_and_view,
+		"maps/menu-selection-and-zoom": MapViewTests.verify_panel.bind(self, directory),
 		"sensitivity/comparison-restart-and-cancel": ComparisonTests.verify_flow.bind(self, directory),
 		"rhythm/metronome-bpm-bounds-and-hour-long-grid": MetronomeTests.verify_grid,
 		"rhythm/metronome-controls-and-restart": MetronomeTests.verify_panel.bind(self, directory),

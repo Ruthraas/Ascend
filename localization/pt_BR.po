@@ -27,6 +27,30 @@ msgstr "Crosshair Lab"
 msgid "NAV_MAP_ACADEMY"
 msgstr "Map Academy"
 
+msgid "MAP_NAME_ATRIUM"
+msgstr "Átrio"
+
+msgid "MAP_NAME_CROSSING"
+msgstr "Travessia"
+
+msgid "MAP_SELECTOR"
+msgstr "Mapa de treino"
+
+msgid "MAP_ZOOM_IN"
+msgstr "Ampliar"
+
+msgid "MAP_ZOOM_OUT"
+msgstr "Reduzir"
+
+msgid "MAP_RESET_VIEW"
+msgstr "Ajustar mapa"
+
+msgid "MAP_VIEW_HELP"
+msgstr "Arraste ou use as setas para mover. Segure Ctrl e role para ajustar o zoom."
+
+msgid "MAP_UNAVAILABLE"
+msgstr "Nenhum mapa de treino está disponível."
+
 msgid "NAV_COMPETITIVE_ACADEMY"
 msgstr "Competitive Academy"
 

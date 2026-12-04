@@ -26,6 +26,7 @@ const SensitivityPanel = preload("res://app/sensitivity_panel.gd")
 const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
+@onready var map_panel = %MapPanel
 @onready var sensitivity_panel: SensitivityPanel = %SensitivityPanel
 @onready var rhythm_metronome: RhythmMetronome = %RhythmMetronome
 @onready var history_panel: HistoryPanel = %HistoryPanel
@@ -96,7 +97,10 @@ func _open_route(route: StringName) -> void:
 	if sensitivity_panel.visible:
 		sensitivity_panel.open(settings_panel.settings_directory)
 	rhythm_metronome.visible = route == &"rhythm_aim"
-	unavailable.visible = route != HOME and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
+	map_panel.visible = route == &"map_academy"
+	if map_panel.visible:
+		map_panel.open()
+	unavailable.visible = route != HOME and not map_panel.visible and not settings_panel.visible and not classic_setup.visible and not history_panel.visible and not sensitivity_panel.visible and not rhythm_metronome.visible
 	route_scroll.scroll_vertical = 0
 
 	var button: Button = _buttons[route]
