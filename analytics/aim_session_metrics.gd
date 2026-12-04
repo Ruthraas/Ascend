@@ -17,6 +17,12 @@ var _reaction_total_usec: int = 0
 var _reaction_count: int = 0
 var _angular_total_degrees: float = 0.0
 var _angular_count: int = 0
+var _reaction_mean_usec: float = 0.0
+var _reaction_squared_deviations: float = 0.0
+var _microadjust_total_degrees: float = 0.0
+var _microadjust_count: int = 0
+var _previous_miss: Observation
+var _previous_direction: Vector3
 
 
 func capture(request: Emitter.ShotRequest, at_usec: int, target: Target, appeared_usec: int) -> void:
@@ -51,10 +57,14 @@ func record(result: Emitter.ShotResult) -> bool:
 				reaction_usec = observation.timestamp_usec - observation.target_appeared_usec
 				_reaction_total_usec += int(reaction_usec)
 				_reaction_count += 1
+				var deviation := float(reaction_usec) - _reaction_mean_usec
+				_reaction_mean_usec += deviation / _reaction_count
+				_reaction_squared_deviations += deviation * (float(reaction_usec) - _reaction_mean_usec)
 
 	if observation.angular_error_degrees != null:
 		_angular_total_degrees += float(observation.angular_error_degrees)
 		_angular_count += 1
+	_record_microadjust(observation, -result.request.pose.basis.z, result.outcome)
 	_events.append({
 		"timestamp_usec": observation.timestamp_usec,
 		"outcome": result.outcome,
@@ -62,6 +72,16 @@ func record(result: Emitter.ShotResult) -> bool:
 		"angular_error_degrees": observation.angular_error_degrees,
 	})
 	return true
+
+
+func _record_microadjust(observation: Observation, direction: Vector3, outcome: Emitter.Outcome) -> void:
+	if _previous_miss != null and observation.target_id != 0 and observation.target_id == _previous_miss.target_id and observation.activation_id == _previous_miss.activation_id:
+		var angle := rad_to_deg(_previous_direction.angle_to(direction))
+		if angle > 0.0 and angle <= 3.0:
+			_microadjust_count += 1
+			_microadjust_total_degrees += angle
+	_previous_miss = observation if outcome != Emitter.Outcome.HIT else null
+	_previous_direction = direction
 
 
 func summary() -> Dictionary:
@@ -72,6 +92,8 @@ func summary() -> Dictionary:
 		"misses": shots - _hits,
 		"accuracy_percent": 100.0 * _hits / shots if shots > 0 else 0.0,
 		"average_reaction_usec": float(_reaction_total_usec) / _reaction_count if _reaction_count > 0 else null,
+		"reaction_stddev_usec": sqrt(maxf(0.0, _reaction_squared_deviations / _reaction_count)) if _reaction_count > 1 else null,
+		"average_microadjust_degrees": _microadjust_total_degrees / _microadjust_count if _microadjust_count > 0 else null,
 		"average_angular_error_degrees": _angular_total_degrees / _angular_count if _angular_count > 0 else null,
 	}
 
@@ -82,6 +104,7 @@ func events() -> Array[Dictionary]:
 
 func clear_pending() -> void:
 	_pending.clear()
+	_previous_miss = null
 
 
 func reset() -> void:
@@ -92,3 +115,7 @@ func reset() -> void:
 	_reaction_count = 0
 	_angular_total_degrees = 0.0
 	_angular_count = 0
+	_reaction_mean_usec = 0.0
+	_reaction_squared_deviations = 0.0
+	_microadjust_total_degrees = 0.0
+	_microadjust_count = 0

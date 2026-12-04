@@ -1,7 +1,17 @@
-﻿extends VBoxContainer
+extends VBoxContainer
 
 const History = preload("res://storage/session_history.gd")
 const Records = preload("res://analytics/session_records.gd")
+const Trends = preload("res://analytics/session_trends.gd")
+const Chart = preload("res://ui/session_trend_chart.gd")
+const METRIC_LABELS := {
+	Trends.Metric.ACCURACY: "HISTORY_METRIC_ACCURACY",
+	Trends.Metric.REACTION: "HISTORY_METRIC_REACTION",
+	Trends.Metric.SPEED: "HISTORY_METRIC_SPEED",
+	Trends.Metric.CONSISTENCY: "HISTORY_METRIC_CONSISTENCY",
+	Trends.Metric.MICROADJUST: "HISTORY_METRIC_MICROADJUST",
+	Trends.Metric.ANGULAR_ERROR: "HISTORY_METRIC_ANGLE",
+}
 const PAGE_SIZE: int = 20
 const EXERCISES := {"basic": "CLASSIC_BASIC", "gridshot": "CLASSIC_GRIDSHOT", "microshot": "CLASSIC_MICROSHOT", "tracking": "CLASSIC_TRACKING"}
 const DIFFICULTIES := {"easy": "CLASSIC_EASY", "normal": "CLASSIC_NORMAL", "hard": "CLASSIC_HARD"}
@@ -14,6 +24,10 @@ var _shown: int = 0
 @onready var exercise: OptionButton = $Exercise
 @onready var difficulty: OptionButton = $Difficulty
 @onready var bests_only: CheckButton = $BestsOnly
+@onready var metric_picker: OptionButton = $Metric
+@onready var chart: Chart = $Chart
+@onready var chart_status: Label = $ChartStatus
+@onready var chart_window: Label = $ChartWindow
 @onready var empty: Label = $Empty
 @onready var rows: VBoxContainer = $Rows
 @onready var more: Button = $More
@@ -26,6 +40,9 @@ func _ready() -> void:
 	difficulty.item_selected.connect(func(_index: int) -> void: _render())
 	bests_only.toggled.connect(func(_enabled: bool) -> void: _render())
 	more.pressed.connect(_show_more)
+	for mode: Trends.Metric in METRIC_LABELS:
+		metric_picker.add_item(METRIC_LABELS[mode], mode)
+	metric_picker.item_selected.connect(func(_index: int) -> void: _update_chart())
 
 
 func show_history(directory: String) -> void:
@@ -56,8 +73,29 @@ func _render() -> void:
 		_matches = _matches.filter(func(record: Dictionary) -> bool: return _best_ids.has(record.id))
 	empty.visible = _matches.is_empty()
 	empty.text = "HISTORY_EMPTY" if _sessions.is_empty() else "HISTORY_NO_MATCHES"
+	_update_chart()
 	_shown = 0
 	_show_more()
+
+
+func _update_chart() -> void:
+	var mode := metric_picker.get_selected_id() as Trends.Metric
+	var values := Trends.series(_matches, mode)
+	var maximum := 0.0
+	var missing := 0
+	var latest := -1.0
+	for value: Variant in values:
+		if value == null:
+			missing += 1
+		else:
+			latest = float(value)
+			maximum = maxf(maximum, latest)
+	var upper := 100.0 if mode == Trends.Metric.ACCURACY else maxf(1.0, ceilf(maximum))
+	chart.visible = latest >= 0.0
+	chart.set_series(values, upper)
+	chart_status.text = tr(&"HISTORY_CHART_EMPTY") if latest < 0.0 else tr(&"HISTORY_CHART_SCALE") % [upper, latest]
+	chart_window.visible = not values.is_empty()
+	chart_window.text = tr(&"HISTORY_CHART_WINDOW") % [values.size(), missing]
 
 
 func _show_more() -> void:
