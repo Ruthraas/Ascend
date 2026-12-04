@@ -7,6 +7,38 @@ visible = false
 layout_mode = 2
 script = ExtResource("1")
 
+[node name="PresetPicker" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+fit_to_longest_item = false
+auto_translate_mode = 2
+accessibility_name = "CUSTOM_PRESETS_PICKER"
+
+[node name="PresetName" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+max_length = 60
+placeholder_text = "CUSTOM_PRESET_NAME"
+accessibility_name = "CUSTOM_PRESET_NAME"
+
+[node name="PresetActions" type="HFlowContainer" parent="."]
+layout_mode = 2
+
+[node name="Save" type="Button" parent="PresetActions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "CUSTOM_PRESET_SAVE"
+
+[node name="Import" type="Button" parent="PresetActions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "CUSTOM_PRESET_IMPORT"
+
+[node name="Export" type="Button" parent="PresetActions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "CUSTOM_PRESET_EXPORT"
+
 [node name="MovementLabel" type="Label" parent="."]
 layout_mode = 2
 text = "CUSTOM_MOVEMENT"
@@ -36,3 +68,15 @@ autowrap_mode = 3
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 text = "CUSTOM_START"
+
+[node name="ImportDialog" type="FileDialog" parent="."]
+title = "CUSTOM_PRESET_IMPORT"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; JSON")
+
+[node name="ExportDialog" type="FileDialog" parent="."]
+title = "CUSTOM_PRESET_EXPORT"
+file_mode = 4
+access = 2
+filters = PackedStringArray("*.json ; JSON")

@@ -107,3 +107,5 @@ O duelo usa um bot local que reage enquanto tem linha de visão. Um acerto vence
 O editor valida de um a seis alvos simultâneos. Distância frontal e raio são medidos em metros a partir da posição fixa de treino. O movimento lateral percorre a mesma faixa em sentidos alternados e usa a velocidade informada. A reposição começa a contar após o acerto ou o vencimento da vida do alvo, definida pela dificuldade. Pontos por acerto e penalidade por erro afetam o placar da sessão, com mínimo de zero.
 
 Reiniciar repete a configuração. Voltar pelo menu da arena reabre o editor com os mesmos campos. A #45 trata da biblioteca de presets e do compartilhamento.
+
+Os presets do Custom Aim ficam no diretório de dados local. Salvar adiciona os campos atuais à lista. Selecionar um preset restaura a configuração no editor. A troca usa JSON no formato `ascend.custom_exercise`, versão 1, com nome e parâmetros validados pelos mesmos limites do editor. Importações inválidas, versões desconhecidas e nomes já existentes não alteram a biblioteca. A exportação exige um destino JSON novo.

@@ -987,6 +987,39 @@ msgstr "Difficulty"
 msgid "CUSTOM_START"
 msgstr "Start custom exercise"
 
+msgid "CUSTOM_PRESETS_PICKER"
+msgstr "Saved presets"
+
+msgid "CUSTOM_PRESET_NAME"
+msgstr "Preset name"
+
+msgid "CUSTOM_PRESET_SAVE"
+msgstr "Save preset"
+
+msgid "CUSTOM_PRESET_IMPORT"
+msgstr "Import preset"
+
+msgid "CUSTOM_PRESET_EXPORT"
+msgstr "Export preset"
+
+msgid "CUSTOM_PRESET_OK"
+msgstr "Preset saved."
+
+msgid "CUSTOM_PRESET_DUPLICATE"
+msgstr "A preset with this name or a file at this destination already exists."
+
+msgid "CUSTOM_PRESET_VERSION"
+msgstr "This preset version is unsupported."
+
+msgid "CUSTOM_PRESET_CORRUPT"
+msgstr "This preset is incomplete or invalid."
+
+msgid "CUSTOM_PRESET_INVALID"
+msgstr "Enter a name and choose a JSON destination."
+
+msgid "CUSTOM_PRESET_IO"
+msgstr "Could not read or write the preset."
+
 msgid "CUSTOM_INVALID_FIELD"
 msgstr "Check this field: %s."
 
