@@ -74,6 +74,7 @@ func _run() -> void:
 		"combat/head-reference-angles": CombatReferenceTests.verify_reference,
 		"combat/trigger-cadence": CombatTriggerTests.verify_cadence,
 		"combat/bot-duel-occlusion-and-reset": CombatDuelTests.verify_duel,
+		"combat/bot-duel-launch-from-catalog": CombatDuelTests.verify_catalog_launch.bind(self, directory),
 		"shots/range-occlusion-and-deduplication": ShotTests.verify.bind(self, directory),
 		"targets/spawn-expiration-and-reuse": TargetPoolTests.verify_pool.bind(self),
 		"targets/preview-hit-and-respawn": TargetPoolTests.verify_preview.bind(self, directory),

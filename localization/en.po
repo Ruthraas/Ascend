@@ -1040,3 +1040,15 @@ msgstr "Video"
 
 msgid "SET_GENERAL"
 msgstr "General"
+
+msgid "COMBAT_MOVEMENT_SECTION"
+msgstr "Movement"
+
+msgid "COMBAT_POSITION_SECTION"
+msgstr "Positioning and angles"
+
+msgid "COMBAT_FIRE_SECTION"
+msgstr "Controlled fire"
+
+msgid "COMBAT_DUEL_SECTION"
+msgstr "Bot duels"
