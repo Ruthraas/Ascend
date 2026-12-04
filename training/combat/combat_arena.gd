@@ -81,7 +81,7 @@ func _create_cover() -> void:
 	box.size = shape.size
 	mesh.mesh = box
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#426178")
+	material.albedo_color = Color("#4b3843")
 	mesh.material_override = material
 	cover.add_child(mesh)
 	cover.position = Vector3(0.0, 2.0, 3.0)

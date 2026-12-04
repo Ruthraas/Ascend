@@ -96,6 +96,8 @@ func _ready() -> void:
 	restart_button.pressed.connect(restart_session)
 	menu_button.pressed.connect(_return_to_menu)
 	trial_next.pressed.connect(_advance_trial)
+	get_viewport().size_changed.connect(_layout_hud)
+	session_panel.resized.connect(_position_hud)
 	_apply_preferences()
 	if comparison != null:
 		player.set_physics_process(false)
@@ -319,7 +321,11 @@ func _refresh_controls() -> void:
 	if trial_next.visible:
 		trial_next.text = "TRIAL_RETRY" if not _trial_saved else ("TRIAL_NEXT" if comparison.has_next() else "TRIAL_DONE")
 	menu_button.visible = classic_config != null and (paused or finished)
-	session_panel.reset_size.call_deferred()
+	$Controls/PauseShade.visible = paused or finished
+	$Controls/AimPoint.visible = not (paused or finished)
+	pause_button.theme_type_variation = &"PrimaryButton" if paused else &"Button"
+	restart_button.theme_type_variation = &"PrimaryButton" if finished else &"Button"
+	_layout_hud.call_deferred()
 	pause_button.disabled = finished
 	finish_button.disabled = finished
 	pause_button.text = "SESSION_RESUME" if paused else "SESSION_PAUSE"
@@ -330,6 +336,22 @@ func _refresh_controls() -> void:
 	else:
 		state_label.text = "SESSION_RUNNING"
 	_update_clock_label()
+
+
+func _layout_hud() -> void:
+	if not is_inside_tree():
+		return
+	var area := get_viewport().get_visible_rect().size
+	var width := 420.0 if $Controls/PauseShade.visible else 330.0
+	session_panel.custom_minimum_size.x = minf(width, maxf(0.0, area.x - 24.0))
+	session_panel.reset_size()
+	_position_hud()
+
+
+func _position_hud() -> void:
+	var area := get_viewport().get_visible_rect().size
+	var center := (area - session_panel.size) * 0.5
+	session_panel.position = center.max(Vector2(12, 12)) if $Controls/PauseShade.visible else Vector2(12, 12)
 
 
 func _update_clock_label() -> void:
