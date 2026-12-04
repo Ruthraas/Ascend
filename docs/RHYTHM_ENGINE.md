@@ -29,3 +29,7 @@ A análise mistura até os primeiros 180 segundos de áudio local em janelas de 
 ### Beatmaps
 
 O documento v1 guarda os pulsos originais em microssegundos, duração, BPM manual opcional, offset e dificuldade. A geração refaz os eventos em ordem sem modificar os pulsos originais. BPM zero preserva o andamento detectado. BPM manual cria uma grade a partir do primeiro pulso. Fácil usa pulsos alternados e alvos centrais. Normal alterna os pontos da arena. Difícil alterna alvos laterais com janela de 240 ms.
+
+### Pontuação
+
+Um acerto vale 200 pontos até 50 ms, 150 até 150 ms e 100 até 250 ms da batida. Erros, janelas excedidas e pulsos sem acerto quebram o combo. A precisão mostra a fração de disparos que acertaram. Os recordes aceitam empates e são comparados por beatmap e dificuldade, ou por BPM no metrônomo. A sessão inteira precisa ser concluída sem seek nem alteração da calibração durante a execução.

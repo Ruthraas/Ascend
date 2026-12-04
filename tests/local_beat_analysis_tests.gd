@@ -29,7 +29,7 @@ static func verify_beats(tree: SceneTree) -> bool:
 			break
 	passed = passed and panel.analysis_result.visible and panel.analysis_result.text.contains("120.0")
 	var requested: Array = []
-	panel.chart_requested.connect(func(stream: AudioStream, chart: RefCounted) -> void: requested.append([stream, chart]))
+	panel.chart_requested.connect(func(stream: AudioStream, chart: RefCounted, _track_id: String) -> void: requested.append([stream, chart]))
 	(panel.get_node("BeatmapEditor/Train") as Button).pressed.emit()
 	passed = passed and requested.size() == 1 and requested[0][0] == wave and requested[0][1].events().size() == fixed.size()
 	panel.queue_free()

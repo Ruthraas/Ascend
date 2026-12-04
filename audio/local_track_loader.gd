@@ -30,7 +30,10 @@ static func load_audio(path: String) -> Dictionary:
 			stream = AudioStreamOggVorbis.load_from_buffer(bytes)
 	if stream == null or not is_finite(stream.get_length()) or stream.get_length() <= 0.0:
 		return {"status": "RHYTHM_AUDIO_INVALID"}
-	return {"status": "", "stream": stream}
+	var hash := HashingContext.new()
+	hash.start(HashingContext.HASH_SHA256)
+	hash.update(bytes)
+	return {"status": "", "stream": stream, "track_id": hash.finish().hex_encode()}
 
 
 static func _matches_header(bytes: PackedByteArray, extension: String) -> bool:

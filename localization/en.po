@@ -665,3 +665,6 @@ msgstr "Train with this track"
 
 msgid "RHYTHM_CHART_EMPTY"
 msgstr "No targets remain with these settings."
+
+msgid "RHYTHM_SCORE"
+msgstr "Score %d · combo %d · best %d · accuracy %.1f%%"

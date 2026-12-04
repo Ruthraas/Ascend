@@ -44,3 +44,7 @@ layout_mode = 2
 text = "RHYTHM_SEEK_APPLY"
 
 [node name="RhythmAudio" type="AudioStreamPlayer" parent="." index="9"]
+
+[node name="RhythmScore" type="Label" parent="Controls/SessionPanel/SessionLayout"]
+layout_mode = 2
+autowrap_mode = 3
