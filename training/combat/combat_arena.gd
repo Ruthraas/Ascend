@@ -1,9 +1,10 @@
 extends "res://training/aim/arena/arena_preview.gd"
 
 const MovementRule = preload("res://training/combat/movement_window.gd")
+const BotDuel = preload("res://training/combat/bot_duel.gd")
 const TriggerRule = preload("res://training/combat/trigger_rule.gd")
 const Exposure = preload("res://training/combat/peek_exposure.gd")
-const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP", "COMBAT_PLACEMENT_HELP", "COMBAT_HEAD_TRACKING_HELP", "COMBAT_TAP_HELP", "COMBAT_BURST_HELP", "COMBAT_SPRAY_HELP", "COMBAT_DISCIPLINE_HELP"]
+const MODE_HELP := ["COMBAT_STRAFE_HELP", "COMBAT_STOP_HELP", "COMBAT_DEADZONE_HELP", "COMBAT_PEEK_HELP", "COMBAT_JIGGLE_HELP", "COMBAT_WIDE_HELP", "COMBAT_PLACEMENT_HELP", "COMBAT_HEAD_TRACKING_HELP", "COMBAT_TAP_HELP", "COMBAT_BURST_HELP", "COMBAT_SPRAY_HELP", "COMBAT_DISCIPLINE_HELP", "COMBAT_DUEL_HELP"]
 
 const PLACEMENT: int = 6
 const HEAD_TRACKING: int = 7
@@ -11,6 +12,7 @@ const HEAD_HEIGHT: float = 1.65
 
 var _reference_error := 0.0
 var _reference_samples := 0
+var _duel := BotDuel.new()
 var _trigger := TriggerRule.new()
 var combat_mode: int
 var _exposure := Exposure.new()
@@ -45,6 +47,7 @@ func _ready() -> void:
 
 
 func _reset_run() -> void:
+	_duel = BotDuel.new()
 	_reference_error = 0.0
 	_reference_samples = 0
 	_refresh_reference_label()
@@ -72,7 +75,12 @@ func _physics_process(delta: float) -> void:
 	if _uses_cover():
 		_next_position = 0
 	super._physics_process(delta)
-	if _uses_cover() and session.state == SessionClock.State.RUNNING:
+	if combat_mode == BotDuel.MODE and session.state == SessionClock.State.RUNNING:
+		_duel.update(session.elapsed_usec(), _has_line_of_sight(), classic_config.difficulty)
+		exposure_label.text = tr(&"COMBAT_DUEL_LIFE") % _duel.health
+		if _duel.health == 0:
+			session.finish()
+	if _uses_cover() and combat_mode != BotDuel.MODE and session.state == SessionClock.State.RUNNING:
 		_exposure.observe(session.elapsed_usec(), _has_line_of_sight())
 		_update_exposure_label()
 	if _uses_reference() and session.state == SessionClock.State.RUNNING and camera.is_mouse_captured() and _active_target != null:
@@ -95,7 +103,7 @@ func _refresh_reference_label() -> void:
 
 
 func _uses_cover() -> bool:
-	return combat_mode in [Exposure.PEEK, Exposure.JIGGLE, Exposure.WIDE]
+	return combat_mode in [Exposure.PEEK, Exposure.JIGGLE, Exposure.WIDE, BotDuel.MODE]
 
 
 func _has_line_of_sight() -> bool:
@@ -107,7 +115,9 @@ func _has_line_of_sight() -> bool:
 
 
 func _update_exposure_label() -> void:
-	if _uses_cover():
+	if combat_mode == BotDuel.MODE:
+		exposure_label.text = tr(&"COMBAT_DUEL_LIFE") % _duel.health
+	elif _uses_cover():
 		exposure_label.text = tr(&"COMBAT_EXPOSURE") % (_exposure.total_usec / 1_000_000.0)
 
 
@@ -138,7 +148,9 @@ func _capture_shot_metrics(request: ShotEmitter.ShotRequest) -> void:
 	super._capture_shot_metrics(request)
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	var now := session.elapsed_usec()
-	if _uses_cover():
+	if combat_mode == BotDuel.MODE:
+		_qualified[request.get_instance_id()] = true
+	elif _uses_cover():
 		_qualified[request.get_instance_id()] = _exposure.accepts(combat_mode, now, absf(player.position.x), absf(_lateral()))
 	elif combat_mode >= TriggerRule.ONE_TAP:
 		var aimed := false
@@ -162,10 +174,19 @@ func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
 		shot_feedback.text = "ARENA_SHOT_HIT"
 		return
 	super._show_shot_feedback(result)
+	if combat_mode == BotDuel.MODE and result.outcome == ShotEmitter.Outcome.HIT:
+		_duel.hit()
+		session.finish()
 	if not qualified and combat_mode >= TriggerRule.ONE_TAP:
 		shot_feedback.text = "COMBAT_TRIGGER_INVALID"
 	elif not qualified:
 		shot_feedback.text = "COMBAT_OFF_WINDOW"
+
+
+func _on_session_finished() -> void:
+	super._on_session_finished()
+	if combat_mode == BotDuel.MODE:
+		exposure_label.text = "COMBAT_DUEL_WON" if _duel.won else ("COMBAT_DUEL_LOST" if _duel.health <= 0 else "COMBAT_DUEL_TIMEOUT")
 
 
 func _save_session_result() -> void:

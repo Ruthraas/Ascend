@@ -99,3 +99,5 @@ Peek Training usa cobertura original, com tempo exposto contado pela linha de vi
 Crosshair Placement alterna referências a 1,65 m; Head Tracking move uma referência lateralmente na mesma altura. O HUD mostra o desvio angular médio durante a captura do mouse.
 
 One Tap exige um intervalo de 280 ms. Burst Control permite três disparos por rajada e exige 320 ms para reabrir a rajada. Spray Control repete ao segurar, limita o grupo a oito disparos e exige pausa de 400 ms. Trigger Discipline verifica a mira sobre um alvo ativo.
+
+O duelo usa um bot local que reage enquanto tem linha de visão. Um acerto vence o duelo. Três acertos do bot ou o término do relógio encerram a tentativa. As dificuldades mudam a demora da reação.
