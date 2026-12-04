@@ -614,3 +614,27 @@ msgstr "Posição de reprodução"
 
 msgid "RHYTHM_SEEK_APPLY"
 msgstr "Aplicar posição"
+
+msgid "RHYTHM_AUDIO_PICK"
+msgstr "Abrir áudio local…"
+
+msgid "RHYTHM_AUDIO_PREVIEW"
+msgstr "Reproduzir prévia"
+
+msgid "RHYTHM_AUDIO_STOP"
+msgstr "Parar prévia"
+
+msgid "RHYTHM_AUDIO_LOADING"
+msgstr "Carregando áudio…"
+
+msgid "RHYTHM_AUDIO_FORMAT"
+msgstr "Selecione um arquivo MP3, WAV ou OGG."
+
+msgid "RHYTHM_AUDIO_UNREADABLE"
+msgstr "Não foi possível ler o arquivo. Confira onde ele está salvo e tente novamente."
+
+msgid "RHYTHM_AUDIO_SIZE"
+msgstr "Selecione um arquivo com conteúdo e até 32 MiB."
+
+msgid "RHYTHM_AUDIO_INVALID"
+msgstr "Não foi possível decodificar o áudio. Tente outro arquivo ou exporte novamente."
