@@ -64,7 +64,8 @@ autowrap_mode = 3
 title = "RHYTHM_AUDIO_PICK"
 access = 2
 file_mode = 0
-filters = PackedStringArray("*.mp3 ; MP3", "*.wav ; WAV", "*.ogg ; OGG")
+use_native_dialog = true
+filters = PackedStringArray("*.mp3, *.wav, *.ogg ; MP3, WAV, OGG", "* ; *")
 [node name="BeatmapEditor" type="VBoxContainer" parent="."]
 layout_mode = 2
 visible = false

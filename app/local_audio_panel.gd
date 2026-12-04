@@ -39,6 +39,9 @@ func _ready() -> void:
 	for level: String in Beatmap.DIFFICULTIES:
 		$BeatmapEditor/Difficulty.add_item("CLASSIC_" + level.to_upper())
 	$BeatmapEditor/Difficulty.select(1)
+	var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	if not downloads.is_empty() and DirAccess.dir_exists_absolute(downloads):
+		chooser.current_dir = downloads
 	pick.pressed.connect(func() -> void: chooser.popup_centered_ratio(0.75))
 	chooser.file_selected.connect(open_track)
 	toggle.pressed.connect(_toggle)
