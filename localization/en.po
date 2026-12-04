@@ -332,3 +332,33 @@ msgstr "Scale 0–%.2f · Latest sample %.2f"
 
 msgid "HISTORY_CHART_WINDOW"
 msgstr "%d sessions, oldest first · %d missing samples"
+
+msgid "HOME_DAILY_PROGRESS"
+msgstr "Daily routine · %d of 3 complete"
+
+msgid "HOME_TOTAL_COMPLETE"
+msgstr "Completed sessions · %d"
+
+msgid "HOME_TRAIN_EXERCISE"
+msgstr "Train %s"
+
+msgid "HOME_LOW_ACCURACY"
+msgstr "Weighted accuracy was %.1f%% across %d sessions. Try Microshot for small corrections."
+
+msgid "HOME_LOW_TRACKING"
+msgstr "You stayed on target %.1f%% of the time across %d sessions. Try Tracking."
+
+msgid "HOME_ROUTINE_COMPLETE"
+msgstr "Daily routine complete."
+
+msgid "HOME_MORE_SAMPLES"
+msgstr "Complete more sessions to get a recommendation based on your results."
+
+msgid "HOME_NEXT_ROUTINE"
+msgstr "Continue with the next exercise in today's routine."
+
+msgid "HOME_REPEAT_EXERCISE"
+msgstr "Repeat %s · %s · %d s"
+
+msgid "HOME_ROUTINE_DONE"
+msgstr "%s · complete"

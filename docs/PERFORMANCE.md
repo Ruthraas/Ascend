@@ -47,3 +47,9 @@ O gráfico mostra até 30 sessões que correspondem aos filtros, em ordem cronol
 - Erro angular médio é a distância angular até o centro do alvo, em graus, nas amostras válidas.
 
 As sessões gravadas antes da coleta de variação da reação e microajustes apresentam lacunas nessas séries. Tracking não produz amostras para as métricas de disparo.
+
+## Rotina e recomendações
+
+A rotina diária pede uma sessão completa de Gridshot, Microshot e Tracking. A data local é gravada no fim da sessão. Para registros antigos, o painel converte o horário UTC usando o fuso atual. Os três treinos mais recentes abrem a configuração original com uma nova seed.
+
+A recomendação usa até cinco sessões completas com amostras por modalidade. Com pelo menos três sessões de disparo e 30 disparos, precisão abaixo de 70% sugere Microshot. Com pelo menos três sessões de Tracking e tempo no alvo inferior a 60%, sugere Tracking quando a regra de precisão não se aplica. Os percentuais são ponderados pelo número de disparos ou pelo tempo ativo. Na ausência de uma recomendação por métricas, o painel sugere o próximo exercício pendente.

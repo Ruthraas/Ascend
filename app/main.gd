@@ -19,6 +19,7 @@ const CLASSIC: StringName = &"classic_aim"
 const ARENA: PackedScene = preload("res://training/aim/arena/arena_preview.tscn")
 const ClassicSetup = preload("res://app/classic_setup.gd")
 const ClassicConfig = preload("res://training/classic/classic_session_config.gd")
+const Dashboard = preload("res://app/dashboard.gd")
 const HistoryPanel = preload("res://app/history_panel.gd")
 const SettingsPanel = preload("res://app/settings_panel.gd")
 
@@ -28,7 +29,7 @@ const SettingsPanel = preload("res://app/settings_panel.gd")
 @onready var language_picker: OptionButton = %LanguagePicker
 @onready var navigation: VBoxContainer = %Navigation
 @onready var heading: Label = %Heading
-@onready var dashboard: VBoxContainer = %Dashboard
+@onready var dashboard: Dashboard = %Dashboard
 @onready var unavailable: Label = %Unavailable
 @onready var route_scroll: ScrollContainer = %RouteScroll
 
@@ -57,6 +58,9 @@ func _ready() -> void:
 		button.pressed.connect(_open_route.bind(route))
 		navigation.add_child(button)
 		_buttons[route] = button
+	dashboard.exercise_requested.connect(_open_exercise_setup)
+	dashboard.history_requested.connect(_open_route.bind(&"performance"))
+	settings_panel.locale_changed.connect(func(_locale: String) -> void: dashboard.refresh_language())
 	%ClassicShortcut.pressed.connect(_open_route.bind(CLASSIC))
 	classic_setup.session_requested.connect(_open_classic_session)
 	_open_route(HOME)
@@ -72,6 +76,8 @@ func _open_route(route: StringName) -> void:
 	_active_route = route
 	heading.text = MODULES[route]
 	dashboard.visible = route == HOME
+	if dashboard.visible:
+		dashboard.refresh(settings_panel.settings_directory)
 	settings_panel.visible = route == &"settings"
 	classic_setup.visible = route == CLASSIC
 	history_panel.visible = route == &"performance"
@@ -83,6 +89,11 @@ func _open_route(route: StringName) -> void:
 	var button: Button = _buttons[route]
 	button.set_pressed_no_signal(true)
 	button.grab_focus()
+
+
+func _open_exercise_setup(exercise: String, difficulty: String, duration: int) -> void:
+	_open_route(CLASSIC)
+	classic_setup.select_preset(exercise, difficulty, duration)
 
 
 func _open_classic_session(config: ClassicConfig) -> void:

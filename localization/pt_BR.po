@@ -332,3 +332,33 @@ msgstr "Escala de 0 a %.2f · Última amostra %.2f"
 
 msgid "HISTORY_CHART_WINDOW"
 msgstr "%d sessões, da mais antiga à mais recente · %d amostras ausentes"
+
+msgid "HOME_DAILY_PROGRESS"
+msgstr "Rotina diária · %d de 3 concluídos"
+
+msgid "HOME_TOTAL_COMPLETE"
+msgstr "Sessões completas · %d"
+
+msgid "HOME_TRAIN_EXERCISE"
+msgstr "Treinar %s"
+
+msgid "HOME_LOW_ACCURACY"
+msgstr "Sua precisão foi de %.1f%% em %d sessões. Use o Microshot para praticar correções curtas."
+
+msgid "HOME_LOW_TRACKING"
+msgstr "Você ficou no alvo por %.1f%% do tempo em %d sessões. Pratique com Tracking."
+
+msgid "HOME_ROUTINE_COMPLETE"
+msgstr "Rotina diária concluída."
+
+msgid "HOME_MORE_SAMPLES"
+msgstr "Conclua mais sessões para receber uma recomendação baseada nos seus resultados."
+
+msgid "HOME_NEXT_ROUTINE"
+msgstr "Siga com o próximo exercício da rotina de hoje."
+
+msgid "HOME_REPEAT_EXERCISE"
+msgstr "Repetir %s · %s · %d s"
+
+msgid "HOME_ROUTINE_DONE"
+msgstr "%s · concluído"
