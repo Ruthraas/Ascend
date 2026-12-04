@@ -15,6 +15,7 @@ const SensitivityAnalysis = preload("res://labs/sensitivity_analysis.gd")
 const Comparison = preload("res://labs/sensitivity_comparison.gd")
 const SessionHistory = preload("res://storage/session_history.gd")
 const SessionClock = preload("res://training/aim/session/session_clock.gd")
+const CrosshairPresets = preload("res://storage/crosshair_store.gd")
 const Settings = preload("res://storage/settings_store.gd")
 const SettingsRuntime = preload("res://app/settings_runtime.gd")
 const USEC_PER_SECOND: int = 1_000_000
@@ -27,6 +28,7 @@ var _trial_saved := false
 var _trial_yaw: float
 var _trial_starting_aim := Vector3.ZERO
 var classic_config: ClassicConfig
+var return_route: StringName = &"dashboard"
 var settings_directory: String = "user://"
 var session_time_source: Callable
 var session: SessionClock
@@ -113,6 +115,8 @@ func _ready() -> void:
 
 
 func _apply_preferences() -> void:
+	var crosshair := CrosshairPresets.new(settings_directory).load_settings()
+	$Controls/AimPoint.apply_preset(crosshair.presets[crosshair.active])
 	var controls: Dictionary = Settings.new(settings_directory.path_join("settings.json")).load_settings().controls
 	SettingsRuntime.apply_controls(controls)
 	if controls != Settings.DEFAULT_CONTROLS and _tracking == null:
@@ -320,12 +324,12 @@ func _refresh_controls() -> void:
 	trial_next.visible = comparison != null and finished and not _trial_record.is_empty()
 	if trial_next.visible:
 		trial_next.text = "TRIAL_RETRY" if not _trial_saved else ("TRIAL_NEXT" if comparison.has_next() else "TRIAL_DONE")
-	menu_button.visible = classic_config != null and (paused or finished)
 	$Controls/PauseShade.visible = paused or finished
 	$Controls/AimPoint.visible = not (paused or finished)
 	pause_button.theme_type_variation = &"PrimaryButton" if paused else &"Button"
 	restart_button.theme_type_variation = &"PrimaryButton" if finished else &"Button"
 	_layout_hud.call_deferred()
+	menu_button.visible = (classic_config != null or return_route != &"dashboard") and (paused or finished)
 	pause_button.disabled = finished
 	finish_button.disabled = finished
 	pause_button.text = "SESSION_RESUME" if paused else "SESSION_PAUSE"
@@ -464,11 +468,11 @@ func _show_shot_feedback(result: ShotEmitter.ShotResult) -> void:
 
 func _return_to_menu() -> void:
 	var result: Error
-	if comparison == null:
+	if comparison == null and return_route == &"dashboard":
 		result = get_tree().change_scene_to_file("res://app/main.tscn")
 	else:
 		var menu := (load("res://app/main.tscn") as PackedScene).instantiate()
-		menu.initial_route = &"sensitivity_lab"
+		menu.initial_route = &"sensitivity_lab" if comparison != null else return_route
 		menu.get_node("%SettingsPanel").settings_directory = settings_directory
 		result = get_tree().change_scene_to_node(menu)
 		if result != OK:

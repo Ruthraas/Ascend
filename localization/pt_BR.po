@@ -21,6 +21,42 @@ msgstr "Custom Aim"
 msgid "NAV_SENSITIVITY_LAB"
 msgstr "Sensitivity Lab"
 
+msgid "CROSSHAIR_PRESET"
+msgstr "Predefinição"
+
+msgid "CROSSHAIR_SLOT"
+msgstr "Predefinição %d"
+
+msgid "CROSSHAIR_COLOR"
+msgstr "Cor"
+
+msgid "CROSSHAIR_THICKNESS"
+msgstr "Espessura (px)"
+
+msgid "CROSSHAIR_LENGTH"
+msgstr "Comprimento dos traços (px)"
+
+msgid "CROSSHAIR_GAP"
+msgstr "Espaçamento (px)"
+
+msgid "CROSSHAIR_OUTLINE"
+msgstr "Contorno (px, 0 desativa)"
+
+msgid "CROSSHAIR_DOT"
+msgstr "Ponto central"
+
+msgid "CROSSHAIR_SAVE"
+msgstr "Salvar e ativar predefinição"
+
+msgid "CROSSHAIR_SAVED"
+msgstr "Predefinição salva e ativa."
+
+msgid "CROSSHAIR_VISIBLE_REQUIRED"
+msgstr "Use pelo menos um traço visível ou um ponto central."
+
+msgid "CROSSHAIR_PRACTICE"
+msgstr "Salvar e testar no treino"
+
 msgid "NAV_CROSSHAIR_LAB"
 msgstr "Crosshair Lab"
 

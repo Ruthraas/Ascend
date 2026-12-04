@@ -1,0 +1,102 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://app/crosshair_panel.gd" id="1"]
+[ext_resource type="Script" path="res://ui/crosshair_reticle.gd" id="2"]
+
+[node name="CrosshairPanel" type="VBoxContainer"]
+visible = false
+script = ExtResource("1")
+
+[node name="Preview" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2")
+preview_background = true
+
+[node name="PresetLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_PRESET"
+autowrap_mode = 3
+
+[node name="Preset" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_PRESET"
+fit_to_longest_item = false
+
+[node name="ColorLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_COLOR"
+autowrap_mode = 3
+
+[node name="Color" type="ColorPickerButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_COLOR"
+edit_alpha = false
+
+[node name="ThicknessLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_THICKNESS"
+autowrap_mode = 3
+
+[node name="Thickness" type="SpinBox" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_THICKNESS"
+step = 1.0
+
+[node name="LengthLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_LENGTH"
+autowrap_mode = 3
+
+[node name="Length" type="SpinBox" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_LENGTH"
+step = 1.0
+
+[node name="GapLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_GAP"
+autowrap_mode = 3
+
+[node name="Gap" type="SpinBox" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_GAP"
+step = 1.0
+
+[node name="OutlineLabel" type="Label" parent="."]
+layout_mode = 2
+text = "CROSSHAIR_OUTLINE"
+autowrap_mode = 3
+
+[node name="Outline" type="SpinBox" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+accessibility_name = "CROSSHAIR_OUTLINE"
+step = 1.0
+
+[node name="Dot" type="CheckButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "CROSSHAIR_DOT"
+
+[node name="Save" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text = "CROSSHAIR_SAVE"
+
+[node name="Practice" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text = "CROSSHAIR_PRACTICE"
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 2
+autowrap_mode = 3
