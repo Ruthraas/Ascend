@@ -638,3 +638,18 @@ msgstr "Selecione um arquivo com conteúdo e até 32 MiB."
 
 msgid "RHYTHM_AUDIO_INVALID"
 msgstr "Não foi possível decodificar o áudio. Tente outro arquivo ou exporte novamente."
+
+msgid "RHYTHM_ANALYZE"
+msgstr "Analisar andamento"
+
+msgid "RHYTHM_ANALYZING"
+msgstr "Analisando áudio…"
+
+msgid "RHYTHM_ANALYSIS_NO_TEMPO"
+msgstr "Pulsos regulares insuficientes para estimar o andamento."
+
+msgid "RHYTHM_ANALYSIS_SUMMARY"
+msgstr "Estimativa de %.1f BPM · regularidade %.0f%% · primeiro pulso em %.2f s · %d pulsos detectados"
+
+msgid "RHYTHM_ANALYSIS_CHANGE"
+msgstr "Mudança em %.2f s · %.1f BPM"
