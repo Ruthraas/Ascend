@@ -131,7 +131,7 @@ jobs:
   installer:
     if: github.event_name == 'workflow_dispatch' && inputs.installer_version != ''
     needs: smoke
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 20
     env:
       ASCEND_INSTALLER_VERSION: ${{ inputs.installer_version }}

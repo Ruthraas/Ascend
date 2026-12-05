@@ -1,6 +1,6 @@
 # Ascend
 
-Treinador desktop offline de FPS para Windows 10 e 11 x64. O primeiro perfil é para VALORANT, com exercícios de mira e aprendizado em português brasileiro e inglês.
+Treinador desktop offline de FPS para Windows 11 x64. O primeiro perfil é para VALORANT, com exercícios de mira e aprendizado em português brasileiro e inglês.
 
 ## Executar no Windows
 
