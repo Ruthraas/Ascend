@@ -8,4 +8,4 @@
 - Custom Aim com exercícios configuráveis e importação e exportação de presets.
 - Sensitivity Lab com calculadoras e testes comparativos. Crosshair Lab com prévia no treino.
 - Map Academy com mapas 2D e guias interativos. Histórico local com métricas, gráficos e recordes pessoais.
-- Distribuição portátil e instalador x64 para Windows. Interface em português brasileiro e inglês.
+- Distribuição portátil e instalador para Windows 11 x64. Interface em português brasileiro e inglês.
