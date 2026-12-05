@@ -1,4 +1,6 @@
-﻿extends VBoxContainer
+extends VBoxContainer
+
+const Form = preload("res://ui/form_sections.gd")
 
 const Presets = preload("res://storage/crosshair_store.gd")
 const Reticle = preload("res://ui/crosshair_reticle.gd")
@@ -34,6 +36,22 @@ func _ready() -> void:
 		spin.value_changed.connect(func(_value: float) -> void: _refresh_preview())
 	$Save.pressed.connect(save_current)
 	$Practice.pressed.connect(_practice)
+	Form.action($Save, true, 144.0)
+	Form.action($Practice, false, 144.0)
+	var row := Form.pair(self, 660.0)
+	move_child(row, 0)
+	var preview_card := Form.card(row, "CROSSHAIR_PREVIEW_SECTION")
+	preview.custom_minimum_size.y = 240.0
+	preview.reparent(preview_card)
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 8)
+	actions.add_theme_constant_override("v_separation", 8)
+	preview_card.add_child(actions)
+	Form.move(self, actions, ["Save", "Practice"])
+	message.reparent(preview_card)
+	var editor := Form.card(row, "CROSSHAIR_EDITOR_SECTION")
+	Form.move(self, editor, ["PresetLabel", "Preset", "ColorLabel", "Color", "ThicknessLabel", "Thickness",
+		"LengthLabel", "Length", "GapLabel", "Gap", "OutlineLabel", "Outline", "Dot"])
 
 
 func open(directory: String) -> void:

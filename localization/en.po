@@ -1085,3 +1085,21 @@ msgstr "Best: %.2f s on target"
 
 msgid "CLASSIC_RECORD_SCORE"
 msgstr "Best: %d points"
+
+msgid "CUSTOM_PRESETS_SECTION"
+msgstr "Presets"
+
+msgid "CUSTOM_RULES_SECTION"
+msgstr "Session rules"
+
+msgid "CUSTOM_TARGETS_SECTION"
+msgstr "Exercise parameters"
+
+msgid "CROSSHAIR_PREVIEW_SECTION"
+msgstr "Preview"
+
+msgid "CROSSHAIR_EDITOR_SECTION"
+msgstr "Crosshair settings"
+
+msgid "MAP_MARKERS_SECTION"
+msgstr "Map markers"

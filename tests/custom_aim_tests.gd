@@ -39,7 +39,7 @@ static func verify_session(tree: SceneTree, directory: String) -> bool:
 		return false
 	await tree.scene_changed
 	var editor = menu.custom_aim_panel
-	var button := editor.get_node("Start") as Button
+	var button := editor.find_child("Start", true, false) as Button
 	editor._fields["count"].text = "7"
 	button.pressed.emit()
 	if tree.current_scene != menu or editor.status.text.is_empty():

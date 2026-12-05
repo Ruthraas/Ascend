@@ -50,7 +50,7 @@ static func verify_editor(tree: SceneTree, directory: String) -> bool:
 	var panel = menu.custom_aim_panel
 	panel.preset_name.text = "Alvos curtos"
 	panel._fields["distance"].text = "8.5"
-	(panel.get_node("PresetActions/Save") as Button).pressed.emit()
+	(panel.find_child("Save", true, false) as Button).pressed.emit()
 	var passed: bool = panel.preset_picker.item_count == 2 and panel.status.text == panel.tr(&"CUSTOM_PRESET_OK")
 	panel._fields["distance"].text = "12"
 	panel.preset_picker.select(1)

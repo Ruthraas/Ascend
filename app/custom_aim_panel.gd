@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 const Config = preload("res://training/custom/custom_exercise.gd")
 
 const Presets = preload("res://storage/custom_preset_store.gd")
@@ -49,6 +51,18 @@ func _ready() -> void:
 	preset_picker.item_selected.connect(_load_preset)
 	import_dialog.file_selected.connect(_import_preset)
 	export_dialog.file_selected.connect(_export_preset)
+	var start := $Start as Button
+	Form.action(start, true)
+	var row := Form.pair(self, 640.0)
+	move_child(row, 0)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 16)
+	row.add_child(left)
+	Form.move(self, Form.card(left, "CUSTOM_PRESETS_SECTION"), ["PresetPicker", "PresetName", "PresetActions"])
+	var rules := Form.card(left, "CUSTOM_RULES_SECTION")
+	Form.move(self, rules, ["MovementLabel", "Movement", "DifficultyLabel", "Difficulty", "Start", "Status"])
+	fields.reparent(Form.card(row, "CUSTOM_TARGETS_SECTION"))
 
 
 func open(directory: String) -> void:
