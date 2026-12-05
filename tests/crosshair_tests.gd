@@ -51,7 +51,7 @@ static func verify_practice(tree: SceneTree, root: String) -> bool:
 		spin.apply()
 	var edited := panel.preview.preset.duplicate()
 	passed = passed and edited.color == "ff3412" and edited.dot and edited.thickness == 3
-	(panel.get_node("Practice") as Button).pressed.emit()
+	(panel.find_child("Practice", true, false) as Button).pressed.emit()
 	if tree.current_scene != null:
 		tree.unload_current_scene()
 		await tree.process_frame

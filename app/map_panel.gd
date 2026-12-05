@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Form = preload("res://ui/form_sections.gd")
+
 const Annotations = preload("res://maps/map_annotations.gd")
 const Layout = preload("res://maps/map_layout.gd")
 
@@ -13,6 +15,8 @@ var _maps: Array[Layout] = []
 @onready var guide_title: Label = $GuideTitle
 @onready var guide_body: Label = $GuideBody
 @onready var canvas = $MapCanvas
+@onready var empty: Label = $Empty
+@onready var marker_empty: Label = $MarkerEmpty
 
 
 func _ready() -> void:
@@ -24,13 +28,20 @@ func _ready() -> void:
 	$Toolbar/ZoomIn.pressed.connect(canvas.zoom_in)
 	$Toolbar/ZoomOut.pressed.connect(canvas.zoom_out)
 	$Toolbar/Fit.pressed.connect(canvas.reset_view)
+	var row := Form.pair(self, 760.0)
+	move_child(row, 0)
+	var map_card := Form.card(row, "MAP_SELECTOR")
+	map_card.get_parent().size_flags_stretch_ratio = 1.7
+	Form.move(self, map_card, ["Selector", "Help", "Toolbar", "MapCanvas", "Empty"])
+	var markers := Form.card(row, "MAP_MARKERS_SECTION")
+	Form.move(self, markers, ["Filters", "GuideTitle", "GuideBody", "MarkerEmpty", "MarkerList"])
 
 
 func open() -> void:
 	if not _maps.is_empty():
 		return
 	_maps = Layout.available()
-	$Empty.visible = _maps.is_empty()
+	empty.visible = _maps.is_empty()
 	for map: Layout in _maps:
 		selector.add_item(map.name_key)
 	if not _maps.is_empty():
@@ -62,7 +73,7 @@ func refresh_language() -> void:
 	for child: Node in marker_list.get_children():
 		marker_list.remove_child(child)
 		child.queue_free()
-	$MarkerEmpty.visible = items.is_empty()
+	marker_empty.visible = items.is_empty()
 	for marker: Dictionary in items:
 		var button := Button.new()
 		button.custom_minimum_size.y = 44
