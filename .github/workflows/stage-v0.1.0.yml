@@ -1,0 +1,43 @@
+name: Stage verified Ascend v0.1.0 assets
+on:
+  push:
+    branches: [release/v0.1.0-upload]
+    paths: [.github/workflows/stage-v0.1.0.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: Ascend-windows-x64
+          path: release
+          run-id: 47495410322
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: Ascend-windows-x64-installer
+          path: release
+          run-id: 47495410322
+          github-token: ${{ github.token }}
+      - name: Verify Windows binaries and upload to the release draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @('Ascend.exe', 'Ascend-0.1.0-windows-x64-setup.exe')
+          $manifest = Get-Content -LiteralPath release/SHA256SUMS.txt
+          if (@($manifest).Count -ne $files.Count) { throw 'Invalid checksum manifest.' }
+          foreach ($name in $files) {
+            $hash = (Get-FileHash -LiteralPath (Join-Path release $name) -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ("$hash  $name" -cnotin $manifest) { throw "Checksum mismatch for $name." }
+          }
+          $draft = gh release view v0.1.0 --repo $env:GITHUB_REPOSITORY --json isDraft,targetCommitish | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$draft.isDraft -or $draft.targetCommitish -ne 'a53a3953d6df5584680f970d6fe3f5a258135804') {
+            throw 'Unexpected release draft.'
+          }
+          gh release upload v0.1.0 --repo $env:GITHUB_REPOSITORY release/Ascend.exe release/Ascend-0.1.0-windows-x64-setup.exe release/SHA256SUMS.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
